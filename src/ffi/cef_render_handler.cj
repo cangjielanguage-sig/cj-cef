@@ -1,0 +1,254 @@
+package cef.ffi
+
+///
+/// Implement this structure to handle events when window rendering is disabled.
+/// The functions of this structure will be called on the UI thread.
+@C
+public struct _cef_render_handler_t {
+    ///
+    /// Base structure.
+    ///  cef_base_ref_counted_t base;
+    public var base: cef_base_ref_counted_t = cef_base_ref_counted_t()
+    ///
+    /// Return the handler for accessibility notifications. If no handler is
+    /// provided the default implementation will be used.
+    /// struct _cef_accessibility_handler_t*(CEF_CALLBACK* get_accessibility_handler)(struct _cef_render_handler_t* self);
+    public var get_accessibility_handler: CFunc<(self: CPointer<_cef_render_handler_t>) -> CPointer<_cef_accessibility_handler_t>> = CFunc<(self: CPointer<_cef_render_handler_t>) -> CPointer<_cef_accessibility_handler_t>>(
+        CPointer<Int8>())
+    ///
+    /// Called to retrieve the root window rectangle in screen DIP coordinates.
+    /// Return true (1) if the rectangle was provided. If this function returns
+    /// false (0) the rectangle from GetViewRect will be used.
+    ///
+    //   int(CEF_CALLBACK* get_root_screen_rect)(struct _cef_render_handler_t* self,
+    //                                           struct _cef_browser_t* browser,
+    //                                           cef_rect_t* rect);
+    public var get_root_screen_rect: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        rect: CPointer<cef_rect_t>) -> Int32> = CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+            rect: CPointer<cef_rect_t>) -> Int32>(CPointer<Int8>())
+    ///
+    /// Called to retrieve the view rectangle in screen DIP coordinates. This
+    /// function must always provide a non-NULL rectangle.
+    ///
+    //   void(CEF_CALLBACK* get_view_rect)(struct _cef_render_handler_t* self,
+    //                                     struct _cef_browser_t* browser,
+    //                                     cef_rect_t* rect);
+    public var get_view_rect: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>, rect: CPointer<cef_rect_t>) -> Unit> = CFunc<(self: CPointer<_cef_render_handler_t>,
+            browser: CPointer<_cef_browser_t>, rect: CPointer<cef_rect_t>) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called to retrieve the translation from view DIP coordinates to screen
+    /// coordinates. Windows/Linux should provide screen device (pixel)
+    /// coordinates and MacOS should provide screen DIP coordinates. Return true
+    /// (1) if the requested coordinates were provided.
+    ///
+    //   int(CEF_CALLBACK* get_screen_point)(struct _cef_render_handler_t* self,
+    //                                       struct _cef_browser_t* browser,
+    //                                       int viewX,
+    //                                       int viewY,
+    //                                       int* screenX,
+    //                                       int* screenY);
+    public var get_screen_point: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        viewX: Int32, viewY: Int32, screenX: CPointer<Int32>, screenY: CPointer<Int32>) -> Int32> = CFunc<(self: CPointer<_cef_render_handler_t>,
+            browser: CPointer<_cef_browser_t>, viewX: Int32, viewY: Int32, screenX: CPointer<Int32>, screenY: CPointer<Int32>) -> Int32>(
+        CPointer<Int8>())
+    ///
+    /// Called to allow the client to fill in the CefScreenInfo object with
+    /// appropriate values. Return true (1) if the |screen_info| structure has
+    /// been modified.
+    ///
+    /// If the screen info rectangle is left NULL the rectangle from GetViewRect
+    /// will be used. If the rectangle is still NULL or invalid popups may not be
+    /// drawn correctly.
+    ///
+    //   int(CEF_CALLBACK* get_screen_info)(struct _cef_render_handler_t* self,
+    //                                      struct _cef_browser_t* browser,
+    //                                      cef_screen_info_t* screen_info);
+    public var get_screen_info: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        screen_info: CPointer<cef_screen_info_t>) -> Int32> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>,
+            CPointer<cef_screen_info_t>) -> Int32>(CPointer<Int8>())
+    /// Called when the browser wants to show or hide the popup widget. The popup
+    /// should be shown if |show| is true (1) and hidden if |show| is false (0).
+    ///
+    //   void(CEF_CALLBACK* on_popup_show)(struct _cef_render_handler_t* self,
+    //                                     struct _cef_browser_t* browser,
+    //                                     int show);
+    public var on_popup_show: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        show: Int32) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>, Int32) -> Unit>(
+        CPointer<Int8>())
+    ///
+    /// Called when the browser wants to move or resize the popup widget. |rect|
+    /// contains the new location and size in view coordinates.
+    ///
+    //   void(CEF_CALLBACK* on_popup_size)(struct _cef_render_handler_t* self,
+    //                                     struct _cef_browser_t* browser,
+    //                                     const cef_rect_t* rect);
+    public var on_popup_size: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>, rect: CPointer<cef_rect_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, CPointer<cef_rect_t>) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when an element should be painted. Pixel values passed to this
+    /// function are scaled relative to view coordinates based on the value of
+    /// CefScreenInfo.device_scale_factor returned from GetScreenInfo. |type|
+    /// indicates whether the element is the view or the popup widget. |buffer|
+    /// contains the pixel data for the whole image. |dirtyRects| contains the set
+    /// of rectangles in pixel coordinates that need to be repainted. |buffer|
+    /// will be |width|*|height|*4 bytes in size and represents a BGRA image with
+    /// an upper-left origin. This function is only called when
+    /// cef_window_tInfo::shared_texture_enabled is set to false (0).
+    ///
+    //   void(CEF_CALLBACK* on_paint)(struct _cef_render_handler_t* self,
+    //                                struct _cef_browser_t* browser,
+    //                                cef_paint_element_type_t type,
+    //                                size_t dirtyRectsCount,
+    //                                cef_rect_t const* dirtyRects,
+    //                                const void* buffer,
+    //                                int width,
+    //                                int height);
+    public var on_paint: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        paint_element_type: cef_paint_element_type_t, dirtyRectsCount: UIntNative, dirtyRects: CPointer<cef_rect_t>,
+        buffer: CPointer<Int8>, width: Int32, height: Int32) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>,
+            cef_paint_element_type_t, UIntNative, CPointer<cef_rect_t>, CPointer<Int8>, Int32, Int32) -> Unit>(
+        CPointer<Int8>())
+
+    ///
+    /// Called when an element has been rendered to the shared texture handle.
+    /// |type| indicates whether the element is the view or the popup widget.
+    /// |dirtyRects| contains the set of rectangles in pixel coordinates that need
+    /// to be repainted. |info| contains the shared handle; on Windows it is a
+    /// HANDLE to a texture that can be opened with D3D11 OpenSharedResource, on
+    /// macOS it is an IOSurface pointer that can be opened with Metal or OpenGL,
+    /// and on Linux it contains several planes, each with an fd to the underlying
+    /// system native buffer.
+    ///
+    /// The underlying implementation uses a pool to deliver frames. As a result,
+    /// the handle may differ every frame depending on how many frames are in-
+    /// progress. The handle's resource cannot be cached and cannot be accessed
+    /// outside of this callback. It should be reopened each time this callback is
+    /// executed and the contents should be copied to a texture owned by the
+    /// client application. The contents of |info| will be released back to the
+    /// pool after this callback returns.
+    ///
+    //   void(CEF_CALLBACK* on_accelerated_paint)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       cef_paint_element_type_t type,
+    //       size_t dirtyRectsCount,
+    //       cef_rect_t const* dirtyRects,
+    //       const cef_accelerated_paint_info_t* info);
+    public var on_accelerated_paint: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        paint_element_type: cef_paint_element_type_t, dirtyRectsCount: UIntNative, dirtyRects: CPointer<cef_rect_t>, info: CPointer<cef_accelerated_paint_info_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, cef_paint_element_type_t, UIntNative, CPointer<cef_rect_t>, CPointer<cef_accelerated_paint_info_t>) -> Unit>(
+        CPointer<Int8>())
+
+    ///
+    /// Called to retrieve the size of the touch handle for the specified
+    /// |orientation|.
+    ///
+    //   void(CEF_CALLBACK* get_touch_handle_size)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       cef_horizontal_alignment_t orientation,
+    //       cef_size_t* size);
+    public var get_touch_handle_size: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        orientation: cef_horizontal_alignment_t, size: CPointer<cef_size_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, cef_horizontal_alignment_t, CPointer<cef_size_t>) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when touch handle state is updated. The client is responsible for
+    /// rendering the touch handles.
+    ///
+    //   void(CEF_CALLBACK* on_touch_handle_state_changed)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       const cef_touch_handle_state_t* state);
+    public var on_touch_handle_state_changed: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        state: CPointer<cef_touch_handle_state_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>,
+            CPointer<cef_touch_handle_state_t>) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when the user starts dragging content in the web view. Contextual
+    /// information about the dragged content is supplied by |drag_data|. (|x|,
+    /// |y|) is the drag start location in screen coordinates. OS APIs that run a
+    /// system message loop may be used within the StartDragging call.
+    ///
+    /// Return false (0) to abort the drag operation. Don't call any of
+    /// cef_browser_host_t::DragSource*Ended* functions after returning false (0).
+    ///
+    /// Return true (1) to handle the drag operation. Call
+    /// cef_browser_host_t::DragSourceEndedAt and DragSourceSystemDragEnded either
+    /// synchronously or asynchronously to inform the web view that the drag
+    /// operation has ended.
+    ///
+    //   int(CEF_CALLBACK* start_dragging)(struct _cef_render_handler_t* self,
+    //                                     struct _cef_browser_t* browser,
+    //                                     struct _cef_drag_data_t* drag_data,
+    //                                     cef_drag_operations_mask_t allowed_ops,
+    //                                     int x,
+    //                                     int y);
+    public var start_dragging: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>, drag_data: CPointer<_cef_drag_data_t>,
+        allowed_ops: cef_drag_operations_mask_t, x: IntNative, y: IntNative) -> IntNative> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, CPointer<_cef_drag_data_t>, cef_drag_operations_mask_t, IntNative, IntNative) -> IntNative>(
+        CPointer<Int8>())
+    ///
+    /// Called when the web view wants to update the mouse cursor during a drag &
+    /// drop operation. |operation| describes the allowed operation (none, move,
+    /// copy, link).
+    ///
+    //   void(CEF_CALLBACK* update_drag_cursor)(struct _cef_render_handler_t* self,
+    //                                          struct _cef_browser_t* browser,
+    //                                          cef_drag_operations_mask_t operation);
+    public var update_drag_cursor: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        operation: cef_drag_operations_mask_t) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>,
+            cef_drag_operations_mask_t) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when the scroll offset has changed.
+    ///
+    //   void(CEF_CALLBACK* on_scroll_offset_changed)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       double x,
+    //       double y);
+    public var on_scroll_offset_changed: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        x: Float64, y: Float64) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>, Float64,
+            Float64) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when the IME composition range has changed. |selected_range| is the
+    /// range of characters that have been selected. |character_bounds| is the
+    /// bounds of each character in view coordinates.
+    ///
+    //   void(CEF_CALLBACK* on_ime_composition_range_changed)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       const cef_range_t* selected_range,
+    //       size_t character_boundsCount,
+    //       cef_rect_t const* character_bounds);
+    public var on_ime_composition_range_changed: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        selected_range: CPointer<cef_range_t>, character_boundsCount: UIntNative, character_bounds: CPointer<cef_rect_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, CPointer<cef_range_t>, UIntNative, CPointer<cef_rect_t>) -> Unit>(
+        CPointer<Int8>())
+    ///
+    /// Called when text selection has changed for the specified |browser|.
+    /// |selected_text| is the currently selected text and |selected_range| is the
+    /// character range.
+    ///
+    //   void(CEF_CALLBACK* on_text_selection_changed)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       const cef_string_t* selected_text,
+    //       const cef_range_t* selected_range);
+    public var on_text_selection_changed: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        selected_text: CPointer<cef_string_t>, selected_range: CPointer<cef_range_t>) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>,
+            CPointer<_cef_browser_t>, CPointer<cef_string_t>, CPointer<cef_range_t>) -> Unit>(CPointer<Int8>())
+    ///
+    /// Called when an on-screen keyboard should be shown or hidden for the
+    /// specified |browser|. |input_mode| specifies what kind of keyboard should
+    /// be opened. If |input_mode| is CEF_TEXT_INPUT_MODE_NONE, any existing
+    /// keyboard for this browser should be hidden.
+    ///
+    //   void(CEF_CALLBACK* on_virtual_keyboard_requested)(
+    //       struct _cef_render_handler_t* self,
+    //       struct _cef_browser_t* browser,
+    //       cef_text_input_mode_t input_mode);
+    public var on_virtual_keyboard_requested: CFunc<(self: CPointer<_cef_render_handler_t>, browser: CPointer<_cef_browser_t>,
+        input_mode: cef_text_input_mode_t) -> Unit> = CFunc<(CPointer<_cef_render_handler_t>, CPointer<_cef_browser_t>,
+            cef_text_input_mode_t) -> Unit>(CPointer<Int8>())
+}
+
+public type cef_render_handler_t = _cef_render_handler_t

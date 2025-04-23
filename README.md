@@ -1,0 +1,143 @@
+<div align="center">
+<h1>cangjie_cef</h1>
+</div>
+
+<p align="center">
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.56.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
+</p>
+
+## 介绍
+
+封装并实现CEF(Chromium Embedded Framework) 在仓颉端的封装和拓展，最终实现类似electron的桌面混合开发框架
+
+### 项目特性
+
+- 补充仓颉的桌面混合开发框架
+- 实现仓颉嵌入和调用浏览器
+- cef端接口基于cefcapi 封装实现， 可和仓颉直接对接调用，性能更高效
+- 基于web和仓颉的桌面混合开发框架
+- 在仓颉中嵌入或使用浏览器的能力
+
+### 项目扩展说明
+- 在c端封装部分功能做默认配置，减少仓颉端封装的复杂度，出CEF原有封装外， libcef_c_wrapper.dll 是在cefcapi的基础上进行的c接口封装
+- 保留cefcapi和仓颉的映射接口， 相关接口映射基本已经封装完全，详见src/ffi 目录下, 因此可保留cef大部分原有接口和结构的相关映射，对于熟悉cef的开发者，可直接在仓颉端扩展和开发cef相关功能和实现
+
+### 项目计划
+- 阶段一：基础框架封装实现（完善补充中）
+  - 已经实现功能：
+    - 窗口管理(窗口创建、窗口大小、窗口位置、标题、图标设置、子视图插入、弹窗管理等)
+    - 本地HTML、js、css等加载渲染
+    - URL加载渲染
+- 阶段二： js进程间通信 （开发中）
+    - 封装实现中
+
+## 项目架构
+目前架构分两层：仓颉端封装和cef端动态库
+
+### 源码目录
+
+```shell
+.
+├── README.md             #整体介绍
+├── doc                   #文档目录，包括设计文档，API接口文档等
+│   ├── design.md         #设计文档
+│   └── feature_api.md    #特性接口文档
+├── lib                   #依赖库，包括cef动态库，cjc动态库等
+|   ├── cef               #cef动态库目录
+├── src                   #源码目录
+|   ├── core              #功能封装
+|   ├── ffi               #cjc和cef的映射接口
+|   ├── config            #相关配置
+|   ├── boot              #实现启动逻辑（cef 框架启动实现)
+│   └── cef.cj            #包说明
+├── resources             #测试资源文件目录，包括图标、图片、静态文件等等， 测试时可将其下的 html和icon复制到编译后可执行程序同级目录，测试html加载和icon设置
+└── test                  #测试代码目录
+    ├── src
+    |    ├── main.cj       # 使用示例
+    └── 
+```
+
+### 接口说明
+
+主要类和函数接口说明，详见 [API](./doc/feature_api.md)
+
+
+## 使用说明
+### 编译构建
+
+描述具体的编译过程：
+
+```shell
+- 编译： 
+    - cd test
+    - cjpm build
+- 运行： 需要将lib/cef 下的文件放到编译后输出目录，可执行文件同级目录下（target/release/bin/）， 然后点击main.exe即可运行(或者复制所需依赖资源和库后，cd test ,   cjpm run)
+- 注意： 缺少 libcef.dll (太大，gitcode提交不了)，所以去此地址下载后放入可执行文件同级目录下即可 下载地址： https://download.csdn.net/download/qq_51355375/90286637
+```
+
+### 测试示例
+
+```cangjie
+package cef_test
+
+import log.*
+import logger.*
+import std.env.*
+import std.console.Console
+
+import cef.boot.Bootstrap
+import cef.config.AppConfig
+
+main(args: Array<String>): Int32 {
+    let tl = SimpleLogger(Console.stdOut)
+    tl.level = LogLevel.TRACE
+    setGlobalLogger(tl)
+
+    let logger = getGlobalLogger(("name", "main"))
+
+    var config = AppConfig()
+        .browserConfig {config => 
+            // config.setURL("http://www.baidu.com")
+            config.setHTML("html/index.html")
+        }
+        .windowConfig {
+            config => config
+                .setWidth(800)
+                .setHeight(600)
+                .setTitle("CangjieCEF")
+                .setPopupWindowHeight(600)
+                .setPopupWindowWidth(800)
+                .setPopupWindowIcon("icon/icon.png")
+                .setPopupWindowTitle("CangjieCEFPoupWindow")
+        }
+
+    Bootstrap(config).launch()
+
+    return 0
+}
+
+```
+
+执行结果如下：
+- 本地html加载
+![运行界面](./doc/img/html.png)
+
+- 网络URL加载
+![运行界面](./doc/img/url.png)
+
+
+## 约束与限制
+- 开发环境：windows11
+- CEF版本：cef_binary_131.3.1+gcb062df+chromium-131.0.6778.109_windows64
+- 仓颉版本：widows native版，0.59.6
+
+## 开源协议
+License
+
+## 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。

@@ -1,0 +1,18 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.56.4"
+  compile-option = ""
+  description = "nothing here"
+  link-option = ""
+  name = "cef"
+  output-type = "static"
+  override-compile-option = ""
+  src-dir = ""
+  target-dir = ""
+  version = "0.0.1"
+  package-configuration = {}
+
+[ffi.c]
+cef_c_wrapper = { path = "./lib/cef/" }
+
