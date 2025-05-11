@@ -4,11 +4,28 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.56.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.59.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
+
+- [介绍](#介绍)
+  - [项目特性](#项目特性)
+  - [项目扩展说明](#项目扩展说明)
+  - [项目计划](#项目计划)
+- [项目架构](#项目架构)
+  - [源码目录](#源码目录)
+  - [接口说明](#接口说明)
+- [使用说明](#使用说明)
+  - [编译构建](#编译构建)
+  - [测试示例](#测试示例)
+  - [进程间通信说明](#进程间通信说明)
+    - [js 调用仓颉](#js-调用仓颉)
+- [约束与限制](#约束与限制)
+- [开源协议](#开源协议)
+- [参与贡献](#参与贡献)
+
 
 ## 介绍
 
@@ -33,7 +50,8 @@
     - 本地HTML、js、css等加载渲染
     - URL加载渲染
 - 阶段二： js进程间通信 （开发中）
-    - 封装实现中
+   - js和调用仓颉并返回 (已实现)
+   - 仓颉调用js并返回 (实现中)
 
 ## 项目架构
 目前架构分两层：仓颉端封装和cef端动态库
@@ -52,7 +70,7 @@
 |   ├── core              #功能封装
 |   ├── ffi               #cjc和cef的映射接口
 |   ├── config            #相关配置
-|   ├── boot              #实现启动逻辑（cef 框架启动实现)
+|   ├── ipc               #进程间通信相关
 │   └── cef.cj            #包说明
 ├── resources             #测试资源文件目录，包括图标、图片、静态文件等等， 测试时可将其下的 html和icon复制到编译后可执行程序同级目录，测试html加载和icon设置
 └── test                  #测试代码目录
@@ -88,19 +106,31 @@ import log.*
 import logger.*
 import std.env.*
 import std.console.Console
+import cef.core.*
+import cef.config.*
+import cef.ipc.*
+import cef.define.*
 
-import cef.boot.Bootstrap
-import cef.config.AppConfig
+let logger = getGlobalLogger(("name", "main"))
+
+@C
+func handle_example_event(event: CPointer<Unit>): CPointer<Unit> {
+    logger.info("Example event received")
+    let ipc_value = IpcValue(event)
+    logger.info("IpcValue: ${ipc_value.getString()}")
+
+    let return_value = IpcValue.createString("hello world")
+    return return_value.getNativePtr()
+}
 
 main(args: Array<String>): Int32 {
     let tl = SimpleLogger(Console.stdOut)
     tl.level = LogLevel.TRACE
     setGlobalLogger(tl)
 
-    let logger = getGlobalLogger(("name", "main"))
-
     var config = AppConfig()
-        .browserConfig {config => 
+        .browserConfig {
+            config =>
             // config.setURL("http://www.baidu.com")
             config.setHTML("html/index.html")
         }
@@ -115,7 +145,15 @@ main(args: Array<String>): Int32 {
                 .setPopupWindowTitle("CangjieCEFPoupWindow")
         }
 
-    Bootstrap(config).launch()
+    let app = App(config)
+    app.initialize()
+
+    var browser_view = BrowserView(config)
+    var window = Window(config, browser_view)
+
+    IpcMain.on_js("example_event", handle_example_event)
+
+    app.launch()
 
     return 0
 }
@@ -129,6 +167,40 @@ main(args: Array<String>): Int32 {
 - 网络URL加载
 ![运行界面](./doc/img/url.png)
 
+### 进程间通信说明
+  通过进程间通信，实现js和仓颉的通信，数据通过特定结构封装，暂时支持单参数， 参数类型支持Bool, Float64, Int32, String
+  #### js 调用仓颉
+    js 通过封装的v8 全局函数来调用仓颉端注册的函数，调用和注册的函数名称一致
+    ```javascript
+        <button onclick="ipc_send()">IPC string 测试</button>
+
+         function ipc_send() {
+            ipcRenderer.send('example_event', "test", (response) => {
+                console.log("rsponse string: ")
+                console.log(response);
+            });
+        }
+    ```
+    仓颉端需要注册调用函数
+    ```Cangjie
+        @C
+        func handle_example_event(event: CPointer<Unit>): CPointer<Unit> {
+            logger.info("Example event received")
+            let ipc_value = IpcValue(event)
+            logger.info("IpcValue: ${ipc_value.getString()}")
+
+            let return_value = IpcValue.createString("hello world")
+            return return_value.getNativePtr()
+        }
+
+        // 注册
+        IpcMain.on_js("example_event", handle_example_event)
+    ```
+ 测试示例：
+    ![运行界面](./doc/img/jscall1.png)
+    ![运行界面](./doc/img/jscall2.png)
+
+   
 
 ## 约束与限制
 - 开发环境：windows11

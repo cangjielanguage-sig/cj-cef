@@ -1,6 +1,6 @@
 [dependencies]
   cef = { path = "../", version = "1.0.1" }
-
+  
 [package]
   cjc-version = "0.56.4"
   compile-option = ""
