@@ -1,6 +1,6 @@
 package cef.core
 
-import log.*
+import stdx.log.*
 import cef.ffi.{cef_client_t, cef_life_span_handler_t, cef_browser_t, cef_base_ref_counted_t}
 
 // page_handler* create_page_handler();

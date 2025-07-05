@@ -3,13 +3,14 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.59.6-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
+- [更新](#更新)
 - [介绍](#介绍)
   - [项目特性](#项目特性)
   - [项目扩展说明](#项目扩展说明)
@@ -22,9 +23,13 @@
   - [测试示例](#测试示例)
   - [进程间通信说明](#进程间通信说明)
     - [js 调用仓颉](#js-调用仓颉)
+    - [仓颉调用js](#仓颉调用js)
 - [约束与限制](#约束与限制)
 - [开源协议](#开源协议)
 - [参与贡献](#参与贡献)
+
+## 更新
+- 2023/7/25  切换仓颉版本为1.0.0， 更新进程间通信功能
 
 
 ## 介绍
@@ -51,7 +56,8 @@
     - URL加载渲染
 - 阶段二： js进程间通信 （开发中）
    - js和调用仓颉并返回 (已实现)
-   - 仓颉调用js并返回 (实现中)
+   - 仓颉调用js并返回 (已实现)
+   - 大文件传输 (开发中)
 
 ## 项目架构
 目前架构分两层：仓颉端封装和cef端动态库
@@ -61,6 +67,8 @@
 ```shell
 .
 ├── README.md             #整体介绍
+├── cef_cangjie_c_wrapper #cef capi的封装，用于仓颉调用   
+├── cjbind_tmp            #c结构翻译工具，来自cjbind 库  
 ├── doc                   #文档目录，包括设计文档，API接口文档等
 │   ├── design.md         #设计文档
 │   └── feature_api.md    #特性接口文档
@@ -96,6 +104,10 @@
 - 运行： 需要将lib/cef 下的文件放到编译后输出目录，可执行文件同级目录下（target/release/bin/）， 然后点击main.exe即可运行(或者复制所需依赖资源和库后，cd test ,   cjpm run)
 - 注意： 缺少 libcef.dll (太大，gitcode提交不了)，所以去此地址下载后放入可执行文件同级目录下即可 下载地址： https://download.csdn.net/download/qq_51355375/90286637
 ```
+libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
+链接： 
+[https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1](https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1)
+![](./doc/img/libcef.png)
 
 ### 测试示例
 
@@ -112,16 +124,6 @@ import cef.ipc.*
 import cef.define.*
 
 let logger = getGlobalLogger(("name", "main"))
-
-@C
-func handle_example_event(event: CPointer<Unit>): CPointer<Unit> {
-    logger.info("Example event received")
-    let ipc_value = IpcValue(event)
-    logger.info("IpcValue: ${ipc_value.getString()}")
-
-    let return_value = IpcValue.createString("hello world")
-    return return_value.getNativePtr()
-}
 
 main(args: Array<String>): Int32 {
     let tl = SimpleLogger(Console.stdOut)
@@ -150,8 +152,6 @@ main(args: Array<String>): Int32 {
 
     var browser_view = BrowserView(config)
     var window = Window(config, browser_view)
-
-    IpcMain.on_js("example_event", handle_example_event)
 
     app.launch()
 
@@ -183,29 +183,51 @@ main(args: Array<String>): Int32 {
     ```
     仓颉端需要注册调用函数
     ```Cangjie
-        @C
-        func handle_example_event(event: CPointer<Unit>): CPointer<Unit> {
-            logger.info("Example event received")
-            let ipc_value = IpcValue(event)
+        // 注册js调用函数
+        IpcMain.on("example_event", {ipc_value => 
+            logger.info("string event received")
             logger.info("IpcValue: ${ipc_value.getString()}")
 
-            let return_value = IpcValue.createString("hello world")
-            return return_value.getNativePtr()
-        }
-
-        // 注册
-        IpcMain.on_js("example_event", handle_example_event)
+            return Some(IpcValue.createString("hello js string"))
+            // return None 
+        })
     ```
- 测试示例：
-    ![运行界面](./doc/img/jscall1.png)
-    ![运行界面](./doc/img/jscall2.png)
 
-   
+#### 仓颉调用js
+    - js 注册函数
+    ```js
+        function ipc_call_js() {
+            ipcRenderer.on('call_js', (arg) => {
+                console.log(arg);
+                console.log("cangjie call ......")
+                document.getElementById("test").innerHTML = "<p>仓颉调用js</p>"
+                return 78889
+            });
+        }
+        ipc_call_js()
+
+    ```
+
+    - 仓颉调用函数
+    ```Cangjie
+        // 调用js
+        var param: IpcValue = IpcValue.createString("hello js")
+        let brow = browser_view
+        browser_view.ipcMainSend("call_js", param, {ipcValue =>
+            logger.info("call_js return")
+            logger.info(" call_js Value: ${ipcValue.getInt()}")
+        })
+    ```
+
+ 测试示例：
+    ![运行界面](./doc/img/ipc.png)
+
+注： 测试和使用示例参考test
 
 ## 约束与限制
 - 开发环境：windows11
-- CEF版本：cef_binary_131.3.1+gcb062df+chromium-131.0.6778.109_windows64
-- 仓颉版本：widows native版，0.59.6
+- CEF版本：cef_binary_132.3.2+g4997b2f+chromium-132.0.6834.161_windows64
+- 仓颉版本：widows native版，1.0.0
 
 ## 开源协议
 License

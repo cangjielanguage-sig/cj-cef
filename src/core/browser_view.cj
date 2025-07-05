@@ -1,6 +1,6 @@
 package cef.core
 
-import log.*
+import stdx.log.*
 import std.env.*
 import cef.ffi.*
 import cef.config.*
@@ -22,12 +22,13 @@ foreign func browser_view_create(
 foreign func load_url(browser_view: CPointer<cef_browser_view_t>, url: CString): Unit
 // void load_file(cef_browser_view_t *browser_view, const char *html);
 foreign func load_file(browser_view: CPointer<cef_browser_view_t>, html: CString): Unit
-// void ipc_main_send(cef_browser_t *browser, const char *event_name, IPC_Value *value, void (*callback)(IPC_Value *value));
+// 发送消息给渲染进程, 调用js， request_id 0， 返回， 1， 无返回
+// void ipc_main_send(cef_browser_view_t *browser_view, const char *event_name, void  *value, int request_id);
 foreign func ipc_main_send(
     browser: CPointer<cef_browser_view_t>,
     event_name: CString,
     value: CPointer<Unit>,
-    callback: CFunc<(CPointer<Unit>) -> Unit>
+    request_id: Int32
 ): Unit
 
 public class BrowserView {
@@ -79,10 +80,18 @@ public class BrowserView {
     }
 
     // 调用js 函数
-    public func ipcMainSend(channel: String, data: IpcValue, callback!: CFunc<(CPointer<Unit>) -> Unit> = CFunc<(CPointer<Unit>) -> Unit>(CPointer<Unit>())) {
-        unsafe {
+    public func ipcMainSend(channel: String, data: IpcValue, callback: Option<(args: IpcValue) -> Unit>) {
+        unsafe 
+        {
             let cs_channel = LibC.mallocCString(channel)
-            ipc_main_send(this.native, cs_channel, data.getNativePtr(), callback)
+            match (callback) {
+                case Some(callback) => 
+                    IpcMain.send(channel, callback)
+                    ipc_main_send(this.native, cs_channel, data.getNativePtr(), 1)
+                case None =>
+                    ipc_main_send(this.native, cs_channel, data.getNativePtr(), 0)
+            }
+            LibC.free(cs_channel)
         }
     }
 

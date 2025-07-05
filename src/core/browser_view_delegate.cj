@@ -1,6 +1,6 @@
 package cef.core
 
-import log.*
+import stdx.log.*
 import std.env.*
 import cef.ffi.cef_browser_view_delegate_t
 

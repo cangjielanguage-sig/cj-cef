@@ -1,9 +1,10 @@
 package cef.core
 
-import log.*
+import stdx.log.*
 import std.env.*
 import cef.ffi.*
 import cef.config.*
+import cef.ipc.IpcMain
 
 // int initialize_cef(void *args, struct _cef_settings_t *settings, cef_app_t *application, void *windows_sandbox_info)
 foreign func initialize_cef(
@@ -72,6 +73,9 @@ public class App {
                 log.error("Failed to initialize CEF")
                 return exit(-1)
             }
+
+            // 注册js调用分发器
+            IpcMain.register_handler()
         }
     }
 
@@ -79,7 +83,9 @@ public class App {
         // 执行子进程
         unsafe {
             run_message_loop()
+            log.info("Message loop started")
             shutdown_cef()
+            log.info("Message shutdown_cef ended")
         }
         return 0
     } 

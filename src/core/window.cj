@@ -1,6 +1,6 @@
 package cef.core
 
-import log.*
+import stdx.log.*
 import cef.ffi.{cef_window_t, cef_window_delegate_t, cef_browser_view_t, cef_panel_t, cef_view_t, cef_string_t}
 import cef.config.AppConfig
 

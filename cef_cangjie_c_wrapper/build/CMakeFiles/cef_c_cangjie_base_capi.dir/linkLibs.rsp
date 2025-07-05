@@ -1,0 +1,1 @@
+ "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/../lib/cef/libcef.lib" -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

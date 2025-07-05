@@ -10,6 +10,7 @@
     <script src="./a.js"></script>
     <a href="test.html" target="_blank">打开一个新窗口</a>
     <br />
+    <div id="test"></div>
     <button onclick="ipc_send()">IPC string 测试</button>
 
     <button onclick="ipc_send_int()">IPC int 测试</button>
@@ -33,6 +34,8 @@
         function ipc_call_js() {
             ipcRenderer.on('call_js', (arg) => {
                 console.log(arg);
+                console.log("cangjie call ......")
+                document.getElementById("test").innerHTML = "<p>仓颉调用js</p>"
                 return 78889
             });
         }

@@ -1,0 +1,284 @@
+[
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\main.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\main.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/main.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\app.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/app.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/app.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\browser_view.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\browser_view.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/browser_view.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/browser_view.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\browser_view_delegate.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\browser_view_delegate.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/browser_view_delegate.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/browser_view_delegate.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\cef_c_wrapper.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\cef_c_wrapper.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/cef_c_wrapper.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/cef_c_wrapper.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\http_scheme_factory.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\http_scheme_factory.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/http_scheme_factory.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/http_scheme_factory.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\ipc\\ipc_common.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_common.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_common.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/ipc/ipc_common.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\ipc\\ipc_main.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_main.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_main.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/ipc/ipc_main.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\ipc\\ipc_renderer.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_renderer.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_renderer.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/ipc/ipc_renderer.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\ipc\\ipc_value.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_value.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_value.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/ipc/ipc_value.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\other_process.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\other_process.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/other_process.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/other_process.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\page_handler.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\page_handler.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/page_handler.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/page_handler.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\renderer.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\renderer.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/renderer.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/renderer.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\stream_resource_handler.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\stream_resource_handler.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/stream_resource_handler.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/stream_resource_handler.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\command_line_utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\command_line_utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/command_line_utils.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/command_line_utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\file_utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\file_utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/file_utils.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/file_utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\hash_map.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\hash_map.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/hash_map.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/hash_map.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\json.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\json.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/json.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/json.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\list.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\list.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/list.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/list.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\log_util.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\log_util.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/log_util.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/log_util.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\post_task.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\post_task.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/post_task.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/post_task.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\type_conversion.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\type_conversion.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/type_conversion.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\tools\\utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/utils.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\window.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\app.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/app.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/app.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\browser_view.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\browser_view.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/browser_view.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/browser_view.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\browser_view_delegate.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\browser_view_delegate.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/browser_view_delegate.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/browser_view_delegate.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\cef_c_wrapper.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\cef_c_wrapper.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/cef_c_wrapper.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/cef_c_wrapper.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\http_scheme_factory.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\http_scheme_factory.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/http_scheme_factory.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/http_scheme_factory.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\ipc\\ipc_common.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_common.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_common.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/ipc/ipc_common.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\ipc\\ipc_main.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_main.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_main.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/ipc/ipc_main.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\ipc\\ipc_renderer.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_renderer.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_renderer.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/ipc/ipc_renderer.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\ipc\\ipc_value.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\ipc\\ipc_value.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/ipc/ipc_value.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/ipc/ipc_value.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\other_process.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\other_process.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/other_process.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/other_process.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\page_handler.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\page_handler.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/page_handler.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/page_handler.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\renderer.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\renderer.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/renderer.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/renderer.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\stream_resource_handler.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\stream_resource_handler.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/stream_resource_handler.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/stream_resource_handler.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\command_line_utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\command_line_utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/command_line_utils.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/command_line_utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\file_utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\file_utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/file_utils.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/file_utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\hash_map.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\hash_map.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/hash_map.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/hash_map.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\json.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\json.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/json.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/json.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\list.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\list.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/list.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/list.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\log_util.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\log_util.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/log_util.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/log_util.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\post_task.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\post_task.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/post_task.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/post_task.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\type_conversion.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\type_conversion.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/type_conversion.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/type_conversion.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\tools\\utils.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\tools\\utils.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/utils.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/tools/utils.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\window.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window.c.obj"
+}
+]

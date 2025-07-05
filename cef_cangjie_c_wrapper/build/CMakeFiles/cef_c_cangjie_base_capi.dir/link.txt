@@ -1,0 +1,3 @@
+C:\software\cmake-3.31.2\bin\cmake.exe -E rm -f CMakeFiles\cef_c_cangjie_base_capi.dir/objects.a
+C:\software\mingw64\bin\ar.exe qc CMakeFiles\cef_c_cangjie_base_capi.dir/objects.a @CMakeFiles\cef_c_cangjie_base_capi.dir\objects1.rsp
+C:\software\mingw64\bin\gcc.exe -g -Wl,--whole-archive CMakeFiles\cef_c_cangjie_base_capi.dir/objects.a -Wl,--no-whole-archive -o cef_c_cangjie_base_capi.exe -Wl,--out-implib,libcef_c_cangjie_base_capi.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\cef_c_cangjie_base_capi.dir\linkLibs.rsp
