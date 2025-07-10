@@ -1,0 +1,17 @@
+[33mwarning[0m: class 'Console' is deprecated. Use related global functions in the std.env instead.
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main.cj:16:23:
+   [36m| [0m
+[36m16[0m [36m| [0mlet tl = SimpleLogger(Console.stdOut)[0m
+   [36m| [0m                      [33m^^^^^^^ deprecated[0m
+   [36m| [0m
+   [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff deprecated`
+
+[33mwarning[0m: unused variable:'args'
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main.cj:18:6:
+   [36m| [0m
+[36m18[0m [36m| [0mmain(args: Array<String>): Int32 {[0m
+   [36m| [0m     [33m^^^^ unused variable[0m
+   [36m| [0m
+   [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+2 warnings generated, 2 warnings printed.

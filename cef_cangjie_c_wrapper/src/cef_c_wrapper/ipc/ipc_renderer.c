@@ -279,7 +279,7 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
             execute_js_function_single_arg(callbackFunc, event_data_v8);
             hashmap_remove(ipcRenderer_callback_map, event_name_utf8.str);
             context->exit(context);
-            LOG_ERROR("execute_js_function_single_arg end ");
+            LOG_DEBUG("execute_js_function_single_arg end ");
         }
         ret_value = 1;
     }

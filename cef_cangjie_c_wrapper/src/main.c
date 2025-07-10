@@ -93,7 +93,7 @@ int main(int argc, char *argv[]) {
     browser_view = browser_view_create(page, browser_settings, NULL, NULL, view_delegate);
     g_browseer = browser_view;
     LOG_DEBUG("browser_view ref count-----------------%d\n",
-           browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));
+              browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));
     // window_delegate_ref_t *window_delegate = create_window_delegate_ref(browser_view, -1, -1, 800, 600);
     // window_delegate->ref_count.add_ref(&window_delegate->ref_count);
     // cef_window_t *window = window_create_top_level(&window_delegate->cef_window_delegate);

@@ -35,8 +35,9 @@ void command_line_init_t(cef_command_line_t *self, int argc, char *argv[]) {
 // 判断进程类型
 // mian 0
 // redderer 1
-// 其他 2
-
+// utility 2
+// gpu-process 3
+// other 4
 int hash_process(cef_command_line_t *self) {
     LOG_DEBUG("start");
 
@@ -47,7 +48,7 @@ int hash_process(cef_command_line_t *self) {
     LOG_DEBUG("hash %d", hash);
     // 是否是主进程
     if (!hash) {
-        LOG_DEBUG("main");
+        LOG_DEBUG("--type=main");
         type = 0;
     } else {
         // 获取type值
@@ -58,11 +59,17 @@ int hash_process(cef_command_line_t *self) {
             cef_string_utf16_to_utf8(type_value->str, type_value->length, &type_utf8);
 
             if (strcmp(type_utf8.str, "renderer") == 0) {
-                LOG_DEBUG("renderer");
+                LOG_DEBUG("--type=renderer");
                 type = 1;
-            } else {
-                LOG_DEBUG("other");
+            } else if (strcmp(type_utf8.str, "utility") == 0) {
+                LOG_DEBUG("--type=utility");
                 type = 2;
+            } else if (strcmp(type_utf8.str, "gpu-process") == 0) {
+                LOG_DEBUG("--type=gpu");
+                type = 3;
+            } else {
+                LOG_DEBUG("--type=other");
+                type = 4;
             }
 
             cef_string_utf8_clear(&type_utf8);

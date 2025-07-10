@@ -363,4 +363,7 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/other_process.c.obj: \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_v8_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_task_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_resource_bundle_handler_capi.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_scheme_capi.h
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_scheme_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stdio_s.h

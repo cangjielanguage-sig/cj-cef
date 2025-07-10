@@ -1,5 +1,5 @@
 <div align="center">
-<h1>cef_cangjie_wrapper</h1>
+<h1>cef_cangjie_c_wrapper</h1>
 </div>
 
 ## 介绍

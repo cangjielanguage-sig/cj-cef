@@ -8,12 +8,21 @@ foreign func command_line_create(): CPointer<cef_command_line_t>
 // 初始化
 // CEF_C_WRAPPER_EXPORT void command_line_init(cef_command_line_t *command_line, int argc, char *argv[]);
 foreign func command_line_init(command_line: CPointer<cef_command_line_t>, argc: Int32, argv: CPointer<CString>): Unit
-// 判断进程类型  mian 0 , redderer 1, 其他 2
+// 判断进程类型
+// mian 0
+// redderer 1
+// utility 2
+// gpu-process 3
+// other 4
 // CEF_C_WRAPPER_EXPORT int command_line_process_type(cef_command_line_t *command_line);
 foreign func command_line_process_type(command_line: CPointer<cef_command_line_t>): Int32
 
 public class CommandLine {
     private var native: CPointer<cef_command_line_t>
+
+    public init(native: CPointer<cef_command_line_t>) {
+        this.native = native
+    }
 
     public init(args: Array<String>) {
         unsafe {
@@ -38,6 +47,7 @@ public class CommandLine {
             LibC.free(p)
         }
     }
+
 
     public func getProcessType(): Int32 {
         let process_type = unsafe { command_line_process_type(native) }

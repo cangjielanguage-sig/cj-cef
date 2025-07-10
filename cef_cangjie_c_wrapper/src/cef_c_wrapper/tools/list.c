@@ -73,7 +73,7 @@ int list_find_ptr(List *list, void *key_ptr) {
             return i;
         }
     }
-    printf("find ptr %p\n");
+    printf("find ptr\n");
     return -1;
 }
 

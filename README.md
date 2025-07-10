@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
@@ -29,7 +29,8 @@
 - [参与贡献](#参与贡献)
 
 ## 更新
-- 2023/7/25  切换仓颉版本为1.0.0， 更新进程间通信功能
+- 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
+- 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
 
 
 ## 介绍
@@ -45,19 +46,21 @@
 - 在仓颉中嵌入或使用浏览器的能力
 
 ### 项目扩展说明
-- 在c端封装部分功能做默认配置，减少仓颉端封装的复杂度，出CEF原有封装外， libcef_c_wrapper.dll 是在cefcapi的基础上进行的c接口封装
-- 保留cefcapi和仓颉的映射接口， 相关接口映射基本已经封装完全，详见src/ffi 目录下, 因此可保留cef大部分原有接口和结构的相关映射，对于熟悉cef的开发者，可直接在仓颉端扩展和开发cef相关功能和实现
+- 在c端封装部分功能做默认配置，减少仓颉端封装的复杂度，提高执行效率，是在cefcapi的基础上进行的c接口封装，见libcef_c_wrapper.dll 
+- 保留cefcapi和仓颉的映射接口， 相关接口映射基本已经封装完全，详见src/ffi 目录下, 因此可保留cef大部分原有接口和结构的相关映射，对于熟悉CEF和仓颉跨语言调用的开发者，可直接在仓颉端扩展和开发cef相关功能和实现
 
 ### 项目计划
 - 阶段一：基础框架封装实现（完善补充中）
   - 已经实现功能：
     - 窗口管理(窗口创建、窗口大小、窗口位置、标题、图标设置、子视图插入、弹窗管理等)
+    - 窗口最大、最小、关闭、全屏、隐藏、显示控制接口
     - 本地HTML、js、css等加载渲染
     - URL加载渲染
 - 阶段二： js进程间通信 （开发中）
    - js和调用仓颉并返回 (已实现)
    - 仓颉调用js并返回 (已实现)
    - 大文件传输 (开发中)
+ - 阶段三： 无边框窗口支持 （开发中）
 
 ## 项目架构
 目前架构分两层：仓颉端封装和cef端动态库
@@ -100,9 +103,12 @@
 ```shell
 - 编译： 
     - cd test
-    - cjpm build
-- 运行： 需要将lib/cef 下的文件放到编译后输出目录，可执行文件同级目录下（target/release/bin/）， 然后点击main.exe即可运行(或者复制所需依赖资源和库后，cd test ,   cjpm run)
+    - cjpm run
+- 运行： 本地资源加载，需要将所需资源（html, css, js， 图片，图标等按相对路径放到可执行文件同级目录下（target/release/bin/），然后直接在test下执行cjpm run (或者复制所需依赖资源和库后，cd test ,   cjpm build 然后点击main.exe即可运行)
 - 注意： 缺少 libcef.dll (太大，gitcode提交不了)，所以去此地址下载后放入可执行文件同级目录下即可 下载地址： https://download.csdn.net/download/qq_51355375/90286637
+
+注意： 使用cjpm build 编译后点击可执行文件运行需要将依赖的dll文件放在可执行文件同级目录下, 还有需要的资源文件等也要按相对路径方式放到可执行文件同级目录下
+
 ```
 libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
 链接： 
@@ -114,23 +120,26 @@ libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dl
 ```cangjie
 package cef_test
 
-import log.*
-import logger.*
+import stdx.log.*
+import stdx.logger.*
 import std.env.*
 import std.console.Console
+import std.sync.*
+import std.collection.*
 import cef.core.*
+import cef.core.App
 import cef.config.*
 import cef.ipc.*
 import cef.define.*
 
 let logger = getGlobalLogger(("name", "main"))
+let tl = SimpleLogger(Console.stdOut)
 
 main(args: Array<String>): Int32 {
-    let tl = SimpleLogger(Console.stdOut)
     tl.level = LogLevel.TRACE
     setGlobalLogger(tl)
 
-    var config = AppConfig()
+    let config = AppConfig()
         .browserConfig {
             config =>
             // config.setURL("http://www.baidu.com")
@@ -146,26 +155,66 @@ main(args: Array<String>): Int32 {
                 .setPopupWindowIcon("icon/icon.png")
                 .setPopupWindowTitle("CangjieCEFPoupWindow")
         }
+    // let app = App(config)
 
-    let app = App(config)
-    app.initialize()
+    App.initialize(config)
 
-    var browser_view = BrowserView(config)
-    var window = Window(config, browser_view)
+    let browser_view = BrowserView(config)
+    let window = Window(config, browser_view)
 
-    app.launch()
+    // 注册js调用函数
+    IpcMain.on(
+        "example_event",
+        {
+            ipc_value =>
+            logger.info("string event received")
+            logger.info("IpcValue: ${ipc_value.getString()}")
+
+            return Some(IpcValue.createString("hello js string"))
+            // return None 
+        }
+    )
+
+    // 注册js调用函数
+    IpcMain.on(
+        "example_event_int",
+        {
+            ipcValue =>
+            logger.info("int event received")
+            logger.info("IpcValue int : ${ipcValue.getInt()}")
+
+            // 调用js
+            var param: IpcValue = IpcValue.createString("hello js")
+            let brow = browser_view
+            browser_view.ipcMainSend(
+                "call_js",
+                param,
+                {
+                    ipcValue =>
+                    logger.info("call_js return")
+                    logger.info(" call_js Value: ${ipcValue.getInt()}")
+                    window.maximize()
+                }
+            )
+
+            return Some(IpcValue.createInt(8989899))
+        }
+    )
+
+    App.launch()
 
     return 0
 }
+
 
 ```
 
 执行结果如下：
 - 本地html加载
-![运行界面](./doc/img/html.png)
+![运行界面](./doc/img/html1.png)
 
 - 网络URL加载
-![运行界面](./doc/img/url.png)
+![运行界面](./doc/img/url1.png)
 
 ### 进程间通信说明
   通过进程间通信，实现js和仓颉的通信，数据通过特定结构封装，暂时支持单参数， 参数类型支持Bool, Float64, Int32, String

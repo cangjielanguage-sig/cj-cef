@@ -47,6 +47,7 @@ public class BrowserViewDelegate {
 
     ~init() {
         unsafe {
+            logger.info("free browser view delegate")
             LibC.free(native)
         }
     }

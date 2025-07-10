@@ -24,6 +24,10 @@ public class RendererApp {
         }
     }
 
+    public init(native: CPointer<renderer_app>) {
+        this.native = native
+    }
+
     public func getNative(): CPointer<renderer_app> {
         return native
     }

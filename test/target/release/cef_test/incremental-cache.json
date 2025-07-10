@@ -1,0 +1,14 @@
+{
+  "packageInformation": {
+    "cef_test": {
+      "rootPackageName": "cef_test",
+      "fileNameHash": "1677117421349065376",
+      "timeStamp": 1752109912,
+      "isBuilt": true,
+      "exeName": "main",
+      "hasSubPkgs": false
+    }
+  },
+  "jsonHash": "-8637618930724126595",
+  "rootPackageName": "cef_test"
+}

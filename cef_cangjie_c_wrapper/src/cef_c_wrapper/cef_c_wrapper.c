@@ -22,7 +22,7 @@ cef_settings_t *init_settings_t() {
     cef_settings_t *settings = (cef_settings_t *)calloc(1, sizeof(cef_settings_t));
     settings->size = sizeof(cef_settings_t);
     settings->log_severity = LOGSEVERITY_VERBOSE;
-    settings->no_sandbox = 1;
+    // settings->no_sandbox = 1;
     LOG_DEBUG( "cef_settings_t size %d", sizeof(cef_settings_t));
     return settings;
 }

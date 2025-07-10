@@ -56,14 +56,6 @@ public class Window {
         }
     }
 
-    public func show() {
-        unsafe {
-            var window_t = native.read()
-            window_t.show(native)
-            native.write(window_t)
-        }
-    }
-
     public func setTitle(title: String) {
         unsafe {
             let s = LibC.mallocCString(title)
@@ -86,12 +78,88 @@ public class Window {
         }
     }
 
+     public func show() {
+        unsafe {
+            var window_t = native.read()
+            window_t.show(native)
+            native.write(window_t)
+        }
+    }
+
+    public func hide() {
+        unsafe {
+            var window_t = native.read()
+            window_t.hide(native)
+            native.write(window_t)
+        }
+    }
+
+    public func close() {
+        unsafe {
+            var window_t = native.read()
+            window_t.close(native)
+            native.write(window_t)
+        }
+    }
+
+    public func maximize() {
+        unsafe {
+            var window_t = native.read()
+            window_t.maximize(native)
+            native.write(window_t)
+        }
+    }
+
+    public func minimize() {
+        unsafe {
+            var window_t = native.read()
+            window_t.minimize(native)
+            native.write(window_t)
+        }
+    }
+
+    public func restore() {
+        unsafe {
+            var window_t = native.read()
+            window_t.restore(native)
+            native.write(window_t)
+        }
+    }
+
+    public func set_fullscreen(fullscreen: Bool) { 
+        unsafe {
+            let fullscreen_c: Int32 = if (fullscreen) { 1 } else { 0 }
+            var window_t = native.read()
+            window_t.set_fullscreen(native, fullscreen_c)
+            native.write(window_t)
+        }
+    }
+
+    public func is_maximized(): Bool {
+        unsafe {
+            return native.read().is_maximized(native) != 0
+        }
+    }
+
+    public func is_minimized(): Bool {
+        unsafe {
+            return native.read().is_minimized(native) != 0
+        }
+    }
+
+    public func is_fullscreen(): Bool {
+        unsafe {
+            return native.read().is_fullscreen(native) != 0
+        }
+    }
+
     public func getNativePtr(): CPointer<cef_window_t> {
         return native
     }
 
     ~init() {
         unsafe {
+            logger.info("free window")
             LibC.free(native)
         }
     }
@@ -142,6 +210,7 @@ public class WindowDelegate {
 
     ~init() {
         // 释放window_delegate
+        logger.info("free window_delegate")
         unsafe { LibC.free(native) }
     }
 }

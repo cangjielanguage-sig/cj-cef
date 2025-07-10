@@ -97,6 +97,7 @@ public class BrowserView {
 
     ~init() {
         unsafe {
+            logger.info("free browser view")
             LibC.free(native)
         }
     }

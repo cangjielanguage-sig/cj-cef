@@ -23,6 +23,10 @@ public class OtherApp {
         }
     }
 
+    public init(native: CPointer<other_app>) {
+        this.native = native
+    }
+
     public func getNative(): CPointer<other_app> {
         return native
     }

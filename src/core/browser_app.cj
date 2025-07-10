@@ -24,6 +24,10 @@ public class BrowserApp {
         }
     }
 
+    public init(native: CPointer<browser_app>) {
+        this.native = native
+    }
+
       public func getCefApp(): CPointer<cef_app_t> {
         let cef_app = unsafe {get_browser_app(native)}
         return cef_app
