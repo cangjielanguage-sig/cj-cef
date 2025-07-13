@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=5b34d6cb46ae29d2934b0f3eeecac8e03a9654dd$
+// $hash=965da5d7c93b61b4ce758db80f1c49ceeb2cd9e9$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_FRAME_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_FRAME_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
@@ -119,6 +123,8 @@ extern "C" {
 ///
 /// The functions of this structure will be called on the UI thread unless
 /// otherwise indicated.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_frame_handler_t {
   ///

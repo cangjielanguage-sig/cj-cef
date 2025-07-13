@@ -446,6 +446,21 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.s"
 	C:\software\mingw64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\window.c -o CMakeFiles\cef_c_cangjie_base_capi.dir\src\cef_c_wrapper\window.c.s
 
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj: CMakeFiles/cef_c_cangjie_base_capi.dir/flags.make
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj: CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj: C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window_delegate.c
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj: CMakeFiles/cef_c_cangjie_base_capi.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building C object CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj"
+	C:\software\mingw64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj -MF CMakeFiles\cef_c_cangjie_base_capi.dir\src\cef_c_wrapper\window_delegate.c.obj.d -o CMakeFiles\cef_c_cangjie_base_capi.dir\src\cef_c_wrapper\window_delegate.c.obj -c C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\window_delegate.c
+
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.i"
+	C:\software\mingw64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\window_delegate.c > CMakeFiles\cef_c_cangjie_base_capi.dir\src\cef_c_wrapper\window_delegate.c.i
+
+CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.s"
+	C:\software\mingw64\bin\gcc.exe $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\window_delegate.c -o CMakeFiles\cef_c_cangjie_base_capi.dir\src\cef_c_wrapper\window_delegate.c.s
+
 # Object files for target cef_c_cangjie_base_capi
 cef_c_cangjie_base_capi_OBJECTS = \
 "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj" \
@@ -472,7 +487,8 @@ cef_c_cangjie_base_capi_OBJECTS = \
 "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/post_task.c.obj" \
 "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj" \
 "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj" \
-"CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj"
+"CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj" \
+"CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj"
 
 # External object files for target cef_c_cangjie_base_capi
 cef_c_cangjie_base_capi_EXTERNAL_OBJECTS =
@@ -502,12 +518,13 @@ cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wr
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj
+cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/build.make
-cef_c_cangjie_base_capi.exe: C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/../lib/cef/libcef.lib
+cef_c_cangjie_base_capi.exe: C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/lib/cef/libcef.lib
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/linkLibs.rsp
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/objects1.rsp
 cef_c_cangjie_base_capi.exe: CMakeFiles/cef_c_cangjie_base_capi.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Linking C executable cef_c_cangjie_base_capi.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Linking C executable cef_c_cangjie_base_capi.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\cef_c_cangjie_base_capi.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

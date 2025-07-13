@@ -38,6 +38,8 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/browser_view_delegate.c.obj: \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/limits.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/syslimits.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/limits.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_hash.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_versions.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \
@@ -359,15 +361,16 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/browser_view_delegate.c.obj: \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_ssl_info_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_unresponsive_process_callback_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_view_delegate_capi.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/window.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/window_delegate.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_window_delegate_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_panel_delegate_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_browser_view_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_view_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_window_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_display_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_overlay_controller_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_panel_capi.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_panel_delegate_capi.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_window_delegate_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/window.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/log_util.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/file_utils.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \

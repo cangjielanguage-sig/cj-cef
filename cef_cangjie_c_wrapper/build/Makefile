@@ -789,6 +789,33 @@ src/cef_c_wrapper/window.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window.c.s
 .PHONY : src/cef_c_wrapper/window.c.s
 
+src/cef_c_wrapper/window_delegate.obj: src/cef_c_wrapper/window_delegate.c.obj
+.PHONY : src/cef_c_wrapper/window_delegate.obj
+
+# target to build an object file
+src/cef_c_wrapper/window_delegate.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window_delegate.c.obj
+.PHONY : src/cef_c_wrapper/window_delegate.c.obj
+
+src/cef_c_wrapper/window_delegate.i: src/cef_c_wrapper/window_delegate.c.i
+.PHONY : src/cef_c_wrapper/window_delegate.i
+
+# target to preprocess a source file
+src/cef_c_wrapper/window_delegate.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window_delegate.c.i
+.PHONY : src/cef_c_wrapper/window_delegate.c.i
+
+src/cef_c_wrapper/window_delegate.s: src/cef_c_wrapper/window_delegate.c.s
+.PHONY : src/cef_c_wrapper/window_delegate.s
+
+# target to generate assembly for a file
+src/cef_c_wrapper/window_delegate.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window_delegate.c.s
+.PHONY : src/cef_c_wrapper/window_delegate.c.s
+
 src/main.obj: src/main.c.obj
 .PHONY : src/main.obj
 
@@ -895,6 +922,9 @@ help:
 	@echo ... src/cef_c_wrapper/window.obj
 	@echo ... src/cef_c_wrapper/window.i
 	@echo ... src/cef_c_wrapper/window.s
+	@echo ... src/cef_c_wrapper/window_delegate.obj
+	@echo ... src/cef_c_wrapper/window_delegate.i
+	@echo ... src/cef_c_wrapper/window_delegate.s
 	@echo ... src/main.obj
 	@echo ... src/main.i
 	@echo ... src/main.s

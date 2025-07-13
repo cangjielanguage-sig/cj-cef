@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=9b939a05b46a94c7ce04a2e81607d82efd83c31d$
+// $hash=06efd881efedad55a31769af58c3fd2b52d68b70$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_IMAGE_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_IMAGE_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_values_capi.h"
@@ -54,6 +58,8 @@ extern "C" {
 /// then the image at scale factor 2.0 should be 200x200 pixels -- both images
 /// will display with a DIP size of 100x100 units. The functions of this
 /// structure can be called on any browser process thread.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_image_t {
   ///

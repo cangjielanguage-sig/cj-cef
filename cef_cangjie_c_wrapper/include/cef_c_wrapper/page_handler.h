@@ -1,7 +1,7 @@
 #ifndef PAGE_HANDELER_H
 #define PAGE_HANDELER_H
 
-#include <stdatomic.h>
+
 #include <stddef.h>
 
 #include "capi/cef_app_capi.h"

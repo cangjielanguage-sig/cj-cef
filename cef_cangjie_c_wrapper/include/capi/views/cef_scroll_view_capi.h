@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=d84797dd2d86272af79359bb6c4324632bd354bc$
+// $hash=2f44c2870fbce537e0c3ec1c82c30686f7d3c7e9$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_SCROLL_VIEW_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_SCROLL_VIEW_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/views/cef_view_capi.h"
 
@@ -50,6 +54,8 @@ extern "C" {
 /// A ScrollView will show horizontal and/or vertical scrollbars when necessary
 /// based on the size of the attached content view. Methods must be called on
 /// the browser process UI thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_scroll_view_t {
   ///

@@ -31,6 +31,8 @@
 ## 更新
 - 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
 - 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
+- 2025/7/13 切换cef版本为 cef_binary_138.0.21+g54811fe+chromium-138.0.7204.101_windows64， 补充完善部分窗口及浏览器视图管理功能
+
 
 
 ## 介绍
@@ -139,6 +141,12 @@ main(args: Array<String>): Int32 {
     tl.level = LogLevel.TRACE
     setGlobalLogger(tl)
 
+    let hash = App.hashApi()
+    if (hash) {
+        logger.error("App hash: false");
+        return -1;
+    }
+
     let config = AppConfig()
         .browserConfig {
             config =>
@@ -152,7 +160,7 @@ main(args: Array<String>): Int32 {
                 .setTitle("CangjieCEF")
                 .setPopupWindowHeight(600)
                 .setPopupWindowWidth(800)
-                .setPopupWindowIcon("icon/icon.png")
+                .setPopupWindowIcon("icon/icon1.png")
                 .setPopupWindowTitle("CangjieCEFPoupWindow")
         }
     // let app = App(config)
@@ -205,6 +213,7 @@ main(args: Array<String>): Int32 {
 
     return 0
 }
+
 
 
 ```
@@ -275,7 +284,7 @@ main(args: Array<String>): Int32 {
 
 ## 约束与限制
 - 开发环境：windows11
-- CEF版本：cef_binary_132.3.2+g4997b2f+chromium-132.0.6834.161_windows64
+- CEF版本： cef_binary_138.0.21+g54811fe+chromium-138.0.7204.101_windows64
 - 仓颉版本：widows native版，1.0.0
 
 ## 开源协议

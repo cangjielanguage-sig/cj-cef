@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=2f254f4b44ab9925ebe6c6edd6552785e2eba3e4$
+// $hash=69993ccc7b3ffcb04b8a892d6607a005b6e8dcc9$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_PRINT_SETTINGS_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_PRINT_SETTINGS_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 
@@ -48,6 +52,8 @@ extern "C" {
 
 ///
 /// Structure representing print settings.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_print_settings_t {
   ///

@@ -1,5 +1,13 @@
 {
   "packageInformation": {
+    "cef.types": {
+      "rootPackageName": "cef",
+      "fileNameHash": "6360525348937350473",
+      "timeStamp": 1743858836,
+      "isBuilt": true,
+      "exeName": "",
+      "hasSubPkgs": false
+    },
     "cef": {
       "rootPackageName": "cef",
       "fileNameHash": "-3457895764098293649",
@@ -8,18 +16,10 @@
       "exeName": "",
       "hasSubPkgs": true
     },
-    "cef.define": {
+    "cef.ffi": {
       "rootPackageName": "cef",
-      "fileNameHash": "5359959022593575387",
-      "timeStamp": 1746956484,
-      "isBuilt": true,
-      "exeName": "",
-      "hasSubPkgs": false
-    },
-    "cef.types": {
-      "rootPackageName": "cef",
-      "fileNameHash": "6360525348937350473",
-      "timeStamp": 1743858836,
+      "fileNameHash": "6494011828944829691",
+      "timeStamp": 1743908332,
       "isBuilt": true,
       "exeName": "",
       "hasSubPkgs": false
@@ -32,10 +32,10 @@
       "exeName": "",
       "hasSubPkgs": false
     },
-    "cef.ffi": {
+    "cef.define": {
       "rootPackageName": "cef",
-      "fileNameHash": "6494011828944829691",
-      "timeStamp": 1743908332,
+      "fileNameHash": "5359959022593575387",
+      "timeStamp": 1746956484,
       "isBuilt": true,
       "exeName": "",
       "hasSubPkgs": false
@@ -50,8 +50,8 @@
     },
     "cef.core": {
       "rootPackageName": "cef",
-      "fileNameHash": "9104316045355584634",
-      "timeStamp": 1752075207,
+      "fileNameHash": "-71877988614038274",
+      "timeStamp": 1752395517,
       "isBuilt": true,
       "exeName": "",
       "hasSubPkgs": false

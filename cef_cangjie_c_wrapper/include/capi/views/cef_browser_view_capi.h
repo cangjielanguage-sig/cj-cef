@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=7a7a34ed8861f059e0dfe9712b44a134411dd0f2$
+// $hash=a3eb8a6dade40d321ec728f9cec5ba41d054c139$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_BROWSER_VIEW_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_BROWSER_VIEW_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_browser_capi.h"
 #include "include/capi/views/cef_browser_view_delegate_capi.h"
@@ -51,6 +55,8 @@ extern "C" {
 ///
 /// A View hosting a cef_browser_t instance. Methods must be called on the
 /// browser process UI thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_browser_view_t {
   ///

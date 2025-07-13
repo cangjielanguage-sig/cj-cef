@@ -47,6 +47,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj.d"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj.d"
+  "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj"
+  "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj.d"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj.d"
   "cef_c_cangjie_base_capi.exe"

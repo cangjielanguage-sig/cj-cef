@@ -13,6 +13,7 @@ import cef.ipc.*
 //                                                              browser_view_delegate *delegate)
 foreign func browser_view_create(
     page: CPointer<page_handler>,
+    url: CString,
     settings: CPointer<cef_browser_settings_t>,
     extra_info: CPointer<cef_dictionary_value_t>,
     request_context: CPointer<cef_request_context_t>,
@@ -52,8 +53,12 @@ public class BrowserView {
                 config.window_config.popup_window_icon, title: config.window_config.popup_window_title)
             page_handler = PageHandler()
 
-            native = browser_view_create(page_handler.getNativePtr(), config.browser_settings.getNative(),
+            let c_url = LibC.mallocCString(config.browser_config.urlValue)
+
+            native = browser_view_create(page_handler.getNativePtr(), c_url, config.browser_settings.getNative(),
                 CPointer<cef_dictionary_value_t>(), CPointer<cef_request_context_t>(), view_delegate.getNativePtr())
+
+            LibC.free(c_url)
         }
     }
 

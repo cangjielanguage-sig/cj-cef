@@ -43,6 +43,8 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/command_line_util
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_string_map.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_string_multimap.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_types.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_hash.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_versions.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \

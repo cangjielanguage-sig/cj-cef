@@ -32,6 +32,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/type_conversion.c" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj" "gcc" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj.d"
   "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/tools/utils.c" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj" "gcc" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj.d"
   "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window.c" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj" "gcc" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj.d"
+  "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window_delegate.c" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj" "gcc" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj.d"
   "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/main.c" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj" "gcc" "CMakeFiles/cef_c_cangjie_base_capi.dir/src/main.c.obj.d"
   )
 

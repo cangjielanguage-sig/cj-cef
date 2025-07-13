@@ -1,7 +1,7 @@
 #include "base_ref_counted.h"
 
 
-#include <stdatomic.h>
+// #include <stdatomic.h>
 
 
 void CEF_CALLBACK add_ref(struct _cef_base_ref_counted_t* self) {

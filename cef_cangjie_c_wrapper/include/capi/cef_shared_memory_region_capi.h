@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=44992e464691ad934ba23f02438d01dac080247d$
+// $hash=70d9aba509f824a05c705e07fd008185a41e3ad9$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_SHARED_MEMORY_REGION_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_SHARED_MEMORY_REGION_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 
@@ -48,6 +52,8 @@ extern "C" {
 
 ///
 /// Structure that wraps platform-dependent share memory region mapping.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_shared_memory_region_t {
   ///

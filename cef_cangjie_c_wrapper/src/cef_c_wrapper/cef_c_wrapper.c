@@ -1,5 +1,15 @@
 #include "cef_c_wrapper.h"
 
+int hash_api() {
+    const char *hash = cef_api_hash(CEF_API_VERSION, 0);
+    LOG_DEBUG("hash: %s\n", hash);
+    if (strcmp(hash, CEF_API_HASH_PLATFORM)) {
+        LOG_ERROR("API versions do not match: %s != %s\n", hash, CEF_API_HASH_PLATFORM);
+        return 0;
+    }
+    return 1;
+}
+
 // 初始设置 --------------------------------------
 void *init_main_args(int argc, char *argv[]) {
     cef_main_args_t *main_args = (cef_main_args_t *)calloc(1, sizeof(cef_main_args_t));
@@ -22,8 +32,7 @@ cef_settings_t *init_settings_t() {
     cef_settings_t *settings = (cef_settings_t *)calloc(1, sizeof(cef_settings_t));
     settings->size = sizeof(cef_settings_t);
     settings->log_severity = LOGSEVERITY_VERBOSE;
-    // settings->no_sandbox = 1;
-    LOG_DEBUG( "cef_settings_t size %d", sizeof(cef_settings_t));
+    LOG_DEBUG("cef_settings_t size %d", sizeof(cef_settings_t));
     return settings;
 }
 
@@ -56,6 +65,8 @@ void shutdown_cef() {
     // 清理函数注册
     hashmap_free(ipcRenderer_handler_map);
     hashmap_free(ipcRenderer_callback_map);
+    // 清理全局http 协议注册
+    free(g_http_scheme_factory);
     LOG_DEBUG("log: shutdown_cef...................\n");
     cef_shutdown();
     LOG_DEBUG("log: shutdown_cef2...................\n");
@@ -77,24 +88,42 @@ browser_app *browser_app_create() { return browser_app_create_t(); }
 
 cef_app_t *get_browser_app(browser_app *app) { return &app->cef_app; }
 
-browser_view_delegate *create_browser_view_delegate(int width, int height, char *icon_png_path, char *title) {
-    return create_browser_view_delegate_t(width, height, icon_png_path, title);
+browser_view_delegate *create_browser_view_delegate(int popup_width, int popup_height, char *popup_icon_png_path, char *popup_title,int is_popup_frameless) {
+    return create_browser_view_delegate_t(popup_width, popup_height, popup_icon_png_path, popup_title,is_popup_frameless);
 }
 
 // browser_view------------------------------------------------------------
-cef_browser_view_t *browser_view_create(page_handler *page, const struct _cef_browser_settings_t *settings,
+cef_browser_view_t *browser_view_create(page_handler *page, char *url, const struct _cef_browser_settings_t *settings,
                                         struct _cef_dictionary_value_t *extra_info,
                                         struct _cef_request_context_t *request_context,
                                         browser_view_delegate *delegate) {
+    cef_string_t cef_url = {};
 
-    cef_string_t blank_url = {};
-    char *url = "about:blank";
-    char_to_cef_string_utf16_t(url, &blank_url);
-    cef_browser_view_t *browser_view = cef_browser_view_create(&page->cef_client, &blank_url, settings, extra_info,
+    // 检测是否是本地文件，并注册协议
+    if (strncmp(url, "http", 4) != 0) {
+        g_http_scheme_factory = create_http_scheme_factory();
+        register_scheme_http(g_http_scheme_factory);
+
+        // 替换url
+        const char *prefix = "http://local_file/";
+        size_t length = strlen(prefix) + strlen(url) + 1;
+        char *new_url = (char *)malloc(length);
+        if (new_url == NULL) {
+            // 内存分配失败
+            LOG_ERROR("load_file new_url Memory allocation failed\n");
+            return NULL;
+        }
+        sprintf(new_url, "%s%s", prefix, url);
+        cef_string_utf8_to_utf16(new_url, strlen(new_url), &cef_url);
+        free(new_url);
+    } else {
+        cef_string_utf8_to_utf16(url, strlen(url), &cef_url);
+    }
+
+    cef_browser_view_t *browser_view = cef_browser_view_create(&page->cef_client, &cef_url, settings, extra_info,
                                                                request_context, &delegate->cef_browser_view_delegate);
-    browser_view->base.base.add_ref(&browser_view->base.base); // 防止提前释放
-
-    cef_string_clear(&blank_url);
+    browser_view->base.base.add_ref(&browser_view->base.base); // 防止提前释放， 解决调用浏览器对象时，对象被提前释放问题， 发送renderer消息时，对象被提前释放问题
+    cef_string_clear(&cef_url);
     return browser_view;
 }
 
@@ -131,9 +160,18 @@ void load_file(cef_browser_view_t *browser_view, const char *html) { browser_loa
 page_handler *create_page_handler() { return create_page_handler_t(); }
 
 // window---------------------------------------------------------------
+window_delegate *create_window_delegate(cef_browser_view_t *browser_view, int width, int heigth, char *icon_png_path, char *title, int is_frameless, int is_devtools) {
+    return _create_window_delegate(browser_view, width, heigth, icon_png_path, title, is_frameless, is_devtools);
+}
 cef_window_t *window_create_top_level(struct _cef_window_delegate_t *delegate) {
     return cef_window_create_top_level(delegate);
 }
+
+cef_window_t *create_window(window_delegate *delegate) {
+    return cef_window_create_top_level(&(delegate->cef_window_delegate));
+}
+
+
 void set_window_icon_png(cef_window_t *window, const char *file_path) { set_icon_png(window, file_path); }
 void set_window_position(cef_window_t *window, int x, int y) { set_position(window, x, y); }
 void set_window_title(cef_window_t *window, const char *title) { set_title(window, title); }
@@ -183,6 +221,4 @@ void set_main_process_message_handeler(on_main_process_message_handler on_handle
 }
 
 // 设置日志级别--------------------------------------------------------------------------------------------------
-void set_log_level(LogLevel level) {
-    _set_log_level(level);
-}
+void set_log_level(LogLevel level) { _set_log_level(level); }

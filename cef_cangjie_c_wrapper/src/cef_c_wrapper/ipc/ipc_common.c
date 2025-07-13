@@ -2,12 +2,12 @@
 
 
 // 增强版JS执行函数（自动管理上下文）
-cef_v8value_t *execute_js_function(cef_v8value_t *func, cef_list_value_t *args) {
-    cef_v8value_t *ret_value = NULL;
-    cef_v8context_t *context = NULL;
+cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_list_value_t *args) {
+    cef_v8_value_t *ret_value = NULL;
+    cef_v8_context_t *context = NULL;
 
     // 获取当前上下文
-    context = cef_v8context_get_current_context();
+    context = cef_v8_context_get_current_context();
     if (!context || !context->is_valid(context)) {
         LOG_ERROR("No valid V8 context available");
         return NULL;
@@ -21,15 +21,15 @@ cef_v8value_t *execute_js_function(cef_v8value_t *func, cef_list_value_t *args) 
 
     // 参数转换和执行
     const size_t arg_count = args ? args->get_size(args) : 0;
-    cef_v8value_t **v8_args = NULL;
+    cef_v8_value_t **v8_args = NULL;
 
     if (arg_count > 0) {
-        v8_args = (cef_v8value_t **)calloc(arg_count, sizeof(cef_v8value_t *));
+        v8_args = (cef_v8_value_t **)calloc(arg_count, sizeof(cef_v8_value_t *));
         for (size_t i = 0; i < arg_count; ++i) {
             v8_args[i] = convert_cefvalue_to_v8value(args, i);
             if (!v8_args[i]) {
                 LOG_ERROR("Failed to convert argument %zu", i);
-                v8_args[i] = cef_v8value_create_null();
+                v8_args[i] = cef_v8_value_create_null();
             }
         }
     }
@@ -54,8 +54,8 @@ cef_v8value_t *execute_js_function(cef_v8value_t *func, cef_list_value_t *args) 
     return ret_value;
 }
 
-cef_v8value_t *execute_js_function_single_arg(cef_v8value_t *func, cef_v8value_t *arg) {
-    cef_v8value_t *ret_value = NULL;
+cef_v8_value_t *execute_js_function_single_arg(cef_v8_value_t *func, cef_v8_value_t *arg) {
+    cef_v8_value_t *ret_value = NULL;
     LOG_DEBUG("v8 execute_js_function_single_arg start");
 
     if (!cef_currently_on(TID_RENDERER)) {
@@ -64,7 +64,7 @@ cef_v8value_t *execute_js_function_single_arg(cef_v8value_t *func, cef_v8value_t
 
     // 参数处理（强制单参数）
     const size_t arg_count = 1; // 固定一个参数
-    cef_v8value_t **v8_args = (cef_v8value_t **)calloc(1, sizeof(cef_v8value_t *));
+    cef_v8_value_t **v8_args = (cef_v8_value_t **)calloc(1, sizeof(cef_v8_value_t *));
 
     // 处理传入参数
     if (arg) {
@@ -75,12 +75,12 @@ cef_v8value_t *execute_js_function_single_arg(cef_v8value_t *func, cef_v8value_t
             LOG_DEBUG("v8 execute_js_function_single_arg  v8_args[0] = arg");
         } else {
             // 非法类型时强制转为null
-            v8_args[0] = cef_v8value_create_null();
+            v8_args[0] = cef_v8_value_create_null();
             LOG_WARN("Unsupported argument type, converted to null");
         }
     } else {
         // 无参数时设为undefined
-        v8_args[0] = cef_v8value_create_undefined();
+        v8_args[0] = cef_v8_value_create_undefined();
     }
 
     // 执行函数
@@ -102,7 +102,7 @@ cef_v8value_t *execute_js_function_single_arg(cef_v8value_t *func, cef_v8value_t
 // cefvalue -> v8value---------------------------------------------------------------
 
 // 释放回调实现
-void CEF_CALLBACK release_buffer_wrapper(struct _cef_v8array_buffer_release_callback_t *self, void *buffer) {
+void CEF_CALLBACK release_buffer_wrapper(struct _cef_v8_array_buffer_release_callback_t *self, void *buffer) {
     // 通过结构体偏移获取完整上下文
     BinaryReleaseContext *ctx = (BinaryReleaseContext *)self;
     // 释放数据缓冲区
@@ -119,29 +119,29 @@ void CEF_CALLBACK release_buffer_wrapper(struct _cef_v8array_buffer_release_call
     free(ctx);
 }
 
-cef_v8value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index) {
+cef_v8_value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index) {
     if (!list || index >= list->get_size(list)) {
-        return cef_v8value_create_null();
+        return cef_v8_value_create_null();
     }
 
     cef_value_type_t type = list->get_type(list, index);
 
     switch (type) {
     case VTYPE_NULL:
-        return cef_v8value_create_null();
+        return cef_v8_value_create_null();
 
     case VTYPE_BOOL:
-        return cef_v8value_create_bool(list->get_bool(list, index));
+        return cef_v8_value_create_bool(list->get_bool(list, index));
 
     case VTYPE_INT:
-        return cef_v8value_create_int(list->get_int(list, index));
+        return cef_v8_value_create_int(list->get_int(list, index));
 
     case VTYPE_DOUBLE:
-        return cef_v8value_create_double(list->get_double(list, index));
+        return cef_v8_value_create_double(list->get_double(list, index));
 
     case VTYPE_STRING: {
         cef_string_userfree_t str = list->get_string(list, index);
-        cef_v8value_t *ret = cef_v8value_create_string(str);
+        cef_v8_value_t *ret = cef_v8_value_create_string(str);
         cef_string_userfree_free(str);
         return ret;
     }
@@ -157,14 +157,14 @@ cef_v8value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index)
         // 1. 获取二进制值对象
         cef_binary_value_t *binary = list->get_binary(list, index);
         if (!binary)
-            return cef_v8value_create_null();
+            return cef_v8_value_create_null();
 
         // 2. 创建拷贝缓冲区
         const size_t data_size = binary->get_size(binary);
         void *copied_data = malloc(data_size);
         if (!copied_data) {
             binary->base.release(&binary->base);
-            return cef_v8value_create_null();
+            return cef_v8_value_create_null();
         }
 
         // 3. 拷贝数据
@@ -172,12 +172,12 @@ cef_v8value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index)
         if (copied_size != data_size) {
             free(copied_data);
             binary->base.release(&binary->base);
-            return cef_v8value_create_null();
+            return cef_v8_value_create_null();
         }
 
         // 4. 创建合并的上下文结构
         BinaryReleaseContext *ctx = (BinaryReleaseContext *)malloc(sizeof(BinaryReleaseContext));
-        *ctx = (BinaryReleaseContext){.callback = {.base = {sizeof(cef_v8array_buffer_release_callback_t)},
+        *ctx = (BinaryReleaseContext){.callback = {.base = {sizeof(cef_v8_array_buffer_release_callback_t)},
                                                    .release_buffer = release_buffer_wrapper},
                                       .binary = binary,
                                       .copied_buffer = copied_data};
@@ -185,7 +185,7 @@ cef_v8value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index)
         binary->base.add_ref(&binary->base);
 
         // 6. 创建ArrayBuffer
-        cef_v8value_t *array_buffer = cef_v8value_create_array_buffer(copied_data, data_size,
+        cef_v8_value_t *array_buffer = cef_v8_value_create_array_buffer(copied_data, data_size,
                                                                       &ctx->callback // 传递合并后的回调结构
         );
 
@@ -194,23 +194,23 @@ cef_v8value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index)
             free(copied_data);
             binary->base.release(&binary->base);
             free(ctx);
-            return cef_v8value_create_null();
+            return cef_v8_value_create_null();
         }
 
         return array_buffer;
     }
     case VTYPE_INVALID:
     default:
-        return cef_v8value_create_undefined();
+        return cef_v8_value_create_undefined();
     }
 }
 
 // 辅助函数：转换字典到V8对象
-cef_v8value_t *convert_cefdict_to_v8object(cef_dictionary_value_t *dict) {
+cef_v8_value_t *convert_cefdict_to_v8object(cef_dictionary_value_t *dict) {
     if (!dict)
-        return cef_v8value_create_null();
+        return cef_v8_value_create_null();
 
-    cef_v8value_t *obj = cef_v8value_create_object(NULL, NULL);
+    cef_v8_value_t *obj = cef_v8_value_create_object(NULL, NULL);
 
     cef_string_list_t keys = cef_string_list_alloc();
     if (dict->get_keys(dict, keys)) {
@@ -218,20 +218,20 @@ cef_v8value_t *convert_cefdict_to_v8object(cef_dictionary_value_t *dict) {
         for (size_t i = 0; i < count; ++i) {
             cef_string_t key;
             if (cef_string_list_value(keys, i, &key)) {
-                cef_v8value_t *value = NULL;
+                cef_v8_value_t *value = NULL;
                 switch (dict->get_type(dict, &key)) {
                 case VTYPE_BOOL:
-                    value = cef_v8value_create_bool(dict->get_bool(dict, &key));
+                    value = cef_v8_value_create_bool(dict->get_bool(dict, &key));
                     break;
                 case VTYPE_INT:
-                    value = cef_v8value_create_int(dict->get_int(dict, &key));
+                    value = cef_v8_value_create_int(dict->get_int(dict, &key));
                     break;
                 case VTYPE_DOUBLE:
-                    value = cef_v8value_create_double(dict->get_double(dict, &key));
+                    value = cef_v8_value_create_double(dict->get_double(dict, &key));
                     break;
                 case VTYPE_STRING: {
                     cef_string_userfree_t str = dict->get_string(dict, &key);
-                    value = cef_v8value_create_string(str);
+                    value = cef_v8_value_create_string(str);
                     cef_string_userfree_free(str);
                     break;
                 }
@@ -242,7 +242,7 @@ cef_v8value_t *convert_cefdict_to_v8object(cef_dictionary_value_t *dict) {
                     value = convert_cefdict_to_v8object(dict->get_dictionary(dict, &key));
                     break;
                 default:
-                    value = cef_v8value_create_null();
+                    value = cef_v8_value_create_null();
                 }
 
                 if (value) {
@@ -258,15 +258,15 @@ cef_v8value_t *convert_cefdict_to_v8object(cef_dictionary_value_t *dict) {
 }
 
 // 辅助函数：转换列表到V8数组
-cef_v8value_t *convert_ceflist_to_v8array(cef_list_value_t *list) {
+cef_v8_value_t *convert_ceflist_to_v8array(cef_list_value_t *list) {
     if (!list)
-        return cef_v8value_create_null();
+        return cef_v8_value_create_null();
 
     const size_t length = list->get_size(list);
-    cef_v8value_t *array = cef_v8value_create_array((int)length);
+    cef_v8_value_t *array = cef_v8_value_create_array((int)length);
 
     for (size_t i = 0; i < length; ++i) {
-        cef_v8value_t *element = convert_cefvalue_to_v8value(list, i);
+        cef_v8_value_t *element = convert_cefvalue_to_v8value(list, i);
         if (element) {
             array->set_value_byindex(array, (int)i, element);
             element->base.release(&element->base);
@@ -277,7 +277,7 @@ cef_v8value_t *convert_ceflist_to_v8array(cef_list_value_t *list) {
 
 // v8值转换成cef_list_value_t------------------------------------------------------------------
 // 字典转换函数
-void convert_v8object_to_cef_dict(cef_v8value_t *obj, cef_dictionary_value_t *dict) {
+void convert_v8object_to_cef_dict(cef_v8_value_t *obj, cef_dictionary_value_t *dict) {
 
     // 获取键列表
     cef_string_list_t keys = cef_string_list_alloc();
@@ -295,7 +295,7 @@ void convert_v8object_to_cef_dict(cef_v8value_t *obj, cef_dictionary_value_t *di
         }
 
         // 获取对应值
-        cef_v8value_t *value = obj->get_value_bykey(obj, &key_str);
+        cef_v8_value_t *value = obj->get_value_bykey(obj, &key_str);
         if (!value || !value->is_valid(value)) {
             cef_string_clear(&key_str);
             continue;
@@ -344,7 +344,7 @@ void convert_v8object_to_cef_dict(cef_v8value_t *obj, cef_dictionary_value_t *di
 }
 
 // 包装函数
-cef_dictionary_value_t *convert_v8object_to_dict(cef_v8value_t *obj) {
+cef_dictionary_value_t *convert_v8object_to_dict(cef_v8_value_t *obj) {
     if (!obj || !obj->is_object(obj))
         return NULL;
 
@@ -357,7 +357,7 @@ cef_dictionary_value_t *convert_v8object_to_dict(cef_v8value_t *obj) {
 }
 
 // 递归转换V8值到CEF列表
-cef_list_value_t *convert_v8value_to_cef_list(cef_v8value_t *v8value) {
+cef_list_value_t *convert_v8value_to_cef_list(cef_v8_value_t *v8value) {
     if (!v8value)
         return NULL;
 
@@ -371,7 +371,7 @@ cef_list_value_t *convert_v8value_to_cef_list(cef_v8value_t *v8value) {
         list->set_size(list, length);
 
         for (size_t i = 0; i < length; ++i) {
-            cef_v8value_t *element = v8value->get_value_byindex(v8value, i);
+            cef_v8_value_t *element = v8value->get_value_byindex(v8value, i);
             element->base.add_ref(&element->base); // 保留元素引用
 
             if (element->is_undefined(element) || element->is_null(element)) {
@@ -425,8 +425,8 @@ cef_list_value_t *convert_v8value_to_cef_list(cef_v8value_t *v8value) {
     return list;
 }
 
-// 将 cef_v8value_t 转换为 cef_value_t（仅处理基础类型）
-cef_value_t *ConvertV8ValueToCefValue(cef_v8value_t *v8_value) {
+// 将 cef_v8_value_t 转换为 cef_value_t（仅处理基础类型）
+cef_value_t *ConvertV8ValueToCefValue(cef_v8_value_t *v8_value) {
     if (!v8_value)
         return NULL;
 
@@ -456,40 +456,40 @@ cef_value_t *ConvertV8ValueToCefValue(cef_v8value_t *v8_value) {
     return cef_val;
 }
 
-cef_v8value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
+cef_v8_value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
     if (!cef_val)
         return NULL;
 
-    cef_v8value_t *v8_value = NULL;
+    cef_v8_value_t *v8_value = NULL;
     const cef_value_type_t type = cef_val->get_type(cef_val);
 
     switch (type) {
     case VTYPE_BOOL: {
         const int bool_val = cef_val->get_bool(cef_val);
-        v8_value = cef_v8value_create_bool(bool_val);
+        v8_value = cef_v8_value_create_bool(bool_val);
         break;
     }
     case VTYPE_INT: {
         const int int_val = cef_val->get_int(cef_val);
-        v8_value = cef_v8value_create_int(int_val);
+        v8_value = cef_v8_value_create_int(int_val);
         break;
     }
     case VTYPE_DOUBLE: {
         const double double_val = cef_val->get_double(cef_val);
-        v8_value = cef_v8value_create_double(double_val);
+        v8_value = cef_v8_value_create_double(double_val);
         break;
     }
     case VTYPE_STRING: {
         cef_string_t str = {};
         cef_string_userfree_t src = cef_val->get_string(cef_val);
         cef_string_copy(src->str, src->length, &str);
-        v8_value = cef_v8value_create_string(&str);
+        v8_value = cef_v8_value_create_string(&str);
         cef_string_clear(&str); // 清理临时字符串内存
         cef_string_userfree_free(src);
         break;
     }
     case VTYPE_NULL:
-        v8_value = cef_v8value_create_null();
+        v8_value = cef_v8_value_create_null();
         break;
     case VTYPE_LIST:
     case VTYPE_DICTIONARY:
@@ -497,7 +497,7 @@ cef_v8value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
     default: {
         // 记录不支持的类型
         LOG_WARN("Unsupported cef_value type (%d), returning undefined", type);
-        v8_value = cef_v8value_create_undefined();
+        v8_value = cef_v8_value_create_undefined();
         break;
     }
     }

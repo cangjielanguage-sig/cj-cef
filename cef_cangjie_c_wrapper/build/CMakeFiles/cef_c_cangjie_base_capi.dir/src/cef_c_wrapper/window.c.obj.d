@@ -37,6 +37,8 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window.c.obj: \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/limits.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/syslimits.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/limits.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_hash.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_api_versions.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/time.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \

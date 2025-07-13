@@ -26,11 +26,14 @@
 #include "page_handler.h"
 #include "renderer.h"
 #include "tools/command_line_utils.h"
-#include "tools/type_conversion.h"
-#include "window.h"
 #include "tools/hash_map.h"
+#include "tools/type_conversion.h"
+#include "window_delegate.h"
 
 #include "logger.h"
+
+// 版本api校验, 0 表示不兼容， 1 兼容
+CEF_C_WRAPPER_EXPORT int hash_api();
 
 // 初始设置 --------------------------------------
 // 初始化 cef_main_args_t
@@ -64,12 +67,11 @@ CEF_C_WRAPPER_EXPORT void string_userfree_utf16_free(cef_string_userfree_utf16_t
 CEF_C_WRAPPER_EXPORT browser_app *browser_app_create();
 
 // 创建browserview delegate
-CEF_C_WRAPPER_EXPORT browser_view_delegate *create_browser_view_delegate(int width, int height, char *icon_png_path,
-                                                                         char *title);
+CEF_C_WRAPPER_EXPORT browser_view_delegate *create_browser_view_delegate(int popup_width, int popup_height, char *popup_icon_png_path, char *popup_title,int is_popup_frameless);
 CEF_C_WRAPPER_EXPORT cef_app_t *get_browser_app(browser_app *app);
 
 // browser_view------------------------------------------------------------
-CEF_C_WRAPPER_EXPORT cef_browser_view_t *browser_view_create(page_handler *page,
+CEF_C_WRAPPER_EXPORT cef_browser_view_t *browser_view_create(page_handler *page, char *url,
                                                              const struct _cef_browser_settings_t *settings,
                                                              struct _cef_dictionary_value_t *extra_info,
                                                              struct _cef_request_context_t *request_context,
@@ -81,7 +83,7 @@ CEF_C_WRAPPER_EXPORT cef_browser_view_t *browser_view_create(page_handler *page,
 CEF_C_WRAPPER_EXPORT int register_scheme_http(cef_scheme_handler_factory_t *factory);
 
 // 创建http协议工厂
-CEF_C_WRAPPER_EXPORT cef_scheme_handler_factory_t* create_http_scheme_factory();
+CEF_C_WRAPPER_EXPORT cef_scheme_handler_factory_t *create_http_scheme_factory();
 
 // 加载url
 CEF_C_WRAPPER_EXPORT void load_url(cef_browser_view_t *browser_view, char *url);
@@ -96,7 +98,10 @@ CEF_C_WRAPPER_EXPORT void load_file(cef_browser_view_t *browser_view, const char
 CEF_C_WRAPPER_EXPORT page_handler *create_page_handler();
 
 // window---------------------------------------------------------------
+CEF_C_WRAPPER_EXPORT window_delegate *create_window_delegate(cef_browser_view_t *browser_view, int width, int heigth, char *icon_png_path, char *title, 
+                                                int is_frameless, int is_devtools);
 CEF_C_WRAPPER_EXPORT cef_window_t *window_create_top_level(struct _cef_window_delegate_t *delegate);
+CEF_C_WRAPPER_EXPORT cef_window_t *create_window(window_delegate *delegate);
 // 设置标题
 CEF_C_WRAPPER_EXPORT void set_window_title(cef_window_t *window, const char *title);
 // 设置窗口位置(在 InitializeCef 后 CreateBrowserWindow 前有效）
@@ -121,27 +126,25 @@ CEF_C_WRAPPER_EXPORT cef_app_t *get_renderer_app(renderer_app *app);
 CEF_C_WRAPPER_EXPORT other_app *other_app_create();
 CEF_C_WRAPPER_EXPORT cef_app_t *get_other_app(browser_app *app);
 
-
 // IPC---------------------------------------------------------------------------------------------------
-CEF_C_WRAPPER_EXPORT void* create_ipc_value_int(int value);
-CEF_C_WRAPPER_EXPORT void* create_ipc_value_double(double value);
-CEF_C_WRAPPER_EXPORT void* create_ipc_value_bool(int value);
-CEF_C_WRAPPER_EXPORT void* create_ipc_value_string(char* value);
+CEF_C_WRAPPER_EXPORT void *create_ipc_value_int(int value);
+CEF_C_WRAPPER_EXPORT void *create_ipc_value_double(double value);
+CEF_C_WRAPPER_EXPORT void *create_ipc_value_bool(int value);
+CEF_C_WRAPPER_EXPORT void *create_ipc_value_string(char *value);
 
-CEF_C_WRAPPER_EXPORT int ipc_value_get_int(void* ipc_value);
-CEF_C_WRAPPER_EXPORT double ipc_value_get_double(void* ipc_value);
-CEF_C_WRAPPER_EXPORT char* ipc_value_get_string(void* ipc_value);
-CEF_C_WRAPPER_EXPORT int ipc_value_get_bool(void* ipc_value);
+CEF_C_WRAPPER_EXPORT int ipc_value_get_int(void *ipc_value);
+CEF_C_WRAPPER_EXPORT double ipc_value_get_double(void *ipc_value);
+CEF_C_WRAPPER_EXPORT char *ipc_value_get_string(void *ipc_value);
+CEF_C_WRAPPER_EXPORT int ipc_value_get_bool(void *ipc_value);
 
-CEF_C_WRAPPER_EXPORT IPC_Value_Type ipc_value_get_type(void* ipc_value);
+CEF_C_WRAPPER_EXPORT IPC_Value_Type ipc_value_get_type(void *ipc_value);
 
 // 发送消息给渲染进程, 调用js， request_id 0， 返回， 1， 无返回
-CEF_C_WRAPPER_EXPORT void ipc_main_send(cef_browser_view_t *browser_view, const char *event_name, void  *value,
-                   int request_id);
+CEF_C_WRAPPER_EXPORT void ipc_main_send(cef_browser_view_t *browser_view, const char *event_name, void *value,
+                                        int request_id);
 
 // 注册js调用消息分发器
 CEF_C_WRAPPER_EXPORT void set_main_process_message_handeler(on_main_process_message_handler on_handler);
-
 
 // 设置日志级别--------------------------------------------------------------------------------------------------
 CEF_C_WRAPPER_EXPORT void set_log_level(LogLevel level);

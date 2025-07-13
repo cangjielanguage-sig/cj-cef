@@ -30,6 +30,11 @@ foreign func shutdown_cef(): Unit
 // cef_settings_t* init_settings_t()
 foreign func init_settings_t(): CPointer<cef_settings_t>
 
+
+// 版本api校验, 0 表示不兼容， 1 兼容
+//  int hash_api();
+foreign func hash_api(): Int32
+
 public class App {
     private static let log = getGlobalLogger(("name", "App"))
     // private let config: AppConfig
@@ -48,6 +53,16 @@ public class App {
     // public init(config: AppConfig) {
     //     this.config = config
     // }
+
+    public static func hashApi(): Bool{
+        unsafe { 
+            let hash = hash_api()
+            if (hash != 0) {
+                return false
+            }
+            return true
+        }
+    }
 
     public static func initialize(config: AppConfig) {
         try {

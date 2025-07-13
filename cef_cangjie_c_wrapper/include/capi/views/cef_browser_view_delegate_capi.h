@@ -33,15 +33,20 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=bce71859c15d5f0019bcfc184a3d6e7d9eea3075$
+// $hash=624529a008566fe513fa8689a49981fee9b67947$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_BROWSER_VIEW_DELEGATE_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_BROWSER_VIEW_DELEGATE_CAPI_H_
 #pragma once
 
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
+
 #include "include/capi/cef_client_capi.h"
 #include "include/capi/views/cef_view_delegate_capi.h"
+#include "include/cef_api_hash.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -54,6 +59,8 @@ struct _cef_browser_view_t;
 /// Implement this structure to handle BrowserView events. The functions of this
 /// structure will be called on the browser process UI thread unless otherwise
 /// indicated.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_browser_view_delegate_t {
   ///
@@ -148,6 +155,17 @@ typedef struct _cef_browser_view_delegate_t {
   ///
   cef_runtime_style_t(CEF_CALLBACK* get_browser_runtime_style)(
       struct _cef_browser_view_delegate_t* self);
+
+#if CEF_API_ADDED(13601)
+  ///
+  /// Return true (1) to allow the use of JavaScript moveTo/By() and
+  /// resizeTo/By() (without user activation) with Document picture-in-picture
+  /// popups.
+  ///
+  int(CEF_CALLBACK* allow_move_for_picture_in_picture)(
+      struct _cef_browser_view_delegate_t* self,
+      struct _cef_browser_view_t* browser_view);
+#endif
 } cef_browser_view_delegate_t;
 
 #ifdef __cplusplus

@@ -19,6 +19,12 @@ main(args: Array<String>): Int32 {
     tl.level = LogLevel.TRACE
     setGlobalLogger(tl)
 
+    let hash = App.hashApi()
+    if (hash) {
+        logger.error("App hash: false");
+        return -1;
+    }
+
     let config = AppConfig()
         .browserConfig {
             config =>
@@ -29,10 +35,11 @@ main(args: Array<String>): Int32 {
             config => config
                 .setWidth(800)
                 .setHeight(600)
+                .setIcon("icon/icon1.png")
                 .setTitle("CangjieCEF")
                 .setPopupWindowHeight(600)
                 .setPopupWindowWidth(800)
-                .setPopupWindowIcon("icon/icon.png")
+                .setPopupWindowIcon("icon/icon1.png")
                 .setPopupWindowTitle("CangjieCEFPoupWindow")
         }
     // let app = App(config)

@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=dd9f04c94c4aa0702a4dd98c67cc89de8bbda7df$
+// $hash=c3f11f751b3bb100d0c756563292870874a15adf$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_WINDOW_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_WINDOW_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_image_capi.h"
 #include "include/capi/cef_menu_model_capi.h"
@@ -60,6 +64,8 @@ struct _cef_view_t;
 /// moving and resizing. All size and position values are in density independent
 /// pixels (DIP) unless otherwise indicated. Methods must be called on the
 /// browser process UI thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_window_t {
   ///

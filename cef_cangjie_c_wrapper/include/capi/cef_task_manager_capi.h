@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=1f01a759c158578cbc918525c04cafb95c045a49$
+// $hash=98fbe5c90a7eb86068787b850ecf0b119719a0d4$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_TASK_MANAGER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_TASK_MANAGER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 
@@ -49,6 +53,8 @@ extern "C" {
 ///
 /// Structure that facilitates managing the browser-related tasks. The functions
 /// of this structure may only be called on the UI thread.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_task_manager_t {
   ///

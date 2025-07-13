@@ -14,6 +14,9 @@
 #include "stream_resource_handler.h"
 #include "tools/log_util.h"
 
+// 全局对象，cef关闭前清理
+cef_scheme_handler_factory_t* g_http_scheme_factory = NULL;
+
 struct _cef_resource_handler_t *CEF_CALLBACK create(
     struct _cef_scheme_handler_factory_t *self,
     struct _cef_browser_t *browser,

@@ -7,13 +7,13 @@ HashMap *ipcRenderer_callback_map = NULL; // 渲染进程回调函数
 
 // V8处理器：处理JS的ipcRenderer.on调用
 static int ipc_renderer_on_handler(
-    cef_v8handler_t *self,
+    cef_v8_handler_t *self,
     const cef_string_t *name, //  被调用的 JavaScript 函数名称。用于区分处理程序绑定的多个不同函数（若支持多函数处理）
-    cef_v8value_t *object,    // JavaScript 函数调用时的 this 对象（接收者)
+    cef_v8_value_t *object,    // JavaScript 函数调用时的 this 对象（接收者)
     size_t argumentsCount,    // 传递给函数的参数个数。用于遍历 arguments 数组时确定边界
-    struct _cef_v8value_t *const *arguments, // 指向参数值数组的指针
-    cef_v8value_t **retval,    // 输出参数，用于设置函数的返回值。若执行成功，需通过 *retval = return_value 赋值，其中
-                               // return_value 是 cef_v8value_t* 类型
+    struct _cef_v8_value_t *const *arguments, // 指向参数值数组的指针
+    cef_v8_value_t **retval,    // 输出参数，用于设置函数的返回值。若执行成功，需通过 *retval = return_value 赋值，其中
+                               // return_value 是 cef_v8_value_t* 类型
     cef_string_t *exception) { // 输出参数，若执行失败，需设置异常信息字符串。例如，通过 cef_string_set 函数赋值错
     LOG_DEBUG("js on args count %d", argumentsCount);
     // 初始化哈希表
@@ -29,7 +29,7 @@ static int ipc_renderer_on_handler(
 
     // 获取事件名和回调
     cef_string_userfree_t event_name = arguments[0]->get_string_value(arguments[0]);
-    cef_v8value_t *callback = arguments[1];
+    cef_v8_value_t *callback = arguments[1];
     callback->base.add_ref((cef_base_ref_counted_t *)callback);
 
     cef_string_utf8_t event_name_utf8 = {};
@@ -46,13 +46,13 @@ static int ipc_renderer_on_handler(
 
 // V8处理器：处理JS的ipcRenderer.send调用
 static int ipc_renderer_send_handler(
-    cef_v8handler_t *self,
+    cef_v8_handler_t *self,
     const cef_string_t *name, //  被调用的 JavaScript 函数名称。用于区分处理程序绑定的多个不同函数（若支持多函数处理）
-    cef_v8value_t *object,    // JavaScript 函数调用时的 this 对象（接收者)
+    cef_v8_value_t *object,    // JavaScript 函数调用时的 this 对象（接收者)
     size_t argumentsCount,    // 传递给函数的参数个数。用于遍历 arguments 数组时确定边界
-    struct _cef_v8value_t *const *arguments, // 指向参数值数组的指针
-    cef_v8value_t **retval,    // 输出参数，用于设置函数的返回值。若执行成功，需通过 *retval = return_value 赋值，其
-                               // return_value 是 cef_v8value_t* 类型
+    struct _cef_v8_value_t *const *arguments, // 指向参数值数组的指针
+    cef_v8_value_t **retval,    // 输出参数，用于设置函数的返回值。若执行成功，需通过 *retval = return_value 赋值，其
+                               // return_value 是 cef_v8_value_t* 类型
     cef_string_t *exception) { // 输出参数，若执行失败，需设置异常信息字符串。例如，通过 cef_string_set 函数赋值错
     LOG_DEBUG("js send args count %d", argumentsCount);
     // 参数校验：事件名 + 参数 + 回调
@@ -103,7 +103,7 @@ static int ipc_renderer_send_handler(
             ipcRenderer_callback_map = create_hashmap();
         }
 
-        cef_v8value_t *callback = arguments[2];
+        cef_v8_value_t *callback = arguments[2];
         callback->base.add_ref((cef_base_ref_counted_t *)callback); // 保留引用
 
         hashmap_insert(ipcRenderer_callback_map, event_name_utf8.str, callback);
@@ -115,7 +115,7 @@ static int ipc_renderer_send_handler(
     // format_output_log("info", __FILE__, __LINE__, __FUNCTION__, "js send5 ");
 
     // 获取当前V8上下文关联的Frame
-    cef_v8context_t *context = cef_v8context_get_current_context();
+    cef_v8_context_t *context = cef_v8_context_get_current_context();
     if (!context || !context->is_valid(context)) {
         LOG_ERROR("No valid V8 context available");
         return 0;
@@ -137,7 +137,7 @@ static int ipc_renderer_send_handler(
 }
 
 // 将ipcRenderer绑定到JS全局对象
-void bind_ipc_renderer(cef_v8context_t *context) {
+void bind_ipc_renderer(cef_v8_context_t *context) {
     context->enter(context);
 
     cef_string_t on_str = {};
@@ -147,17 +147,17 @@ void bind_ipc_renderer(cef_v8context_t *context) {
     cef_string_utf8_to_utf16("send", 4, &send_str);
     cef_string_utf8_to_utf16("ipcRenderer", 11, &ipc_str);
 
-    cef_v8value_t *global = context->get_global(context);
+    cef_v8_value_t *global = context->get_global(context);
 
     // 创建ipcRenderer对象
-    cef_v8value_t *ipc_renderer = cef_v8value_create_object(NULL, NULL);
+    cef_v8_value_t *ipc_renderer = cef_v8_value_create_object(NULL, NULL);
 
     // 绑定on处理器
-    static cef_v8handler_t on_handler;
-    on_handler.base.size = sizeof(cef_v8handler_t);
+    static cef_v8_handler_t on_handler;
+    on_handler.base.size = sizeof(cef_v8_handler_t);
     on_handler.execute = ipc_renderer_on_handler;
     // 创建v8 函数对象
-    cef_v8value_t *on_func = cef_v8value_create_function(&on_str,      // 函数名
+    cef_v8_value_t *on_func = cef_v8_value_create_function(&on_str,      // 函数名
                                                          &on_handler); // 关联的处理器
 
     // 将函数绑定到对象
@@ -168,12 +168,12 @@ void bind_ipc_renderer(cef_v8context_t *context) {
     );
 
     // 绑定send方法
-    static cef_v8handler_t send_handler;
-    send_handler.base.size = sizeof(cef_v8handler_t);
+    static cef_v8_handler_t send_handler;
+    send_handler.base.size = sizeof(cef_v8_handler_t);
     send_handler.execute = ipc_renderer_send_handler;
 
     // 绑定send方法
-    cef_v8value_t *send_func = cef_v8value_create_function(&send_str, // 函数名
+    cef_v8_value_t *send_func = cef_v8_value_create_function(&send_str, // 函数名
                                                            &send_handler);
 
     ipc_renderer->set_value_bykey(ipc_renderer,
@@ -212,7 +212,7 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
     cef_list_value_t *args = message->get_argument_list(message);
     cef_string_userfree_t event_name = args->get_string(args, 0);
     cef_value_t *event_data = args->get_value(args, 1);
-    cef_v8value_t *event_data_v8 = ConvertCefValueToV8Value(event_data);
+    cef_v8_value_t *event_data_v8 = ConvertCefValueToV8Value(event_data);
 
     // format_output_log("info", __FILE__, __LINE__, __FUNCTION__, "main-renderer1");
 
@@ -226,15 +226,15 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
         int request_id = args->get_int(args, 2);
         LOG_DEBUG("main-call request_id=%d", request_id);
         // 查找js注册函数
-        cef_v8value_t *callFunc = hashmap_get(ipcRenderer_handler_map, event_name_utf8.str);
+        cef_v8_value_t *callFunc = hashmap_get(ipcRenderer_handler_map, event_name_utf8.str);
 
         if (callFunc) {
-            cef_v8context_t *context = frame->get_v8context(frame);
+            cef_v8_context_t *context = frame->get_v8_context(frame);
             context->enter(context);
             if (request_id == 0) {
                 execute_js_function_single_arg(callFunc, event_data_v8);
             } else if (request_id == 1) {
-                cef_v8value_t *result = execute_js_function_single_arg(callFunc, event_data_v8);
+                cef_v8_value_t *result = execute_js_function_single_arg(callFunc, event_data_v8);
 
                 cef_string_t renderer_response_str = {};
                 cef_string_utf8_to_utf16("renderer-response", strlen("renderer-response"), &renderer_response_str);
@@ -247,7 +247,7 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
                 response_args->set_value(response_args, 1, ConvertV8ValueToCefValue(result));
 
                 // 获取当前V8上下文关联的Frame
-                cef_v8context_t *context = cef_v8context_get_current_context();
+                cef_v8_context_t *context = cef_v8_context_get_current_context();
                 cef_frame_t *frame = context->get_frame(context);
                 // 发送到主进程
                 frame->send_process_message(frame, PID_BROWSER, response_msg);
@@ -263,14 +263,14 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
     } else if (cef_string_utf16_cmp(message_name, &callback) == 0) {
         LOG_DEBUG("main-response ");
         // 查找js回调注册函数
-        cef_v8value_t *callbackFunc = hashmap_get(ipcRenderer_callback_map, event_name_utf8.str);
+        cef_v8_value_t *callbackFunc = hashmap_get(ipcRenderer_callback_map, event_name_utf8.str);
 
         if (!cef_currently_on(TID_RENDERER)) {
             LOG_ERROR("v8 execute_js_function_single_arg error, no TID_RENDERER");
         }
 
         if (callbackFunc && callbackFunc->is_function(callbackFunc)) {
-            cef_v8context_t *context = frame->get_v8context(frame);
+            cef_v8_context_t *context = frame->get_v8_context(frame);
             if (!context || !context->is_valid(context)) {
                 LOG_ERROR("No valid V8 context available");
                 return 0;

@@ -151,6 +151,12 @@
 },
 {
   "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe  @CMakeFiles/cef_c_cangjie_base_capi.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_cangjie_base_capi.dir\\src\\cef_c_wrapper\\window_delegate.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window_delegate.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window_delegate.c",
+  "output": "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/window_delegate.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
   "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\app.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c",
   "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/app.c",
   "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/app.c.obj"
@@ -292,5 +298,11 @@
   "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\window.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window.c",
   "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window.c",
   "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window.c.obj"
+},
+{
+  "directory": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build",
+  "command": "C:\\software\\mingw64\\bin\\gcc.exe -Dcef_c_wrapper_EXPORTS @CMakeFiles/cef_c_wrapper.dir/includes_C.rsp -g -std=gnu11 -o CMakeFiles\\cef_c_wrapper.dir\\src\\cef_c_wrapper\\window_delegate.c.obj -c C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window_delegate.c",
+  "file": "C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/src/cef_c_wrapper/window_delegate.c",
+  "output": "CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/window_delegate.c.obj"
 }
 ]

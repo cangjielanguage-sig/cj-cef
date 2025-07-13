@@ -5,22 +5,24 @@ import std.env.*
 import cef.ffi.cef_browser_view_delegate_t
 
 // browser_view_delegate *create_browser_view_delegate(int width, int height, char *icon_png_path, char *title)
-foreign func create_browser_view_delegate(width: Int32, height: Int32, icon_png_path: CString, title: CString): CPointer<browser_view_delegate>
+foreign func create_browser_view_delegate(width: Int32, height: Int32, icon_png_path: CString, title: CString, is_popup_frameless: Int32): CPointer<browser_view_delegate>
 
 @C
 public struct _browser_view_delegate {
     public var cef_browser_view_delegate: cef_browser_view_delegate_t
-    public var width: Int32
-    public var height: Int32
-    public var icon_png_path: CString
-    public var title: CString
+    public var popup_widt: Int32
+    public var popup_heigh: Int32
+    public var popup_icon_png_path: CString
+    public var popup_title: CString
+    public var is_popup_frameles: Int32
 
-    public init(width: Int32, height: Int32, icon_png_path: CString, title: CString) {
+    public init(width: Int32, height: Int32, icon_png_path: CString, title: CString, is_popup_frameles: Int32) {
         this.cef_browser_view_delegate = cef_browser_view_delegate_t()
-        this.width = width
-        this.height = height
-        this.icon_png_path = icon_png_path
-        this.title = title
+        this.popup_widt = width
+        this.popup_heigh = height
+        this.popup_icon_png_path = icon_png_path
+        this.popup_title = title
+        this.is_popup_frameles = is_popup_frameles
     }
 }
 
@@ -35,7 +37,7 @@ public class BrowserViewDelegate {
         unsafe {
             let icon_cs = LibC.mallocCString(icon_png_path)
             let title_cs = LibC.mallocCString(title)
-            native = create_browser_view_delegate(width, height, icon_cs, title_cs)
+            native = create_browser_view_delegate(width, height, icon_cs, title_cs, 0)
             LibC.free(icon_cs)
             LibC.free(title_cs)
         }

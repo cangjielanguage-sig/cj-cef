@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=06b21e46e31de5e4bbd8c016a004d49cebf09e64$
+// $hash=2df4a6c4c6e7d5b5088b8c69f7370ce791870253$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_BROWSER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_BROWSER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_devtools_message_observer_capi.h"
@@ -61,6 +65,8 @@ struct _cef_client_t;
 /// functions of this structure may be called on any thread unless otherwise
 /// indicated in the comments. When used in the render process the functions of
 /// this structure may only be called on the main thread.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_browser_t {
   ///
@@ -198,6 +204,8 @@ typedef struct _cef_browser_t {
 /// Callback structure for cef_browser_host_t::RunFileDialog. The functions of
 /// this structure will be called on the browser process UI thread.
 ///
+/// NOTE: This struct is allocated client-side.
+///
 typedef struct _cef_run_file_dialog_callback_t {
   ///
   /// Base structure.
@@ -217,6 +225,8 @@ typedef struct _cef_run_file_dialog_callback_t {
 ///
 /// Callback structure for cef_browser_host_t::GetNavigationEntries. The
 /// functions of this structure will be called on the browser process UI thread.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_navigation_entry_visitor_t {
   ///
@@ -242,6 +252,8 @@ typedef struct _cef_navigation_entry_visitor_t {
 /// Callback structure for cef_browser_host_t::PrintToPDF. The functions of this
 /// structure will be called on the browser process UI thread.
 ///
+/// NOTE: This struct is allocated client-side.
+///
 typedef struct _cef_pdf_print_callback_t {
   ///
   /// Base structure.
@@ -262,6 +274,8 @@ typedef struct _cef_pdf_print_callback_t {
 ///
 /// Callback structure for cef_browser_host_t::DownloadImage. The functions of
 /// this structure will be called on the browser process UI thread.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_download_image_callback_t {
   ///
@@ -287,6 +301,8 @@ typedef struct _cef_download_image_callback_t {
 /// functions of this structure can only be called in the browser process. They
 /// may be called on any thread in that process unless otherwise indicated in
 /// the comments.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_browser_host_t {
   ///
@@ -666,12 +682,26 @@ typedef struct _cef_browser_host_t {
   void(CEF_CALLBACK* was_hidden)(struct _cef_browser_host_t* self, int hidden);
 
   ///
-  /// Send a notification to the browser that the screen info has changed. The
-  /// browser will then call cef_render_handler_t::GetScreenInfo to update the
-  /// screen information with the new values. This simulates moving the webview
-  /// window from one display to another, or changing the properties of the
-  /// current display. This function is only used when window rendering is
-  /// disabled.
+  /// Notify the browser that screen information has changed. Updated
+  /// information will be sent to the renderer process to configure screen size
+  /// and position values used by CSS and JavaScript (window.deviceScaleFactor,
+  /// window.screenX/Y, window.outerWidth/Height, etc.). For background see
+  /// https://bitbucket.org/chromiumembedded/cef/wiki/GeneralUsage.md#markdown-
+  /// header-coordinate-systems
+  ///
+  /// This function is used with (a) windowless rendering and (b) windowed
+  /// rendering with external (client-provided) root window.
+  ///
+  /// With windowless rendering the browser will call
+  /// cef_render_handler_t::GetScreenInfo,
+  /// cef_render_handler_t::GetRootScreenRect and
+  /// cef_render_handler_t::GetViewRect. This simulates moving or resizing the
+  /// root window in the current display, moving the root window from one
+  /// display to another, or changing the properties of the current display.
+  ///
+  /// With windowed rendering the browser will call
+  /// cef_display_handler_t::GetRootWindowScreenRect and use the associated
+  /// display properties.
   ///
   void(CEF_CALLBACK* notify_screen_info_changed)(
       struct _cef_browser_host_t* self);
@@ -981,18 +1011,22 @@ typedef struct _cef_browser_host_t {
                                       int will_cause_resize);
 
   ///
-  /// Returns true (1) if a Chrome command is supported and enabled. Values for
-  /// |command_id| can be found in the cef_command_ids.h file. This function can
-  /// only be called on the UI thread. Only used with Chrome style.
+  /// Returns true (1) if a Chrome command is supported and enabled. Use the
+  /// cef_id_for_command_id_name() function for version-safe mapping of command
+  /// IDC names from cef_command_ids.h to version-specific numerical
+  /// |command_id| values. This function can only be called on the UI thread.
+  /// Only used with Chrome style.
   ///
   int(CEF_CALLBACK* can_execute_chrome_command)(
       struct _cef_browser_host_t* self,
       int command_id);
 
   ///
-  /// Execute a Chrome command. Values for |command_id| can be found in the
-  /// cef_command_ids.h file. |disposition| provides information about the
-  /// intended command target. Only used with Chrome style.
+  /// Execute a Chrome command. Use the cef_id_for_command_id_name() function
+  /// for version-safe mapping of command IDC names from cef_command_ids.h to
+  /// version-specific numerical |command_id| values. |disposition| provides
+  /// information about the intended command target. Only used with Chrome
+  /// style.
   ///
   void(CEF_CALLBACK* execute_chrome_command)(
       struct _cef_browser_host_t* self,

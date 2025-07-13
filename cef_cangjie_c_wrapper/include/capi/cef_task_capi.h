@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=8030134347fc8874151305fdc34dd78518773d52$
+// $hash=d075982ed273707bf193b608acabf26db8896303$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_TASK_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_TASK_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 
@@ -53,6 +57,8 @@ extern "C" {
 /// fails to post then the task object may be destroyed on the source thread
 /// instead of the target thread. For this reason be cautious when performing
 /// work in the task object destructor.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_task_t {
   ///
@@ -74,6 +80,8 @@ typedef struct _cef_task_t {
 /// types of tasks in different processes. The cef_thread_id_t definitions in
 /// cef_types.h list the common CEF threads. Task runners are also available for
 /// other CEF threads as appropriate (for example, V8 WebWorker threads).
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_task_runner_t {
   ///

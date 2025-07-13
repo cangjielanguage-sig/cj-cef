@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=def41651170c930805bd36e9640c98cb87c79529$
+// $hash=d5ffacfa715e53e29eda66ba1adbc2fe36a0f136$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_AUDIO_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_AUDIO_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
@@ -49,6 +53,8 @@ extern "C" {
 
 ///
 /// Implement this structure to handle audio events.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_audio_handler_t {
   ///

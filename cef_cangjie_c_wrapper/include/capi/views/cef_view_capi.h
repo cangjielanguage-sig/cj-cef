@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=19f36379361b892ea7aa86d70d787084b682074f$
+// $hash=13d3df87885edbbad45a262f743818c25e2dd7a8$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_VIEW_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_VIEW_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/views/cef_view_delegate_capi.h"
 
@@ -58,6 +62,8 @@ struct _cef_window_t;
 /// structure for all Views. All size and position values are in density
 /// independent pixels (DIP) unless otherwise indicated. Methods must be called
 /// on the browser process UI thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_view_t {
   ///

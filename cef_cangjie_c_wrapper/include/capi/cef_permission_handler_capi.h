@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=011eac5c4ff31c52d14551ad8f6b9eb6dc6ca1ed$
+// $hash=c68d422a83fa1de8bd4e53e8b95223303cff206e$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_PERMISSION_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_PERMISSION_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
@@ -50,6 +54,8 @@ extern "C" {
 ///
 /// Callback structure used for asynchronous continuation of media access
 /// permission requests.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_media_access_callback_t {
   ///
@@ -77,6 +83,8 @@ typedef struct _cef_media_access_callback_t {
 ///
 /// Callback structure used for asynchronous continuation of permission prompts.
 ///
+/// NOTE: This struct is allocated DLL-side.
+///
 typedef struct _cef_permission_prompt_callback_t {
   ///
   /// Base structure.
@@ -94,6 +102,8 @@ typedef struct _cef_permission_prompt_callback_t {
 /// Implement this structure to handle events related to permission requests.
 /// The functions of this structure will be called on the browser process UI
 /// thread.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_permission_handler_t {
   ///

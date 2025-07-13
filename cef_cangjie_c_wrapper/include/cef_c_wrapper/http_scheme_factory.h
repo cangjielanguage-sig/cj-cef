@@ -4,6 +4,10 @@
 #include "capi/cef_scheme_capi.h"
 #include "logger.h"
 
+
+// 全局对象，cef关闭前清理
+extern cef_scheme_handler_factory_t* g_http_scheme_factory;
+
 struct _cef_resource_handler_t* CEF_CALLBACK create(
       struct _cef_scheme_handler_factory_t* self,
       struct _cef_browser_t* browser,

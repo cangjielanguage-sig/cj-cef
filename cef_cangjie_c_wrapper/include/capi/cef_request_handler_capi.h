@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=cd520ee608556118330cb515932c7598228fc31c$
+// $hash=8097f8f9576d870ca90fced556dcdb2d57301fa3$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_REQUEST_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_REQUEST_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_auth_callback_capi.h"
 #include "include/capi/cef_base_capi.h"
@@ -58,6 +62,8 @@ extern "C" {
 ///
 /// Callback structure used to select a client certificate for authentication.
 ///
+/// NOTE: This struct is allocated DLL-side.
+///
 typedef struct _cef_select_client_certificate_callback_t {
   ///
   /// Base structure.
@@ -70,12 +76,14 @@ typedef struct _cef_select_client_certificate_callback_t {
   ///
   void(CEF_CALLBACK* select)(
       struct _cef_select_client_certificate_callback_t* self,
-      struct _cef_x509certificate_t* cert);
+      struct _cef_x509_certificate_t* cert);
 } cef_select_client_certificate_callback_t;
 
 ///
 /// Implement this structure to handle events related to browser requests. The
 /// functions of this structure will be called on the thread indicated.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_request_handler_t {
   ///
@@ -215,7 +223,7 @@ typedef struct _cef_request_handler_t {
       const cef_string_t* host,
       int port,
       size_t certificatesCount,
-      struct _cef_x509certificate_t* const* certificates,
+      struct _cef_x509_certificate_t* const* certificates,
       struct _cef_select_client_certificate_callback_t* callback);
 
   ///

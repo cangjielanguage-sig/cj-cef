@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=a2c886fbbb1b44c2b77a2ed3ceeb614a718a54cd$
+// $hash=63bb39e8c19a16637af5ee4dfeaa2c6aa2c3bdf3$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_SHARED_PROCESS_MESSAGE_BUILDER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_SHARED_PROCESS_MESSAGE_BUILDER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_process_message_capi.h"
 
@@ -50,6 +54,8 @@ extern "C" {
 /// Structure that builds a cef_process_message_t containing a shared memory
 /// region. This structure is not thread-safe but may be used exclusively on a
 /// different thread from the one which constructed it.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_shared_process_message_builder_t {
   ///

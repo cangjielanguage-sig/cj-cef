@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=3057bbfbaece07dd1703cdaf53a0592ef2070101$
+// $hash=3805078d9fe45a053beba9252aab563c90f01972$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_BUTTON_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_BUTTON_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/views/cef_view_capi.h"
 
@@ -52,6 +56,8 @@ struct _cef_label_button_t;
 /// A View representing a button. Depending on the specific type, the button
 /// could be implemented by a native control or custom rendered. Methods must be
 /// called on the browser process UI thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_button_t {
   ///

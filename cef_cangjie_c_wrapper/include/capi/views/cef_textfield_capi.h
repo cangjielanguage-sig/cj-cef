@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=8d39ef6a49d3566ff175aeb343268f262c28cebb$
+// $hash=c23c3546fcd0911268c52851e1e2b6a7f9261066$
 //
 
 #ifndef CEF_INCLUDE_CAPI_VIEWS_CEF_TEXTFIELD_CAPI_H_
 #define CEF_INCLUDE_CAPI_VIEWS_CEF_TEXTFIELD_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/views/cef_textfield_delegate_capi.h"
 #include "include/capi/views/cef_view_capi.h"
@@ -51,6 +55,8 @@ extern "C" {
 /// A Textfield supports editing of text. This control is custom rendered with
 /// no platform-specific code. Methods must be called on the browser process UI
 /// thread unless otherwise indicated.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_textfield_t {
   ///

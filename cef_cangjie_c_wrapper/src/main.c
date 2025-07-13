@@ -17,18 +17,24 @@ IPC_Value *on_main_process_message_handler_impl(char *event_name, int call_type,
         IPC_Value *param = (IPC_Value *)malloc(sizeof(IPC_Value));
         ipc_value_set_string(param, "hello js");
         cef_browser_t *browser = g_browseer->get_browser(g_browseer);
-        _ipc_main_send(browser, "call_js", param, 1);
+        _ipc_main_send(browser, "call_js", param, 0);
+        LOG_INFO("_ipc_main_send %s", ipc_value_get_string(param));
     }
 
-    // IPC_Value *response = (IPC_Value *)malloc(sizeof(IPC_Value));
-    // ipc_value_set_string(response, "hello world");
+    IPC_Value *response = (IPC_Value *)malloc(sizeof(IPC_Value));
+    ipc_value_set_string(response, "hello world");
 
-    // LOG_INFO("response %s", ipc_value_get_string(response));
-    // return response;
+    LOG_INFO("response %s", ipc_value_get_string(response));
+    return response;
     return NULL;
 }
 
 int main(int argc, char *argv[]) {
+    int hash = hash_api();
+    if (!hash) {
+        return 0;
+    }
+
     // 初始化主参数
     void *args = init_main_args(argc, argv);
 
@@ -77,20 +83,16 @@ int main(int argc, char *argv[]) {
     // 初始化browser_settings
     cef_browser_settings_t *browser_settings = init_browser_settings();
 
-    // 创建窗口
-    cef_window_t *window = window_create_top_level(NULL);
-    cef_size_t size = {800, 600};
-    window->center_window(window, &size);
     LOG_DEBUG("cef_window_t create success-----------------");
     browser_view_delegate *view_delegate;
     page_handler *page;
     cef_browser_view_t *browser_view;
 
-    view_delegate = create_browser_view_delegate(800, 600, "icon/icon.png", NULL);
+    view_delegate = create_browser_view_delegate(800, 600, "icon/icon1.png", "popup window", 0);
     LOG_DEBUG("view_delegate create success-----------------\n");
     page = create_page_handler();
 
-    browser_view = browser_view_create(page, browser_settings, NULL, NULL, view_delegate);
+    browser_view = browser_view_create(page, "html/index.html", browser_settings, NULL, NULL, view_delegate);
     g_browseer = browser_view;
     LOG_DEBUG("browser_view ref count-----------------%d\n",
               browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));
@@ -99,19 +101,13 @@ int main(int argc, char *argv[]) {
     // cef_window_t *window = window_create_top_level(&window_delegate->cef_window_delegate);
     // printf("browser_view create success-----------------\n");
     // window->base.add_child_view(&window->base, &browser_view->base);
-    set_window_child_view(window, browser_view);
-    window->show(window);
+    window_delegate *window_delegate_ptr = create_window_delegate(browser_view, 800, 600, "icon/icon1.png", "cef_c_wrapper", 0, 0);
 
-    set_window_title(window, "cef_c_wrapper");
-    set_window_icon_png(window, "icon/icon.png");
+     // 创建窗口
+    cef_window_t *window = create_window(window_delegate_ptr);
 
     // 加载url
     // load_url(browser_view, "http://www.baidu.com");
-
-    // 加载html
-    cef_scheme_handler_factory_t *scheme_factory = create_http_scheme_factory();
-    register_scheme_http(scheme_factory);
-    load_file(browser_view, "html/index.html");
 
     // 注册 进程消息处理器
     _set_main_process_message_handeler(on_main_process_message_handler_impl);
@@ -131,7 +127,6 @@ int main(int argc, char *argv[]) {
     free(view_delegate);
     free(page);
     free(command_line);
-    free(scheme_factory);
 
     shutdown_cef();
     return 0;

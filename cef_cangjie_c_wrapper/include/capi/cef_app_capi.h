@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=a2deeda24cb730b4e212514fde833414b450559d$
+// $hash=2adcd54540e4dd2e4488e5325e1c93c9fcab7084$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_APP_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_APP_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_process_handler_capi.h"
@@ -56,6 +60,8 @@ struct _cef_app_t;
 ///
 /// Implement this structure to provide handler implementations. Methods will be
 /// called by the process and/or thread indicated.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_app_t {
   ///
@@ -136,7 +142,7 @@ CEF_EXPORT int cef_execute_process(const cef_main_args_t* args,
 /// fails or if early exit is desired (for example, due to process singleton
 /// relaunch behavior). If this function returns false (0) then the application
 /// should exit immediately without calling any other CEF functions except,
-/// optionally, CefGetErrorCode. The |windows_sandbox_info| parameter is only
+/// optionally, CefGetExitCode. The |windows_sandbox_info| parameter is only
 /// used on Windows and may be NULL (see cef_sandbox_win.h for details).
 ///
 CEF_EXPORT int cef_initialize(const cef_main_args_t* args,

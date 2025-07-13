@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=9028da9ae0b0f9a2f98b163fdb98c2d999368cf8$
+// $hash=091879ed08a62dbcb50c30db695fc51fb6496b64$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_DIALOG_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_DIALOG_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
@@ -49,6 +53,8 @@ extern "C" {
 
 ///
 /// Callback structure for asynchronous continuation of file dialog requests.
+///
+/// NOTE: This struct is allocated DLL-side.
 ///
 typedef struct _cef_file_dialog_callback_t {
   ///
@@ -73,6 +79,8 @@ typedef struct _cef_file_dialog_callback_t {
 ///
 /// Implement this structure to handle dialog events. The functions of this
 /// structure will be called on the browser process UI thread.
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_dialog_handler_t {
   ///

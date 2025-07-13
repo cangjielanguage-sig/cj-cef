@@ -33,12 +33,16 @@
 // by hand. See the translator.README.txt file in the tools directory for
 // more information.
 //
-// $hash=4b69be2184fff5ac127cbfaa2d59a3f217fc99a8$
+// $hash=f4ea0f8d1157566cf53d2f35ba118afde12d0dcc$
 //
 
 #ifndef CEF_INCLUDE_CAPI_CEF_LOAD_HANDLER_CAPI_H_
 #define CEF_INCLUDE_CAPI_CEF_LOAD_HANDLER_CAPI_H_
 #pragma once
+
+#if defined(BUILDING_CEF_SHARED)
+#error This file cannot be included DLL-side
+#endif
 
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_browser_capi.h"
@@ -52,6 +56,8 @@ extern "C" {
 /// Implement this structure to handle events related to browser load status.
 /// The functions of this structure will be called on the browser process UI
 /// thread or render process main thread (TID_RENDERER).
+///
+/// NOTE: This struct is allocated client-side.
 ///
 typedef struct _cef_load_handler_t {
   ///

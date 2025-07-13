@@ -43,15 +43,15 @@ void CEF_CALLBACK on_before_command_line_processing_render(struct _cef_app_t *se
     //     "use-gl=disabled"         // 新增：强制禁用GL
     // };
 
-    const char *disable_switches[] = {"disable-gpu"};
+    // const char *disable_switches[] = {"disable-gpu"};
 
-    for (int i = 0; i < sizeof(disable_switches) / sizeof(disable_switches[0]); i++) {
-        cef_string_t switch_str = {};
-        const char *switch_name = disable_switches[i];
-        cef_string_utf8_to_utf16(switch_name, strlen(switch_name), &switch_str);
-        command_line->append_switch(command_line, &switch_str);
-        cef_string_clear(&switch_str);
-    }
+    // for (int i = 0; i < sizeof(disable_switches) / sizeof(disable_switches[0]); i++) {
+    //     cef_string_t switch_str = {};
+    //     const char *switch_name = disable_switches[i];
+    //     cef_string_utf8_to_utf16(switch_name, strlen(switch_name), &switch_str);
+    //     command_line->append_switch(command_line, &switch_str);
+    //     cef_string_clear(&switch_str);
+    // }
 }
 
 struct _cef_render_process_handler_t *CEF_CALLBACK get_render_process_handler(struct _cef_app_t *self) {
@@ -69,7 +69,7 @@ struct _cef_resource_bundle_handler_t *CEF_CALLBACK get_resource_bundle_handler_
 }
 
 void CEF_CALLBACK on_context_created(struct _cef_render_process_handler_t *self, struct _cef_browser_t *browser,
-                                     struct _cef_frame_t *frame, struct _cef_v8context_t *context) {
+                                     struct _cef_frame_t *frame, struct _cef_v8_context_t *context) {
     bind_ipc_renderer(context);
 }
 
@@ -82,7 +82,7 @@ int CEF_CALLBACK on_process_message_received_render(struct _cef_render_process_h
 }
 
 void CEF_CALLBACK on_context_released(struct _cef_render_process_handler_t *self, struct _cef_browser_t *browser,
-                                      struct _cef_frame_t *frame, struct _cef_v8context_t *context) {
+                                      struct _cef_frame_t *frame, struct _cef_v8_context_t *context) {
     LOG_DEBUG("on_context_released renderer........................");
     // hashmap_free(ipcRenderer_handler_map);
     // hashmap_free(ipcRenderer_callback_map);

@@ -30,10 +30,10 @@ int CEF_CALLBACK on_process_message_received_render(struct _cef_render_process_h
                                              struct _cef_process_message_t *message);
 
 void CEF_CALLBACK on_context_created(struct _cef_render_process_handler_t *self, struct _cef_browser_t *browser,
-                                     struct _cef_frame_t *frame, struct _cef_v8context_t *context);
+                                     struct _cef_frame_t *frame, struct _cef_v8_context_t *context);
 
 void CEF_CALLBACK on_context_released(struct _cef_render_process_handler_t *self, struct _cef_browser_t *browser,
-                                      struct _cef_frame_t *frame, struct _cef_v8context_t *context);
+                                      struct _cef_frame_t *frame, struct _cef_v8_context_t *context);
 void CEF_CALLBACK on_browser_destroyed(struct _cef_render_process_handler_t* self, struct _cef_browser_t* browser);
 
 renderer_app *renderer_app_create_t();
