@@ -9,6 +9,14 @@ struct _cef_life_span_handler_t *CEF_CALLBACK get_life_span_handler(struct _cef_
     return &page->cef_life_span_handler;
 }
 
+struct _cef_drag_handler_t* CEF_CALLBACK get_drag_handler(struct _cef_client_t* self) {
+    LOG_DEBUG("start get_drag_handler");
+    size_t offset = offsetof(page_handler, cef_client);
+    page_handler *page = (page_handler *)((char *)self - offset);
+
+    return &page->cef_drag_handler;
+}
+
 void CEF_CALLBACK on_after_created(struct _cef_life_span_handler_t *self, struct _cef_browser_t *browser) {
     page_handler *page = (page_handler *)self;
     page->browser_size++;
@@ -36,6 +44,22 @@ int CEF_CALLBACK on_process_message_received(struct _cef_client_t *self, struct 
     return on_main_process_message_received(browser, frame, source_process, message);
 }
 
+
+
+void CEF_CALLBACK on_draggable_regions_changed(struct _cef_drag_handler_t *self, struct _cef_browser_t *browser,
+                                                 struct _cef_frame_t *frame, size_t regionsCount,
+                                                 cef_draggable_region_t const *regions) {
+    cef_browser_view_t *browser_view = cef_browser_view_get_for_browser(browser);
+    if (browser_view) {
+        cef_window_t *window = browser_view->base.get_window(&browser_view->base);
+        if (window) {
+            window->set_draggable_regions(window, 1, regions);
+        }
+    }
+}
+
+
+
 // 初始化 window_delegate_t
 page_handler *create_page_handler_t() {
     page_handler *page = (page_handler *)calloc(1, sizeof(page_handler));
@@ -44,12 +68,15 @@ page_handler *create_page_handler_t() {
     page->cef_life_span_handler.on_after_created = on_after_created;
     page->cef_life_span_handler.on_before_close = on_before_close;
 
+    page->cef_drag_handler.base.size = sizeof(cef_drag_handler_t);
+    page->cef_drag_handler.on_draggable_regions_changed = on_draggable_regions_changed;
+
     page->cef_client.base.size = sizeof(cef_client_t);
     // page_handler_ref->cef_client.get_context_menu_handler = get_context_menu_handler;
     // page_handler_ref->cef_client.get_dialog_handler = get_dialog_handler;
     // page_handler_ref->cef_client.get_display_handler = get_display_handler;
     // page_handler_ref->cef_client.get_download_handler = get_download_handler;
-    // page_handler_ref->cef_client.get_drag_handler = get_drag_handler;
+    page->cef_client.get_drag_handler = get_drag_handler;
     // page_handler_ref->cef_client.get_focus_handler = get_focus_handler;
     // page_handler_ref->cef_client.get_jsdialog_handler = get_jsdialog_handler;
     // page_handler_ref->cef_client.get_keyboard_handler = get_keyboard_handler;
@@ -58,7 +85,6 @@ page_handler *create_page_handler_t() {
     // page_handler_ref->cef_client.get_render_handler = get_render_handler;
     // page_handler_ref->cef_client.get_request_handler = get_request_handler;
     page->cef_client.on_process_message_received = on_process_message_received;
-
     page->browser_size = 0;
 
     return page;

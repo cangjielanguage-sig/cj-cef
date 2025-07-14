@@ -5,6 +5,7 @@ public class WindowConfig {
     public var height: Int32 = 600
     public var title: String = "CangjieCEF"
     public var icon: String = "icon/icon.png"
+    public var is_frameless = false
 
     public var popup_window_width: Int32 = 800
     public var popup_window_height: Int32 = 600
@@ -48,6 +49,11 @@ public class WindowConfig {
 
     public func setPopupWindowIcon(icon: String): WindowConfig {
         this.popup_window_icon = icon
+        return this
+    }
+
+    public func set_is_frameless(is_frameless: Bool) {
+        this.is_frameless = is_frameless
         return this
     }
 

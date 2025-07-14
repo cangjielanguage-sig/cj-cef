@@ -367,6 +367,16 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/page_handler.c.obj: \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_resource_bundle_handler_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_scheme_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/cef_base_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_browser_view_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_browser_view_delegate_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_view_delegate_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_view_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_window_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_display_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_overlay_controller_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_panel_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_panel_delegate_capi.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/capi/views/cef_window_delegate_capi.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/base.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
@@ -378,6 +388,6 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/page_handler.c.obj: \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/hash_map.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/post_task.h \
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \
  C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/list.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/log_util.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h
+ C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/log_util.h

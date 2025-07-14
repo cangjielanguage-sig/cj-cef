@@ -25,10 +25,10 @@ public class Window {
     public init(config: AppConfig, browser_view: BrowserView) {
         this.config = config
         this.browser_view = browser_view
-         unsafe {
-        let window_delegate = WindowDelegate(browser_view, config.window_config.width, config.window_config.height, 
-                    config.window_config.icon, config.window_config.title, false, false);
-       
+        unsafe {
+            let window_delegate = WindowDelegate(browser_view, config.window_config.width, config.window_config.height,
+                config.window_config.icon, config.window_config.title, config.window_config.is_frameless, false);
+
             native = create_window(window_delegate.getNativePtr())
         }
     }
@@ -70,7 +70,7 @@ public class Window {
         }
     }
 
-     public func show() {
+    public func show() {
         unsafe {
             var window_t = native.read()
             window_t.show(native)
@@ -118,9 +118,13 @@ public class Window {
         }
     }
 
-    public func set_fullscreen(fullscreen: Bool) { 
+    public func set_fullscreen(fullscreen: Bool) {
         unsafe {
-            let fullscreen_c: Int32 = if (fullscreen) { 1 } else { 0 }
+            let fullscreen_c: Int32 = if (fullscreen) {
+                1
+            } else {
+                0
+            }
             var window_t = native.read()
             window_t.set_fullscreen(native, fullscreen_c)
             native.write(window_t)
@@ -156,4 +160,3 @@ public class Window {
         }
     }
 }
-

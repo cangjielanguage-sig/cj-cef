@@ -92,7 +92,7 @@ int main(int argc, char *argv[]) {
     LOG_DEBUG("view_delegate create success-----------------\n");
     page = create_page_handler();
 
-    browser_view = browser_view_create(page, "html/index.html", browser_settings, NULL, NULL, view_delegate);
+    browser_view = browser_view_create(page, "html/drag_test.html", browser_settings, NULL, NULL, view_delegate);
     g_browseer = browser_view;
     LOG_DEBUG("browser_view ref count-----------------%d\n",
               browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));
@@ -101,7 +101,7 @@ int main(int argc, char *argv[]) {
     // cef_window_t *window = window_create_top_level(&window_delegate->cef_window_delegate);
     // printf("browser_view create success-----------------\n");
     // window->base.add_child_view(&window->base, &browser_view->base);
-    window_delegate *window_delegate_ptr = create_window_delegate(browser_view, 800, 600, "icon/icon1.png", "cef_c_wrapper", 0, 0);
+    window_delegate *window_delegate_ptr = create_window_delegate(browser_view, 800, 600, "icon/icon1.png", "cef_c_wrapper", 1, 0);
 
      // 创建窗口
     cef_window_t *window = create_window(window_delegate_ptr);
