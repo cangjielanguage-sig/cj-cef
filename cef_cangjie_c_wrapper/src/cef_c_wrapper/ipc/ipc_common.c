@@ -1,6 +1,5 @@
 #include "ipc/ipc_common.h"
 
-
 // 增强版JS执行函数（自动管理上下文）
 cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_list_value_t *args) {
     cef_v8_value_t *ret_value = NULL;
@@ -69,7 +68,8 @@ cef_v8_value_t *execute_js_function_single_arg(cef_v8_value_t *func, cef_v8_valu
     // 处理传入参数
     if (arg) {
         // 确保参数类型合法（仅允许基础类型）
-        if (arg->is_bool(arg) || arg->is_int(arg) || arg->is_double(arg) || arg->is_string(arg)) {
+        if (arg->is_bool(arg) || arg->is_int(arg) || arg->is_double(arg) || arg->is_string(arg) ||
+            arg->is_array_buffer(arg)) {
             arg->base.add_ref(&arg->base); // 增加引用计数
             v8_args[0] = arg;
             LOG_DEBUG("v8 execute_js_function_single_arg  v8_args[0] = arg");
@@ -186,7 +186,7 @@ cef_v8_value_t *convert_cefvalue_to_v8value(cef_list_value_t *list, size_t index
 
         // 6. 创建ArrayBuffer
         cef_v8_value_t *array_buffer = cef_v8_value_create_array_buffer(copied_data, data_size,
-                                                                      &ctx->callback // 传递合并后的回调结构
+                                                                        &ctx->callback // 传递合并后的回调结构
         );
 
         // 7. 处理创建失败
@@ -456,6 +456,12 @@ cef_value_t *ConvertV8ValueToCefValue(cef_v8_value_t *v8_value) {
     return cef_val;
 }
 
+void CEF_CALLBACK release_buffer(struct _cef_v8_array_buffer_release_callback_t *self, void *buffer) {
+    LOG_DEBUG("release_buffer");
+    free(buffer);
+    free(self);
+}
+
 cef_v8_value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
     if (!cef_val)
         return NULL;
@@ -491,9 +497,37 @@ cef_v8_value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
     case VTYPE_NULL:
         v8_value = cef_v8_value_create_null();
         break;
+    case VTYPE_BINARY: {
+        cef_binary_value_t *binary_value = cef_val->get_binary(cef_val);
+        const size_t size = binary_value->get_size(binary_value);
+        // const void *data = binary_value->get_raw_data(binary_value);
+        // v8_value = cef_v8_value_create_array_buffer_with_copy((void *)data, size);
+        // LOG_DEBUG("cef_v8value type to cef_value type end");
+        // break;
+
+        void *temp_data = malloc(size);
+        if (temp_data) {
+            const size_t bytes_read = binary_value->get_data(binary_value, temp_data, size, 0);
+            if (bytes_read == size) {
+                if (cef_currently_on(TID_RENDERER)) {
+                    // 使用不复制的版本，需要确保 temp_data 在 ArrayBuffer 使用期间不被释放
+                    v8_value = cef_v8_value_create_array_buffer_with_copy(temp_data, size);
+                    LOG_DEBUG("cef_v8value type to cef_value type end");
+                } else {
+                    LOG_ERROR("Cannot create ArrayBuffer on non-renderer thread");
+                }
+            }
+        }
+
+        if (!v8_value) {
+            LOG_ERROR("Failed to create ArrayBuffer from binary data");
+            v8_value = cef_v8_value_create_undefined();
+        }
+        LOG_DEBUG("cef_v8value type to cef_value type end");
+        break;
+    }
     case VTYPE_LIST:
     case VTYPE_DICTIONARY:
-    case VTYPE_BINARY:
     default: {
         // 记录不支持的类型
         LOG_WARN("Unsupported cef_value type (%d), returning undefined", type);

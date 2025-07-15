@@ -30,7 +30,6 @@ IPC_Value *ipc_value_create_by_cef_value(cef_value_t *value) {
     return ipc_value;
 }
 
-
 cef_value_t *ipc_value_to_cef_value(IPC_Value *ipc_value) {
     cef_value_t *cef_value = cef_value_create();
     if (ipc_value) {
@@ -46,6 +45,16 @@ cef_value_t *ipc_value_to_cef_value(IPC_Value *ipc_value) {
             cef_string_utf8_to_utf16(ipc_value->value.String, strlen(ipc_value->value.String), &cef_string);
             cef_value->set_string(cef_value, &cef_string);
             cef_string_clear(&cef_string);
+        } else if (type == IPC_TYPE_BINARY) {
+            LOG_DEBUG("Binary size: %d, Binary ptr: %p", ipc_value->size, ipc_value->value.Binary);
+            cef_binary_value_t *binary_value = cef_binary_value_create(ipc_value->value.Binary, ipc_value->size);
+            if (!binary_value) {
+                LOG_ERROR("cef_binary_value_create failed!"); // 若打印此日志，说明参数无效
+                return NULL;
+            }
+            // binary_value->base.add_ref(&binary_value->base);
+           int res = cef_value->set_binary(cef_value, binary_value);
+           LOG_DEBUG("cef_value->set_binary res: %d", res);
         } else {
             cef_value->base.release(&cef_value->base);
             LOG_INFO("IPC value to cef_value type  type error");
@@ -61,33 +70,55 @@ void ipc_value_set_string(IPC_Value *ipc_value, char *str) {
 }
 
 void ipc_value_free(IPC_Value *ipc_value) {
-    if (ipc_value->type == IPC_TYPE_STRING && ipc_value->value.String != NULL) {
-        free(ipc_value->value.String);
+    if (ipc_value != NULL) {
+        if (ipc_value->type == IPC_TYPE_STRING && ipc_value->value.String != NULL) {
+            free(ipc_value->value.String);
+        }
+        if (ipc_value->type == IPC_TYPE_BINARY && ipc_value->value.Binary != NULL) {
+            free(ipc_value->value.Binary);
+        }
+        free(ipc_value);
     }
-    free(ipc_value);
 }
 
 IPC_Value *_create_ipc_value_int(int value) {
     IPC_Value *ipc_value = (IPC_Value *)malloc(sizeof(IPC_Value));
     ipc_value->type = IPC_TYPE_INT;
+    ipc_value->size = sizeof(int);
     ipc_value->value.Int = value;
+    return ipc_value;
 }
 
 IPC_Value *_create_ipc_value_double(double value) {
     IPC_Value *ipc_value = (IPC_Value *)malloc(sizeof(IPC_Value));
     ipc_value->type = IPC_TYPE_DOUBLE;
+    ipc_value->size = sizeof(double);
     ipc_value->value.Double = value;
+    return ipc_value;
 }
 
 IPC_Value *_create_ipc_value_bool(int value) {
     IPC_Value *ipc_value = (IPC_Value *)malloc(sizeof(IPC_Value));
     ipc_value->type = IPC_TYPE_BOOL;
+    ipc_value->size = sizeof(int);
     ipc_value->value.Bool = value;
+    return ipc_value;
 }
 IPC_Value *_create_ipc_value_string(char *value) {
     IPC_Value *ipc_value = (IPC_Value *)malloc(sizeof(IPC_Value));
     ipc_value->type = IPC_TYPE_STRING;
+    ipc_value->size = strlen(value);
     ipc_value_set_string(ipc_value, value);
+    return ipc_value;
+}
+
+IPC_Value *_create_ipc_value_binary(void *data, int size) {
+    IPC_Value *ipc_value = (IPC_Value *)malloc(sizeof(IPC_Value));
+    ipc_value->type = IPC_TYPE_BINARY;
+    ipc_value->size = size;
+    ipc_value->value.Binary = (void *)malloc(size);
+    memcpy(ipc_value->value.Binary, data, size);
+    return ipc_value;
 }
 
 int _ipc_value_get_int(IPC_Value *ipc_value) { return ipc_value->value.Int; }

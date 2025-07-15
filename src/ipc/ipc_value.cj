@@ -39,6 +39,8 @@ foreign func create_ipc_value_bool(value: Int32): CPointer<Unit>
 
 foreign func create_ipc_value_string(value: CString): CPointer<Unit>
 
+foreign func create_ipc_value_binary(data: CPointer<UInt8>, size: Int32): CPointer<Unit>
+
 public class IpcValue {
     private var native: CPointer<Unit>
 
@@ -111,6 +113,39 @@ public class IpcValue {
             LibC.free(cs)
             return IpcValue(ptr)
         }
+    }
+
+    public static func createBinary(data: Array<Byte>): IpcValue {
+        unsafe {
+            let len = data.size
+            // var ptr = LibC.malloc<UInt8>(count: len)
+            var cptrHandle: CPointerHandle<UInt8> = acquireArrayRawData(data)
+            var cptr: CPointer<UInt8> = cptrHandle.pointer
+
+            let ptr = create_ipc_value_binary(cptr, Int32(len));
+
+            releaseArrayRawData(cptrHandle)
+
+            return IpcValue(ptr)
+        }
+    }
+}
+
+
+public enum CallType {
+    | CALLTOBACK | CALLNOBACK | CALLBACK        // js调用需要返回，js调用不需要返回， js回调
+}
+
+
+public class IpcEvent {
+    public var eventName: String
+    public var callType:  CallType
+    public var data: Option<IpcValue>
+
+    public init(eventName: String, callType: CallType, data: Option<IpcValue>) {
+        this.eventName = eventName
+        this.callType = callType
+        this.data = data
     }
 }
 

@@ -19,10 +19,12 @@
 
     <script>
         function ipc_send() {
-            ipcRenderer.send('example_event', "test", (response) => {
-                console.log("rsponse string: ")
-                console.log(response);
-            });
+            // ipcRenderer.send('example_event', "test", (response) => {
+            //     console.log("rsponse string: ")
+            //     console.log(response);
+            // });
+
+            ipcRenderer.send('example_event');
 
         }
 

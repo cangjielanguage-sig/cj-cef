@@ -2,9 +2,9 @@
 
 int hash_api() {
     const char *hash = cef_api_hash(CEF_API_VERSION, 0);
-    LOG_DEBUG("hash: %s\n", hash);
+    LOG_DEBUG("hash: %s", hash);
     if (strcmp(hash, CEF_API_HASH_PLATFORM)) {
-        LOG_ERROR("API versions do not match: %s != %s\n", hash, CEF_API_HASH_PLATFORM);
+        LOG_ERROR("API versions do not match: %s != %s", hash, CEF_API_HASH_PLATFORM);
         return 0;
     }
     return 1;
@@ -202,6 +202,7 @@ void *create_ipc_value_int(int value) { return _create_ipc_value_int(value); }
 void *create_ipc_value_double(double value) { return _create_ipc_value_double(value); }
 void *create_ipc_value_bool(int value) { return _create_ipc_value_bool(value); }
 void *create_ipc_value_string(char *value) { return _create_ipc_value_string(value); }
+void* create_ipc_value_binary(char* data, int size) {return _create_ipc_value_binary(data, size);}
 
 int ipc_value_get_int(void *ipc_value) { return _ipc_value_get_int((IPC_Value *)ipc_value); }
 double ipc_value_get_double(void *ipc_value) { return _ipc_value_get_double((IPC_Value *)ipc_value); }

@@ -19,12 +19,56 @@
 
 // 全局日志等级
 static LogLevel g_log_level = LOG_LEVEL_DEBUG;
-
 // 颜色输出状态 (0: 禁用, 1: 启用, -1: 未初始化)
 static int g_color_enabled = -1;
 
+// 添加互斥锁及相关变量
+#if defined(_WIN32)
+static CRITICAL_SECTION g_log_mutex;
+static volatile long g_log_mutex_initialized = 0;
+#else
+static pthread_mutex_t g_log_mutex = PTHREAD_MUTEX_INITIALIZER;
+#endif
+
+
+// 初始化互斥锁（线程安全方式）
+static void init_mutex_if_needed(void) {
+#if defined(_WIN32)
+    if (InterlockedCompareExchange(&g_log_mutex_initialized, 1, 0) == 0) {
+        InitializeCriticalSection(&g_log_mutex);
+        InterlockedExchange(&g_log_mutex_initialized, 2);
+    } else {
+        while (g_log_mutex_initialized != 2) {
+            Sleep(0); // 短暂让步
+        }
+    }
+#endif
+    // POSIX 使用静态初始化器，无需额外操作
+}
+
+
+// 加锁函数
+static void log_lock(void) {
+#if defined(_WIN32)
+    init_mutex_if_needed();
+    EnterCriticalSection(&g_log_mutex);
+#else
+    pthread_mutex_lock(&g_log_mutex);
+#endif
+}
+
+// 解锁函数
+static void log_unlock(void) {
+#if defined(_WIN32)
+    LeaveCriticalSection(&g_log_mutex);
+#else
+    pthread_mutex_unlock(&g_log_mutex);
+#endif
+}
+
 // 初始化日志系统（自动检测颜色支持）
 void log_init(void) {
+    log_lock();  // 加锁
     // 如果已经初始化过则跳过
     if (g_color_enabled != -1) return;
     
@@ -50,6 +94,7 @@ void log_init(void) {
         g_color_enabled = 1;
         #endif
     }
+    log_unlock();  // 解锁
 }
 
 // 设置全局日志等级
@@ -73,6 +118,7 @@ void log_enable_color(int enable) {
 void log_output(LogLevel level, const char* file, int line, 
                 const char* func, const char* format, ...) 
 {
+    log_lock();
     // 确保颜色状态已初始化
     if (g_color_enabled == -1) log_init();
     
@@ -150,4 +196,5 @@ void log_output(LogLevel level, const char* file, int line,
     // 添加换行符
     fputc('\n', stderr);
     fflush(stderr);  // 确保及时输出
+    log_unlock();
 }

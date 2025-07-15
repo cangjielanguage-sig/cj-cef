@@ -31,10 +31,11 @@ void _ipc_main_send(cef_browser_t *browser, const char *event_name, IPC_Value *v
 
     // 发送消息到渲染进程
     cef_frame_t *main_frame = browser->get_main_frame(browser);
-
-    // 清理
     main_frame->send_process_message(main_frame, PID_RENDERER, proc_msg);
 
+    LOG_DEBUG("end");
+
+    // 清理
     cef_string_clear(&message_name);
     cef_string_clear(&event_name_str);
     ipc_value_free(value);

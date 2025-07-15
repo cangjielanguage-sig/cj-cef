@@ -131,6 +131,7 @@ CEF_C_WRAPPER_EXPORT void *create_ipc_value_int(int value);
 CEF_C_WRAPPER_EXPORT void *create_ipc_value_double(double value);
 CEF_C_WRAPPER_EXPORT void *create_ipc_value_bool(int value);
 CEF_C_WRAPPER_EXPORT void *create_ipc_value_string(char *value);
+CEF_C_WRAPPER_EXPORT void* create_ipc_value_binary(char* data, int size);
 
 CEF_C_WRAPPER_EXPORT int ipc_value_get_int(void *ipc_value);
 CEF_C_WRAPPER_EXPORT double ipc_value_get_double(void *ipc_value);

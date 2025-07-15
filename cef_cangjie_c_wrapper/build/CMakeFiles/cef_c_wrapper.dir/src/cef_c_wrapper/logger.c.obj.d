@@ -12,30 +12,18 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/logger.c.obj: \
  C:/software/mingw64/x86_64-w64-mingw32/include/_mingw_off_t.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/swprintf.inl \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/stdlib.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_wstdlib.h \
- C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/limits.h \
- C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/syslimits.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/limits.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stdlib_s.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/malloc.h \
- C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/mm_malloc.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/errno.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/string.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
- C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stdarg.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/stdarg.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/_mingw_stdarg.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/time.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sys/timeb.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/sys/timeb_s.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/_timeval.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/pthread_time.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/io.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/windows.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sdkddkver.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/excpt.h \
+ C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stdarg.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/stdarg.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/_mingw_stdarg.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/windef.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/winapifamily.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/minwindef.h \
@@ -50,6 +38,8 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/logger.c.obj: \
  C:/software/mingw64/x86_64-w64-mingw32/include/psdk_inc/intrin-impl.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/basetsd.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/guiddef.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/string.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/x86intrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/x86gprintrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/ia32intrin.h \
@@ -95,6 +85,15 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/logger.c.obj: \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/immintrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/mmintrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/xmmintrin.h \
+ C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/mm_malloc.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/stdlib.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_wstdlib.h \
+ C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/limits.h \
+ C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/syslimits.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/limits.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stdlib_s.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/malloc.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/errno.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/emmintrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/pmmintrin.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/tmmintrin.h \
@@ -281,4 +280,5 @@ CMakeFiles/cef_c_wrapper.dir/src/cef_c_wrapper/logger.c.obj: \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/stralign_s.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/winsvc.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/mcx.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/imm.h
+ C:/software/mingw64/x86_64-w64-mingw32/include/imm.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/io.h

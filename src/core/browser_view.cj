@@ -85,16 +85,26 @@ public class BrowserView {
     }
 
     // 调用js 函数
-    public func ipcMainSend(channel: String, data: IpcValue, callback: Option<(args: IpcValue) -> Unit>) {
+    public func ipcMainSend(channel: String, data!: Option<IpcValue> = None, callback!: Option<(args: IpcEvent) -> Unit> = None) {
         unsafe 
         {
             let cs_channel = LibC.mallocCString(channel)
+            var returnFlag: Int32 = 0
             match (callback) {
-                case Some(callback) => 
-                    IpcMain.send(channel, callback)
-                    ipc_main_send(this.native, cs_channel, data.getNativePtr(), 1)
+                case Some(callback_v) => 
+                    IpcMain.send(channel, callback_v)
+                    returnFlag = 1
+                    // ipc_main_send(this.native, cs_channel, data.getNativePtr(), 1)
                 case None =>
-                    ipc_main_send(this.native, cs_channel, data.getNativePtr(), 0)
+                    returnFlag = 0
+                    // ipc_main_send(this.native, cs_channel, data.getNativePtr(), 0)
+            }
+
+            match (data) {
+                case Some(dataValue) =>
+                    ipc_main_send(this.native, cs_channel, dataValue.getNativePtr(), returnFlag)
+                case None =>
+                    ipc_main_send(this.native, cs_channel, CPointer<Unit>(), returnFlag)
             }
             LibC.free(cs_channel)
         }

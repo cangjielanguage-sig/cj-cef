@@ -41,9 +41,7 @@ package cef_test
 //                 .setPopupWindowWidth(800)
 //                 .setPopupWindowIcon("icon/icon1.png")
 //                 .setPopupWindowTitle("CangjieCEFPoupWindow")
-//                 .setIs_is_frameless(True)
 //         }
-//     // let app = App(config)
 
 //     App.initialize(config)
 
@@ -54,9 +52,12 @@ package cef_test
 //     IpcMain.on(
 //         "example_event",
 //         {
-//             ipc_value =>
+//             ipc_event =>
 //             logger.info("string event received")
-//             logger.info("IpcValue: ${ipc_value.getString()}")
+//             match (ipc_event.data) {
+//                 case Some(ipcValue) => logger.info("string event data: ${ipcValue.getString()}")
+//                 case None => logger.info("string event data: None")
+//             }
 
 //             return Some(IpcValue.createString("hello js string"))
 //             // return None 
@@ -67,24 +68,29 @@ package cef_test
 //     IpcMain.on(
 //         "example_event_int",
 //         {
-//             ipcValue =>
+//             ipc_event =>
 //             logger.info("int event received")
-//             logger.info("IpcValue int : ${ipcValue.getInt()}")
-
+//             match (ipc_event.data) {
+//                 case Some(ipcValue) => logger.info("IpcValue int : ${ipcValue.getInt()}")
+//                 case None => logger.info("int event data: None")
+//             }
 //             // 调用js
 //             var param: IpcValue = IpcValue.createString("hello js")
-//             let brow = browser_view
 //             browser_view.ipcMainSend(
 //                 "call_js",
-//                 param,
-//                 {
-//                     ipcValue =>
+//                 data: param,
+//                 callback: {
+//                     ipc_event =>
 //                     logger.info("call_js return")
-//                     logger.info(" call_js Value: ${ipcValue.getInt()}")
+//                     let a = match (ipc_event.data) {
+//                         case Some(ipcValue) =>
+//                             logger.info(" call_js Value: ${ipcValue.getInt()}")
+//                         case None => logger.info(" call_js Value: None")
+//                     }
+
 //                     window.maximize()
 //                 }
 //             )
-
 //             return Some(IpcValue.createInt(8989899))
 //         }
 //     )

@@ -7,7 +7,7 @@ void on_before_command_line_processing_other(struct _cef_app_t *self, const cef_
     if (process_type) {
         cef_string_utf8_t cef_cmd_line_utf8 = {};
         cef_string_utf16_to_utf8(process_type->str, process_type->length, &cef_cmd_line_utf8);
-        LOG_INFO("Process type: %s\n", cef_cmd_line_utf8.str);
+        LOG_INFO("Process type: %s", cef_cmd_line_utf8.str);
         // cef_string_utf8_clear(&cef_cmd_line_utf8);
     } else {
         LOG_INFO("Process type: Browser\n");

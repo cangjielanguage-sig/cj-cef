@@ -1,6 +1,8 @@
 #ifndef IPC_VALUE_H
 #define IPC_VALUE_H
 
+#include <string.h>
+
 #include "internal/cef_string.h"
 #include "capi/cef_values_capi.h"
 #include "capi/cef_v8_capi.h"
@@ -13,16 +15,19 @@ typedef enum {
     IPC_TYPE_BOOL,
     IPC_TYPE_INT,
     IPC_TYPE_DOUBLE,
-    IPC_TYPE_STRING
+    IPC_TYPE_STRING,
+    IPC_TYPE_BINARY
 } IPC_Value_Type;
 
 typedef struct{
     IPC_Value_Type type;
+    int size;                   // 数据大小，所占字节数
     union {
         int Bool;
         int Int;
         double Double;
         char* String;
+        void* Binary;           // 二进制数据, 文件传输
     } value;
 } IPC_Value;
 
@@ -41,6 +46,7 @@ IPC_Value* _create_ipc_value_int(int value);
 IPC_Value* _create_ipc_value_double(double value);
 IPC_Value* _create_ipc_value_bool(int value);
 IPC_Value* _create_ipc_value_string(char* value);
+IPC_Value* _create_ipc_value_binary(void* data, int size);
 
 int _ipc_value_get_int(IPC_Value* ipc_value);
 double _ipc_value_get_double(IPC_Value* ipc_value);

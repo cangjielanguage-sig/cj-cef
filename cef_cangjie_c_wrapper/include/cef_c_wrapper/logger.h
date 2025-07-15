@@ -3,6 +3,15 @@
 
 #include <stdio.h>
 
+#include <time.h>
+
+// 添加线程安全所需的头文件
+#if defined(_WIN32)
+#include <windows.h>
+#else
+#include <pthread.h>
+#endif
+
 // 日志等级定义
 typedef enum {
     LOG_LEVEL_DEBUG,   // 调试信息
