@@ -93,7 +93,7 @@ int main(int argc, char *argv[]) {
     LOG_DEBUG("view_delegate create success-----------------\n");
     page = create_page_handler();
 
-    browser_view = browser_view_create(page, "html/index.html", browser_settings, NULL, NULL, view_delegate);
+    browser_view = browser_view_create(page, "html/test.html", browser_settings, NULL, NULL, view_delegate);
     g_browseer = browser_view;
     LOG_DEBUG("browser_view ref count-----------------%d\n",
               browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));

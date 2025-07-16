@@ -10,6 +10,11 @@
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
+- 示例
+![运行界面](./doc/img/cef_show.gif)
+    
+    
+
 - [1. 更新](#1-更新)
 - [2. 介绍](#2-介绍)
   - [2.1 项目特性](#21-项目特性)

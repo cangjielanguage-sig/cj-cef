@@ -156,7 +156,7 @@ public class Window {
     ~init() {
         unsafe {
             logger.info("free window")
-            LibC.free(native)
+            // LibC.free(native)
         }
     }
 }
