@@ -12,7 +12,7 @@
 
 - 示例
 ![运行界面](./doc/img/cef_show.gif)
-    
+![运行界面](./doc/img/math_life.gif)    
     
 
 - [1. 更新](#1-更新)
