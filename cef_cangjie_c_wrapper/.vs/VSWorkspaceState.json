@@ -9,10 +9,11 @@
   },
   "ExpandedNodes": [
     "",
-    "\\include\\cef_c_wrapper",
+    "\\out",
+    "\\out\\build",
     "\\src",
     "\\src\\cef_c_wrapper"
   ],
-  "SelectedNode": "\\resources",
+  "SelectedNode": "\\out",
   "PreviewInSolutionExplorer": false
 }

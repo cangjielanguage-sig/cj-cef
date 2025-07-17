@@ -11,7 +11,7 @@
 </p>
 
 - 示例
-![运行界面](./doc/img/cef_show.gif)
+![运行界面](./doc/img/test.gif)
 ![运行界面](./doc/img/math_life.gif)    
     
 
@@ -25,6 +25,9 @@
   - [3.2 接口说明](#32-接口说明)
 - [4. 使用说明](#4-使用说明)
   - [4.1 编译构建](#41-编译构建)
+    - [4.1.1 cjpm编译运行](#411-cjpm编译运行)
+    - [4.1.2 使用脚本和cjpm 编译](#412-使用脚本和cjpm-编译)
+    - [4.1.3 libcef.dll下载](#413-libcefdll下载)
   - [4.2 测试示例](#42-测试示例)
   - [4.3 进程间通信说明](#43-进程间通信说明)
     - [4.3.1 js 调用仓颉](#431-js-调用仓颉)
@@ -37,12 +40,14 @@
 
 
 
+
 ## 1. 更新
 - 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
 - 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
 - 2025/7/13 切换cef版本为 cef_binary_138.0.21+g54811fe+chromium-138.0.7204.101_windows64， 补充完善部分窗口及浏览器视图管理功能
 - 2025/7/14 添加无边框窗口和自定义标题栏支持
 - 2025/7/16 添加ipc数据流传输，修改ipc接口参数默认值， 回调接口数据Option包装（参考：test/src/main.js）
+- 2025/7/17 添加gpu支持，新增启动脚本
 
 
 
@@ -75,13 +80,12 @@
    - 仓颉调用js并返回 (已实现)
    - 文件传输 (已实现)
  - 阶段三： 无边框窗口支持 （已实现）
- - 阶段四： 跨平台支持
+ - 阶段四： GPU支持
+    - 已支持
+- 阶段五： 跨平台支持
     - Windows (已实现)
     - Linux   (开发中)
     - MacOS   (开发中)
- - 阶段五： GPU支持
-    - CEF在windows 下使用gpu需要给exe文件添加CEF提供的两个 manifest 清单文件，否则gpu会报, 但是将接口封装导出到动态库在仓颉端调用后这步没法实现，所以gup问题暂时没有想到解决方法， 有这方面经验，方便的话麻烦一下提交一个issues, 感谢支持
-
 ## 3. 项目架构
 目前架构分两层：仓颉端封装和cef端动态库
 
@@ -104,6 +108,7 @@
 |   ├── ipc               #进程间通信相关
 │   └── cef.cj            #包说明
 ├── resources             #测试资源文件目录，包括图标、图片、静态文件等等， 测试时可将其下的 html和icon复制到编译后可执行程序同级目录，测试html加载和icon设置
+|—— pack_run.bar          # 打包执行脚本文件
 └── test                  #测试代码目录
     ├── src
     |    ├── main.cj       # 使用示例
@@ -117,19 +122,35 @@
 
 ## 4. 使用说明
 ### 4.1 编译构建
-
-描述具体的编译过程：
-
+- <span style="color: red; font-weight: bold;">注： 项目依赖仓颉 stdx库， 请先安装， 安装参考：[https://gitcode.com/Cangjie/cangjie-stdx](https://gitcode.com/Cangjie/cangjie-stdx)</span>
+  
+#### 4.1.1 cjpm编译运行
 ```shell
-- 编译： 
-    - cd test
-    - cjpm run
-- 运行： 本地资源加载，需要将所需资源（html, css, js， 图片，图标等按相对路径放到可执行文件同级目录下（target/release/bin/），然后直接在test下执行cjpm run (或者复制所需依赖资源和库后，cd test ,   cjpm build 然后点击main.exe即可运行)
-- 注意： 缺少 libcef.dll (太大，gitcode提交不了)，所以去此地址下载后放入可执行文件同级目录下即可 下载地址： https://download.csdn.net/download/qq_51355375/90286637
-
-注意： 使用cjpm build 编译后点击可执行文件运行需要将依赖的dll文件放在可执行文件同级目录下, 还有需要的资源文件等也要按相对路径方式放到可执行文件同级目录下， 使用cjpm run 只需要将所需资源文件（html， js, css, img等文件）按相对路径方式放在可执行文件同级目录下即可。
-
+    cd test
+    cjpm run
 ```
+- <span style="color: red; font-weight: bold;">注： 此方式运行时，无法获取GPU支持， 需要禁用GPU，否则渲染会有问题， 推荐使用提供的脚本运行，参考 4.1.2 方式</span>
+
+- 描述具体的编译过程：
+    - 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
+    - 先执行cjpm build, 要是编译没有报错，将所需的资源文件（img, css, js, html等）， 默认放在resources目录下，按对应路径（js, html，css中引入的相对路径）拷贝到可执行程序所在目录（通常是 target\release\bin) 下
+    - 然后执行cjpm run 运行即可
+
+#### 4.1.2 使用脚本和cjpm 编译
+- <span style="color: red; font-weight: bold;">说明： 此方式依赖于windows 的 mt.exe 工具， 如果安装了Visual Studio 的话会安装有此工具，在vs安装路径下找到mt.exe路径，修改配置文件即可， 若没有安装vs，请百度自行安装mt.exe工具</span>
+```shell
+    cd test
+    cjpm build
+    pack_run.bat
+```
+- 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
+- 修改pack_run.bat脚本
+    - ![运行界面](./doc/img/config.png) 
+- 执行cjpm build, 要是编译没有报错，将所需的资源文件（img, css, js, html等）， 默认放在resources目录下，按对应路径（js, html，css中引入的相对路径）拷贝到可执行程序所在目录（通常是 target\release\bin) 下
+- windows 资源管理器中打开pack_run.bat 所在目录，双击运行
+    - ![运行界面](./doc/img/run.png) 
+
+#### 4.1.3 libcef.dll下载
 libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
 链接： 
 [https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1](https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1)
@@ -175,13 +196,13 @@ main(args: Array<String>): Int32 {
             config => config
                 .setWidth(800)
                 .setHeight(600)
+                .setIcon("icon/icon1.png")
                 .setTitle("CangjieCEF")
                 .setPopupWindowHeight(600)
                 .setPopupWindowWidth(800)
                 .setPopupWindowIcon("icon/icon1.png")
                 .setPopupWindowTitle("CangjieCEFPoupWindow")
         }
-    // let app = App(config)
 
     App.initialize(config)
 
@@ -192,10 +213,12 @@ main(args: Array<String>): Int32 {
     IpcMain.on(
         "example_event",
         {
-            ipc_value =>
+            ipc_event =>
             logger.info("string event received")
-            logger.info("IpcValue: ${ipc_value.getString()}")
-
+            match (ipc_event.data) {
+                case Some(ipcValue) => logger.info("string event data: ${ipcValue.getString()}")
+                case None => logger.info("string event data: None")
+            }
             return Some(IpcValue.createString("hello js string"))
             // return None 
         }
@@ -205,24 +228,27 @@ main(args: Array<String>): Int32 {
     IpcMain.on(
         "example_event_int",
         {
-            ipcValue =>
+            ipc_event =>
             logger.info("int event received")
-            logger.info("IpcValue int : ${ipcValue.getInt()}")
-
+            match (ipc_event.data) {
+                case Some(ipcValue) => logger.info("IpcValue int : ${ipcValue.getInt()}")
+                case None => logger.info("int event data: None")
+            }
             // 调用js
             var param: IpcValue = IpcValue.createString("hello js")
-            let brow = browser_view
             browser_view.ipcMainSend(
                 "call_js",
-                param,
-                {
-                    ipcValue =>
+                data: param,
+                callback: {
+                    ipc_event =>
                     logger.info("call_js return")
-                    logger.info(" call_js Value: ${ipcValue.getInt()}")
+                    let a = match (ipc_event.data) {
+                        case Some(ipcValue) => logger.info(" call_js Value: ${ipcValue.getInt()}")
+                        case None => logger.info(" call_js Value: None")
+                    }
                     window.maximize()
                 }
             )
-
             return Some(IpcValue.createInt(8989899))
         }
     )
@@ -231,8 +257,6 @@ main(args: Array<String>): Int32 {
 
     return 0
 }
-
-
 
 ```
 

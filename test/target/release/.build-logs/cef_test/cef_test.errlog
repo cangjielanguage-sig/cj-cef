@@ -1,5 +1,5 @@
 [33mwarning[0m: class 'Console' is deprecated. Use related global functions in the std.env instead.
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:16:23:
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_diplay_example.cj:16:23:
    [36m| [0m
 [36m16[0m [36m| [0mlet tl = SimpleLogger(Console.stdOut)[0m
    [36m| [0m                      [33m^^^^^^^ deprecated[0m
@@ -7,18 +7,18 @@
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff deprecated`
 
 [33mwarning[0m: unused variable:'args'
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:18:6:
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_diplay_example.cj:18:6:
    [36m| [0m
 [36m18[0m [36m| [0mmain(args: Array<String>): Int32 {[0m
    [36m| [0m     [33m^^^^ unused variable[0m
    [36m| [0m
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
 
-[33mwarning[0m: unused variable:'a'
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:85:25:
+[33mwarning[0m: unused variable:'ipcValue'
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_diplay_example.cj:56:13:
    [36m| [0m
-[36m85[0m [36m| [0m                    let a = match (ipc_event.data) {[0m
-   [36m| [0m                        [33m^ unused variable[0m
+[36m56[0m [36m| [0m            ipcValue =>[0m
+   [36m| [0m            [33m^^^^^^^^ unused variable[0m
    [36m| [0m
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
 

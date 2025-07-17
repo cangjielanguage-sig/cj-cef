@@ -1,5 +1,50 @@
 #include "cef_c_wrapper.h"
 
+
+
+
+bool EnableHighDpiSupport() {
+    // 尝试Windows 10+ API
+    typedef enum {
+        PROCESS_DPI_UNAWARE = 0,
+        PROCESS_SYSTEM_DPI_AWARE = 1,
+        PROCESS_PER_MONITOR_DPI_AWARE = 2
+    } PROCESS_DPI_AWARENESS;
+    
+    typedef HRESULT(WINAPI* SetProcessDpiAwarenessPtr)(PROCESS_DPI_AWARENESS);
+    
+    HMODULE hShcore = GetModuleHandleW(L"shcore.dll");
+    if (hShcore) {
+        SetProcessDpiAwarenessPtr pSetProcessDpiAwareness = 
+            (SetProcessDpiAwarenessPtr)GetProcAddress(hShcore, "SetProcessDpiAwareness");
+        if (pSetProcessDpiAwareness) {
+            return SUCCEEDED(pSetProcessDpiAwareness((PROCESS_DPI_AWARENESS)2));
+        }
+    }
+    
+    // 尝试Windows 8.1 API
+    typedef BOOL(WINAPI* SetProcessDpiAwarenessContextPtr)(DWORD);
+    HMODULE hUser32 = GetModuleHandleW(L"user32.dll");
+    if (hUser32) {
+        SetProcessDpiAwarenessContextPtr pSetProcessDpiAwarenessContext = 
+            (SetProcessDpiAwarenessContextPtr)GetProcAddress(hUser32, "SetProcessDpiAwarenessContext");
+        if (pSetProcessDpiAwarenessContext) {
+            // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = 0x0000000D
+            return pSetProcessDpiAwarenessContext(0x0000000D);
+        }
+    }
+    
+    // 尝试Windows 8 API
+    typedef BOOL(WINAPI* SetProcessDpiAwarePtr)();
+    SetProcessDpiAwarePtr pSetProcessDpiAware = 
+        (SetProcessDpiAwarePtr)GetProcAddress(hUser32, "SetProcessDpiAware");
+    if (pSetProcessDpiAware) {
+        return pSetProcessDpiAware();
+    }
+    
+    return false;
+}
+
 int hash_api() {
     const char *hash = cef_api_hash(CEF_API_VERSION, 0);
     LOG_DEBUG("hash: %s", hash);

@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CEF_TARGET cef_c_cangjie_base_capi)
-set(LIB_TARGET cef_c_wrapper)
+set(LIB_TARGET libcef_c_wrapper)
 
 # 使用MT（多线程静态版本）运行时库（对于MSVC编译器）
 if(MSVC)
@@ -47,9 +47,12 @@ list(APPEND SRC_FILE ${SRC_WRAPPER_FILES})
   # Standard libraries.
   set(CEF_STANDARD_LIBS
     comctl32.lib
+    crypt32.lib
+    delayimp.lib
     gdi32.lib
     rpcrt4.lib
     shlwapi.lib
+    wintrust.lib
     ws2_32.lib
     )
     # Libraries required by cef_sandbox.lib.
@@ -83,7 +86,7 @@ add_library(${LIB_TARGET} SHARED ${SRC_DLL_FILES})
 # 链接cef和其他依赖库
 target_link_libraries(${CEF_TARGET} 
             ${CEF_LIB_DIR}/libcef.lib
-            # ${CEF_STANDARD_LIBS}
+            ${CEF_STANDARD_LIBS}
             # ${CEF_LIB_DIR}/cef_sandbox.lib
             # ${CEF_SANDBOX_STANDARD_LIBS}
 )
@@ -92,43 +95,43 @@ target_link_libraries(${CEF_TARGET}
 
 target_link_libraries(${LIB_TARGET}
     ${CEF_LIB_DIR}/libcef.lib
-#     ${CEF_STANDARD_LIBS}
+    ${CEF_STANDARD_LIBS}
 #     ${CEF_LIB_DIR}/cef_sandbox.lib
 #     ${CEF_SANDBOX_STANDARD_LIBS}
 )
 
 
-# # Adds a manifest file to a Windows executable using mt.exe
-# macro(ADD_WINDOWS_MANIFEST manifest_dir target extension)
-#     # 获取目标输出的完整路径（例如 build/bin/yourapp.exe）
-#     set(TARGET_EXE_PATH $<TARGET_FILE:${target}>)
+# Adds a manifest file to a Windows executable using mt.exe
+macro(ADD_WINDOWS_MANIFEST manifest_dir target extension)
+    # 获取目标输出的完整路径（例如 build/bin/yourapp.exe）
+    set(TARGET_EXE_PATH $<TARGET_FILE:${target}>)
 
-#     # 构造主 manifest 文件路径
-#     set(MAIN_MANIFEST "${manifest_dir}/${target}.${extension}.manifest")
+    # 构造主 manifest 文件路径
+    set(MAIN_MANIFEST "${manifest_dir}/${target}.${extension}.manifest")
 
-#     # 可选：添加其他依赖 manifest（如 compatibility.manifest）
-#     set(COMPAT_MANIFEST "${manifest_dir}/compatibility.manifest")
+    # 可选：添加其他依赖 manifest（如 compatibility.manifest）
+    set(COMPAT_MANIFEST "${manifest_dir}/compatibility.manifest")
 
-#     # 添加 post-build 自定义命令
-#     add_custom_command(
-#         TARGET ${target}
-#         POST_BUILD
-#         COMMAND ${CMAKE_COMMAND} -E echo "Embedding manifest: ${MAIN_MANIFEST}"
-#         COMMAND mt.exe -nologo
-#             -manifest ${MAIN_MANIFEST}
-#             ${COMPAT_MANIFEST}
-#             -outputresource:${TARGET_EXE_PATH};#1
-#         COMMENT "Embedding manifest into ${target}.${extension}"
-#     )
+    # 添加 post-build 自定义命令
+    add_custom_command(
+        TARGET ${target}
+        POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E echo "Embedding manifest: ${MAIN_MANIFEST}"
+        COMMAND mt.exe -nologo
+            -manifest ${MAIN_MANIFEST}
+            ${COMPAT_MANIFEST}
+            -outputresource:${TARGET_EXE_PATH};#1
+        COMMENT "Embedding manifest into ${target}.${extension}"
+    )
 
-#     # 可选：验证 manifest 文件是否存在
-#     if(NOT EXISTS ${MAIN_MANIFEST})
-#         message(WARNING "Manifest file not found: ${MAIN_MANIFEST}")
-#     endif()
-# endmacro()
+    # 可选：验证 manifest 文件是否存在
+    if(NOT EXISTS ${MAIN_MANIFEST})
+        message(WARNING "Manifest file not found: ${MAIN_MANIFEST}")
+    endif()
+endmacro()
 
 
-# ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${CEF_TARGET}" "exe")
+#  ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${CEF_TARGET}" "exe")
 # ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${LIB_TARGET}" "dll")
 
 # 拷贝resoureces 文件

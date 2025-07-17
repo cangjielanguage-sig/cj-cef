@@ -32,6 +32,11 @@
 
 #include "logger.h"
 
+#define _WIN32_WINNT 0x0603  // Windows 8.1
+#include <windows.h>
+
+bool EnableHighDpiSupport();        // 启用高Dpi
+
 // 版本api校验, 0 表示不兼容， 1 兼容
 CEF_C_WRAPPER_EXPORT int hash_api();
 

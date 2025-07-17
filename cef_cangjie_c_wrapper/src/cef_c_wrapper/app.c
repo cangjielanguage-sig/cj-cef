@@ -49,15 +49,29 @@ void CEF_CALLBACK on_before_command_line_processing(struct _cef_app_t *self, con
     //     "use-gl=disabled"         // 新增：强制禁用GL
     // };
 
-    const char *disable_switches[] = {"disable-gpu"};
+    // const char *disable_switches[] = {"disable-gpu"};
 
-    for (int i = 0; i < sizeof(disable_switches) / sizeof(disable_switches[0]); i++) {
-        cef_string_t switch_str = {};
-        const char *switch_name = disable_switches[i];
-        cef_string_utf8_to_utf16(switch_name, strlen(switch_name), &switch_str);
-        command_line->append_switch(command_line, &switch_str);
-        cef_string_clear(&switch_str);
-    }
+    // const char *disable_switches[] = {"enable-unsafe-swiftshader", "no-sandbox", "enable-gpu",
+    //                                   "enable-gpu-rasterization"};
+
+    // cef_string_t key1 = {};
+    // cef_string_t value1 = {};
+    // cef_string_utf8_to_utf16("use-angle", strlen("use-angle"), &key1);
+    // cef_string_utf8_to_utf16("swiftshader", strlen("swiftshader"), &value1);
+    // command_line->append_switch_with_value(command_line, &key1, &value1);
+    // cef_string_t key2 = {};
+    // cef_string_t value2 = {};
+    // cef_string_utf8_to_utf16("use-gl", strlen("use-gl"), &key2);
+    // cef_string_utf8_to_utf16("angle", strlen("angle"), &value2);
+    // command_line->append_switch_with_value(command_line, &key2, &value2);
+
+    // for (int i = 0; i < sizeof(disable_switches) / sizeof(disable_switches[0]); i++) {
+    //     cef_string_t switch_str = {};
+    //     const char *switch_name = disable_switches[i];
+    //     cef_string_utf8_to_utf16(switch_name, strlen(switch_name), &switch_str);
+    //     command_line->append_switch(command_line, &switch_str);
+    //     cef_string_clear(&switch_str);
+    // }
 }
 
 void CEF_CALLBACK on_register_custom_schemes(struct _cef_app_t *self, struct _cef_scheme_registrar_t *registrar) {

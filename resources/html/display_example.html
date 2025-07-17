@@ -4,15 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cangjie CEF 测试示例</title>
-  <!-- 引入 Tailwind CSS -->
+  <!-- 引入外部资源 -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入 Font Awesome -->
   <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
-  <!-- 引入 Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <!-- 引入 Three.js -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <!-- 引入 OrbitControls -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
   
   <!-- Tailwind 配置 -->
@@ -75,10 +71,10 @@
     }
   </style>
 </head>
-<body class="font-inter bg-gray-50 text-dark min-h-screen flex flex-col">
+<body class="font-inter bg-gray-50 text-dark  flex flex-col">
   <!-- 顶部导航栏 -->
-  <header class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300 py-2" id="navbar">
-    <div class="container mx-auto px-2 flex items-center justify-between">
+  <header class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-280 py-2" id="navbar">
+    <div class="px-[30px] flex items-center justify-between">
       <div class="flex items-center space-x-1.5">
         <div class="bg-primary text-white p-1.5 rounded-lg">
           <i class="fa fa-cube"></i>
@@ -86,19 +82,21 @@
         <h1 class="text-base font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Cangjie CEF 测试平台</h1>
       </div>
       
-      <nav class="hidden md:flex items-center space-x-5">
-        <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-sm">首页</a>
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#" class="text-primary font-medium text-sm border-b-2 border-primary pb-0.5">首页</a>
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-sm">组件</a>
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-sm">API</a>
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-sm">文档</a>
+        <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-sm">测试报告</a>
       </nav>
       
-      <div class="flex items-center space-x-3">
-        <button class="text-dark-2 hover:text-primary transition-colors duration-200">
+      <div class="flex items-center space-x-4">
+        <button class="text-dark-2 hover:text-primary transition-colors duration-200 relative">
           <i class="fa fa-search"></i>
         </button>
-        <button class="text-dark-2 hover:text-primary transition-colors duration-200">
+        <button class="text-dark-2 hover:text-primary transition-colors duration-200 relative">
           <i class="fa fa-bell"></i>
+          <span class="absolute -top-1 -right-1 bg-danger text-white text-[10px] w-3 h-3 rounded-full flex items-center justify-center">3</span>
         </button>
         <button class="hidden md:flex items-center space-x-1.5 bg-light-1 hover:bg-light-2 transition-colors duration-200 rounded-full px-3 py-1">
           <img src="https://picsum.photos/200/200?random=1" alt="用户头像" class="w-6 h-6 rounded-full object-cover border-2 border-white shadow-sm">
@@ -112,27 +110,85 @@
   </header>
 
   <!-- 主内容区 -->
-  <main class="flex-grow container mx-auto px-2 py-4">
-    <div class="mb-4">
+  <main class="flex-grow px-[30px] py-6 overflow-hidden" style="padding-top: 10px; padding-bottom: 0px;">
+    <!-- 页面标题和描述 -->
+    <div class="mb-4 bg-gradient-to-r from-primary/5 to-secondary/5 rounded-2xl p-3">
       <h2 class="text-xl font-bold mb-1">Cangjie CEF 与 Three.js 集成演示</h2>
-      <p class="text-dark-2 max-w-3xl text-sm">这个示例展示了如何在 Cangjie CEF 环境中集成 Three.js 3D 渲染，并结合现代 UI 设计原则创建视觉吸引力强的用户界面。</p>
+      <p class="text-dark-2  text-sm">展示 Cangjie CEF 环境中 Three.js 3D 渲染与现代 UI 设计的集成效果，支持实时性能监控与 3D 场景交互。 此页面及数据由AI生成，仅作展示，数据不具备参考意义。</p>
+    </div>
+    
+    <!-- 状态概览 -->
+    <div class="flex flex-wrap gap-3 mb-4">
+      <div class="flex-1 min-w-[160px] bg-white rounded-xl shadow-card p-3 flex items-center">
+        <div class="bg-primary/10 text-primary p-2 rounded-lg mr-3">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <div>
+          <p class="text-dark-2 text-xs">系统状态</p>
+          <p class="font-bold text-sm">运行正常</p>
+        </div>
+        <div class="ml-auto">
+          <span class="bg-success/10 text-success text-xs px-2 py-0.5 rounded-full">活跃</span>
+        </div>
+      </div>
+      
+      <div class="flex-1 min-w-[160px] bg-white rounded-xl shadow-card p-3 flex items-center">
+        <div class="bg-warning/10 text-warning p-2 rounded-lg mr-3">
+          <i class="fa fa-clock-o"></i>
+        </div>
+        <div>
+          <p class="text-dark-2 text-xs">运行时间</p>
+          <p class="font-bold text-sm">02:45:18</p>
+        </div>
+        <div class="ml-auto">
+          <span class="bg-light-1 text-dark-2 text-xs px-2 py-0.5 rounded-full">持续中</span>
+        </div>
+      </div>
+      
+      <div class="flex-1 min-w-[160px] bg-white rounded-xl shadow-card p-3 flex items-center">
+        <div class="bg-secondary/10 text-secondary p-2 rounded-lg mr-3">
+          <i class="fa fa-tasks"></i>
+        </div>
+        <div>
+          <p class="text-dark-2 text-xs">测试进度</p>
+          <p class="font-bold text-sm">68%</p>
+        </div>
+        <div class="ml-auto">
+          <div class="w-16 bg-light-2 rounded-full h-1.5">
+            <div class="bg-secondary h-1.5 rounded-full" style="width: 68%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex-1 min-w-[160px] bg-white rounded-xl shadow-card p-3 flex items-center">
+        <div class="bg-danger/10 text-danger p-2 rounded-lg mr-3">
+          <i class="fa fa-exclamation-triangle"></i>
+        </div>
+        <div>
+          <p class="text-dark-2 text-xs">错误计数</p>
+          <p class="font-bold text-sm">2 个警告</p>
+        </div>
+        <div class="ml-auto">
+          <button class="text-dark-2 hover:text-primary text-xs transition-colors">查看</button>
+        </div>
+      </div>
     </div>
     
     <!-- 统计卡片 -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-4">
       <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-dark-2 font-medium text-sm">CPU 使用率</h3>
+          <h3 class="text-dark-2 font-medium text-xs">CPU 使用率</h3>
           <div class="bg-primary/10 text-primary p-1 rounded-lg">
             <i class="fa fa-microchip text-xs"></i>
           </div>
         </div>
         <div class="flex items-end justify-between">
           <div>
-            <span class="text-lg font-bold">24%</span>
+            <span class="text-base font-bold">24%</span>
             <span class="text-success text-xs ml-1"><i class="fa fa-arrow-down"></i> 3.2%</span>
           </div>
-          <div class="w-12 h-12">
+          <div class="w-10 h-10">
             <canvas id="cpuChart"></canvas>
           </div>
         </div>
@@ -140,17 +196,17 @@
       
       <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-dark-2 font-medium text-sm">内存占用</h3>
+          <h3 class="text-dark-2 font-medium text-xs">内存占用</h3>
           <div class="bg-secondary/10 text-secondary p-1 rounded-lg">
             <i class="fa fa-memory text-xs"></i>
           </div>
         </div>
         <div class="flex items-end justify-between">
           <div>
-            <span class="text-lg font-bold">58%</span>
+            <span class="text-base font-bold">58%</span>
             <span class="text-danger text-xs ml-1"><i class="fa fa-arrow-up"></i> 5.7%</span>
           </div>
-          <div class="w-12 h-12">
+          <div class="w-10 h-10">
             <canvas id="memoryChart"></canvas>
           </div>
         </div>
@@ -158,17 +214,17 @@
       
       <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-dark-2 font-medium text-sm">帧率</h3>
+          <h3 class="text-dark-2 font-medium text-xs">帧率</h3>
           <div class="bg-success/10 text-success p-1 rounded-lg">
             <i class="fa fa-film text-xs"></i>
           </div>
         </div>
         <div class="flex items-end justify-between">
           <div>
-            <span class="text-lg font-bold">60 FPS</span>
+            <span class="text-base font-bold">60 FPS</span>
             <span class="text-success text-xs ml-1"><i class="fa fa-check"></i> 稳定</span>
           </div>
-          <div class="w-12 h-12">
+          <div class="w-10 h-10">
             <canvas id="fpsChart"></canvas>
           </div>
         </div>
@@ -176,43 +232,85 @@
       
       <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-dark-2 font-medium text-sm">渲染时间</h3>
+          <h3 class="text-dark-2 font-medium text-xs">渲染时间</h3>
           <div class="bg-warning/10 text-warning p-1 rounded-lg">
             <i class="fa fa-clock-o text-xs"></i>
           </div>
         </div>
         <div class="flex items-end justify-between">
           <div>
-            <span class="text-lg font-bold">16 ms</span>
+            <span class="text-base font-bold">16 ms</span>
             <span class="text-success text-xs ml-1"><i class="fa fa-arrow-down"></i> 2.1 ms</span>
           </div>
-          <div class="w-12 h-12">
+          <div class="w-10 h-10">
             <canvas id="renderChart"></canvas>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-dark-2 font-medium text-xs">GPU 使用率</h3>
+          <div class="bg-purple-100 text-purple-600 p-1 rounded-lg">
+            <i class="fa fa-picture-o text-xs"></i>
+          </div>
+        </div>
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="text-base font-bold">32%</span>
+            <span class="text-danger text-xs ml-1"><i class="fa fa-arrow-up"></i> 1.5%</span>
+          </div>
+          <div class="w-10 h-10">
+            <canvas id="gpuChart"></canvas>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 p-3 transform hover:-translate-y-1">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-dark-2 font-medium text-xs">网络流量</h3>
+          <div class="bg-green-100 text-green-600 p-1 rounded-lg">
+            <i class="fa fa-wifi text-xs"></i>
+          </div>
+        </div>
+        <div class="flex items-end justify-between">
+          <div>
+            <span class="text-base font-bold">1.2 MB/s</span>
+            <span class="text-success text-xs ml-1"><i class="fa fa-arrow-down"></i> 0.3 MB/s</span>
+          </div>
+          <div class="w-10 h-10">
+            <canvas id="networkChart"></canvas>
           </div>
         </div>
       </div>
     </div>
     
     <!-- 主要内容区域 -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4 flex-grow">
       <!-- 左侧面板 -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="lg:col-span-8 space-y-4">
         <!-- Three.js 3D 渲染区域 -->
-        <div class="bg-white rounded-xl shadow-card p-3">
+        <div class="bg-white rounded-xl shadow-card p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-bold">3D 渲染演示</h3>
-            <div class="flex space-x-1">
-              <button class="bg-light-1 hover:bg-light-2 text-dark-2 px-2 py-0.5 rounded-lg text-xs transition-colors duration-200">
-                <i class="fa fa-refresh mr-0.5"></i> 重置
+            <div class="flex space-x-2">
+              <button class="bg-light-1 hover:bg-light-2 text-dark-2 px-3 py-1 rounded-lg text-xs transition-colors duration-200 flex items-center">
+                <i class="fa fa-object-group mr-1"></i> 模型库
               </button>
-              <button class="bg-primary hover:bg-primary/90 text-white px-2 py-0.5 rounded-lg text-xs transition-colors duration-200">
-                <i class="fa fa-download mr-0.5"></i> 导出
+              <button class="bg-light-1 hover:bg-light-2 text-dark-2 px-3 py-1 rounded-lg text-xs transition-colors duration-200">
+                <i class="fa fa-refresh mr-1"></i> 重置
+              </button>
+              <button class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded-lg text-xs transition-colors duration-200">
+                <i class="fa fa-download mr-1"></i> 导出
               </button>
             </div>
           </div>
           
           <!-- Three.js 容器 -->
-          <div class="relative w-full h-[300px] bg-gray-100 rounded-lg overflow-hidden shadow-inner border border-light-2" id="threeContainer">
+          <div class="relative w-full h-[220px] bg-gray-100 rounded-lg overflow-hidden shadow-inner border border-light-2" id="threeContainer">
+            <div class="absolute top-2 left-2 z-10 bg-dark/70 text-white text-xs px-2 py-1 rounded-lg backdrop-blur-sm">
+              <i class="fa fa-info-circle mr-1"></i> 提示: 鼠标拖动可旋转视角
+            </div>
             <div class="absolute inset-0 flex items-center justify-center bg-dark/50 z-10 opacity-0 pointer-events-none transition-opacity duration-300" id="loadingIndicator">
               <div class="text-white text-center">
                 <div class="inline-block animate-spin rounded-full h-5 w-5 border-b-2 border-white mb-1"></div>
@@ -222,7 +320,7 @@
           </div>
           
           <!-- 控制器 -->
-          <div class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div class="mt-3 grid grid-cols-2 md:grid-cols-6 gap-3">
             <div>
               <label class="block text-xs font-medium text-dark-2 mb-0.5">旋转速度</label>
               <input type="range" min="0" max="10" value="3" class="w-full h-1.5 bg-light-2 rounded-lg appearance-none cursor-pointer accent-primary" id="rotationSpeed">
@@ -236,76 +334,91 @@
               <input type="range" min="0" max="2" step="0.1" value="1" class="w-full h-1.5 bg-light-2 rounded-lg appearance-none cursor-pointer accent-primary" id="lightIntensity">
             </div>
             <div>
+              <label class="block text-xs font-medium text-dark-2 mb-0.5">环境光</label>
+              <input type="range" min="0" max="1" step="0.1" value="0.5" class="w-full h-1.5 bg-light-2 rounded-lg appearance-none cursor-pointer accent-primary" id="ambientLight">
+            </div>
+            <div>
               <label class="block text-xs font-medium text-dark-2 mb-0.5">显示网格</label>
               <div class="mt-0.5 flex items-center">
                 <input type="checkbox" id="showGrid" class="w-3 h-3 text-primary border-light-3 rounded focus:ring-primary" checked>
               </div>
             </div>
+            <div>
+              <label class="block text-xs font-medium text-dark-2 mb-0.5">抗锯齿</label>
+              <div class="mt-0.5 flex items-center">
+                <input type="checkbox" id="antiAlias" class="w-3 h-3 text-primary border-light-3 rounded focus:ring-primary" checked>
+              </div>
+            </div>
           </div>
         </div>
         
-        <!-- 数据可视化 -->
-        <div class="bg-white rounded-xl shadow-card p-3">
+        <!-- 性能监控 -->
+        <div class="bg-white rounded-xl shadow-card p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-bold">性能监控</h3>
             <div class="flex space-x-1">
-              <button class="bg-light-1 hover:bg-light-2 text-dark-2 px-2 py-0.5 rounded-lg text-xs transition-colors duration-200">
-                <i class="fa fa-calendar mr-0.5"></i> 本周
-              </button>
               <button class="bg-primary/10 hover:bg-primary/20 text-primary px-2 py-0.5 rounded-lg text-xs transition-colors duration-200">
+                实时
+              </button>
+              <button class="bg-light-1 hover:bg-light-2 text-dark-2 px-2 py-0.5 rounded-lg text-xs transition-colors duration-200">
                 <i class="fa fa-download mr-0.5"></i> 导出
               </button>
             </div>
           </div>
           
-          <div class="w-full h-[200px]">
+          <div class="w-full h-[160px]">
             <canvas id="performanceChart"></canvas>
           </div>
         </div>
       </div>
       
       <!-- 右侧面板 -->
-      <div class="space-y-4">
+      <div class="lg:col-span-4 space-y-4">
         <!-- 系统信息 -->
-        <div class="bg-white rounded-xl shadow-card p-3">
-          <h3 class="text-base font-bold mb-2">系统信息</h3>
+        <div class="bg-white rounded-xl shadow-card p-4">
+          <h3 class="text-base font-bold mb-3">系统信息</h3>
           
           <div class="space-y-2">
-            <div class="flex items-center justify-between pb-1.5 border-b border-light-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-2">
               <span class="text-dark-2 text-sm">CEF 版本</span>
-              <span class="font-medium text-sm">138.0.21+g54811fe+chromium-138.0.7204.101_windows64s</span>
+              <span class="font-medium text-xs truncate max-w-[180px]">138.0.21+g54811fe+chromium-138.0.7204.101</span>
             </div>
-            <div class="flex items-center justify-between pb-1.5 border-b border-light-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-2">
               <span class="text-dark-2 text-sm">Three.js 版本</span>
               <span class="font-medium text-sm">r160</span>
             </div>
-            <div class="flex items-center justify-between pb-1.5 border-b border-light-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-2">
               <span class="text-dark-2 text-sm">操作系统</span>
               <span class="font-medium text-sm">Windows 10 专业版</span>
             </div>
-            <div class="flex items-center justify-between pb-1.5 border-b border-light-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-2">
               <span class="text-dark-2 text-sm">处理器</span>
-              <span class="font-medium text-sm">Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz</span>
-            </div>
-            <div class="flex items-center justify-between pb-1.5 border-b border-light-2">
-              <span class="text-dark-2 text-sm">内存</span>
-              <span class="font-medium text-sm">32 GB RAM</span>
+              <span class="font-medium text-xs truncate max-w-[180px]">Intel(R) Core(TM) i7-10700K</span>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-dark-2 text-sm">显卡</span>
-              <span class="font-medium text-sm">NVIDIA GeForce RTX 3080</span>
+              <span class="font-medium text-sm">NVIDIA RTX 3080</span>
             </div>
           </div>
+          
+          <button class="w-full mt-3 bg-light-1 hover:bg-light-2 text-dark-2 py-1.5 rounded-lg text-xs font-medium transition-colors">
+            <i class="fa fa-refresh mr-1"></i> 刷新系统信息
+          </button>
         </div>
         
         <!-- 日志 -->
-        <div class="bg-white rounded-xl shadow-card p-3">
-          <div class="flex items-center justify-between mb-2">
+        <div class="bg-white rounded-xl shadow-card p-4">
+          <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-bold">系统日志</h3>
-            <span class="bg-success/10 text-success text-[10px] px-1 py-0.5 rounded-full">实时</span>
+            <div class="flex items-center">
+              <span class="bg-success/10 text-success text-[10px] px-1 py-0.5 rounded-full mr-2">实时</span>
+              <button class="text-dark-2 hover:text-primary text-xs transition-colors">
+                <i class="fa fa-filter"></i>
+              </button>
+            </div>
           </div>
           
-          <div class="h-[180px] overflow-y-auto scrollbar-hide bg-gray-50 rounded-lg p-1.5" id="logsContainer">
+          <div class="h-[140px] overflow-y-auto scrollbar-hide bg-gray-50 rounded-lg p-2" id="logsContainer">
             <div class="space-y-2">
               <div class="flex items-start">
                 <div class="w-5 h-5 flex items-center justify-center rounded-full bg-success/10 text-success mr-1.5">
@@ -334,42 +447,24 @@
                   <p class="text-[10px] text-dark-2">2025-07-16 10:23:38</p>
                 </div>
               </div>
-              <div class="flex items-start">
-                <div class="w-5 h-5 flex items-center justify-center rounded-full bg-primary/10 text-primary mr-1.5">
-                  <i class="fa fa-info text-[10px]"></i>
-                </div>
-                <div>
-                  <p class="text-sm font-medium">UI 组件初始化完成</p>
-                  <p class="text-[10px] text-dark-2">2025-07-16 10:23:35</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <div class="w-5 h-5 flex items-center justify-center rounded-full bg-success/10 text-success mr-1.5">
-                  <i class="fa fa-check text-[10px]"></i>
-                </div>
-                <div>
-                  <p class="text-sm font-medium">系统初始化完成</p>
-                  <p class="text-[10px] text-dark-2">2025-07-16 10:23:28</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
         
         <!-- 操作按钮 -->
-        <div class="space-y-1.5 mt-5">
+        <div class="space-y-2">
           <button class="w-full bg-primary hover:bg-primary/90 text-white py-2 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center space-x-1 text-sm">
             <i class="fa fa-play-circle"></i>
             <span class="font-medium">开始测试</span>
           </button>
-          <button class="w-full bg-white hover:bg-gray-50 text-dark border border-light-2 py-2 rounded-xl transition-all duration-300 flex items-center justify-center space-x-1 text-sm">
-            <i class="fa fa-cog"></i>
-            <span class="font-medium">系统设置</span>
+          <button class="w-full bg-warning hover:bg-warning/90 text-white py-2 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center space-x-1 text-sm">
+            <i class="fa fa-stop-circle"></i>
+            <span class="font-medium">停止测试</span>
           </button>
-          <button class="w-full bg-white hover:bg-gray-50 text-dark border border-light-2 py-2 rounded-xl transition-all duration-300 flex items-center justify-center space-x-1 text-sm">
-            <i class="fa fa-question-circle"></i>
-            <span class="font-medium">帮助文档</span>
-          </button>
+          <!-- <button class="w-full bg-white hover:bg-gray-50 text-dark border border-light-2 py-2 rounded-xl transition-all duration-300 flex items-center justify-center space-x-1 text-sm">
+            <i class="fa fa-file-text-o"></i>
+            <span class="font-medium">生成报告</span>
+          </button> -->
         </div>
       </div>
     </div>
@@ -377,14 +472,15 @@
 
   <!-- 页脚 -->
   <footer class="bg-white border-t border-light-2 py-3">
-    <div class="container mx-auto px-2 flex flex-col md:flex-row justify-between items-center">
+    <div class="px-[30px] flex flex-col md:flex-row justify-between items-center">
       <div class="text-dark-2 text-xs mb-2 md:mb-0">
-        © 2025 Cangjie CEF 测试平台 | 版本 1.0.0
+        © 2025 Cangjie CEF 测试平台 | 版本 0.0.1 | 最后更新: 2025-07-16
       </div>
-      <div class="flex space-x-3">
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-xs">隐私政策</a>
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-xs">使用条款</a>
         <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-xs">联系我们</a>
+        <a href="#" class="text-dark-2 hover:text-primary transition-colors duration-200 text-xs">关于项目</a>
       </div>
     </div>
   </footer>
@@ -401,121 +497,43 @@
       }
     });
     
-    // 初始化 CPU 图表
-    const cpuCtx = document.getElementById('cpuChart').getContext('2d');
-    const cpuChart = new Chart(cpuCtx, {
-      type: 'doughnut',
-      data: {
-        datasets: [{
-          data: [24, 76],
-          backgroundColor: [
-            '#165DFF',
-            '#F2F3F5'
-          ],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        cutout: '70%',
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            enabled: false
+    // 初始化小型图表
+    function initSmallChart(ctx, value, color) {
+      return new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          datasets: [{
+            data: [value, 100 - value],
+            backgroundColor: [
+              color,
+              '#F2F3F5'
+            ],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '70%',
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              enabled: false
+            }
           }
         }
-      }
-    });
+      });
+    }
     
-    // 初始化内存图表
-    const memoryCtx = document.getElementById('memoryChart').getContext('2d');
-    const memoryChart = new Chart(memoryCtx, {
-      type: 'doughnut',
-      data: {
-        datasets: [{
-          data: [58, 42],
-          backgroundColor: [
-            '#36CFC9',
-            '#F2F3F5'
-          ],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        cutout: '70%',
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            enabled: false
-          }
-        }
-      }
-    });
-    
-    // 初始化 FPS 图表
-    const fpsCtx = document.getElementById('fpsChart').getContext('2d');
-    const fpsChart = new Chart(fpsCtx, {
-      type: 'doughnut',
-      data: {
-        datasets: [{
-          data: [90, 10],
-          backgroundColor: [
-            '#52C41A',
-            '#F2F3F5'
-          ],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        cutout: '70%',
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            enabled: false
-          }
-        }
-      }
-    });
-    
-    // 初始化渲染时间图表
-    const renderCtx = document.getElementById('renderChart').getContext('2d');
-    const renderChart = new Chart(renderCtx, {
-      type: 'doughnut',
-      data: {
-        datasets: [{
-          data: [16, 84],
-          backgroundColor: [
-            '#FAAD14',
-            '#F2F3F5'
-          ],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        cutout: '70%',
-        responsive: true,
-        maintainAspectRatio: true,
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            enabled: false
-          }
-        }
-      }
-    });
+    // 初始化各小型图表
+    initSmallChart(document.getElementById('cpuChart').getContext('2d'), 24, '#165DFF');
+    initSmallChart(document.getElementById('memoryChart').getContext('2d'), 58, '#36CFC9');
+    initSmallChart(document.getElementById('fpsChart').getContext('2d'), 90, '#52C41A');
+    initSmallChart(document.getElementById('renderChart').getContext('2d'), 16, '#FAAD14');
+    initSmallChart(document.getElementById('gpuChart').getContext('2d'), 32, '#722ed1');
+    initSmallChart(document.getElementById('networkChart').getContext('2d'), 40, '#52c41a');
     
     // 初始化性能图表
     const performanceCtx = document.getElementById('performanceChart').getContext('2d');
@@ -545,17 +563,6 @@
             pointRadius: 1.5,
             borderWidth: 1.2,
             pointBackgroundColor: '#36CFC9'
-          },
-          {
-            label: 'GPU 使用率 (%)',
-            data: [15, 20, 25, 30, 25, 20, 18, 15],
-            borderColor: '#FAAD14',
-            backgroundColor: 'rgba(250, 173, 20, 0.1)',
-            tension: 0.4,
-            fill: true,
-            pointRadius: 1.5,
-            borderWidth: 1.2,
-            pointBackgroundColor: '#FAAD14'
           }
         ]
       },
@@ -605,7 +612,7 @@
     });
     
     // Three.js 初始化
-    let scene, camera, renderer, cube, controls, gridHelper, axesHelper;
+    let scene, camera, renderer, cube, controls, gridHelper, axesHelper, ambientLight, directionalLight;
     let rotationSpeed = 0.01;
     let lightIntensity = 1;
     
@@ -624,53 +631,59 @@
       
       // 创建相机
       camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
-      camera.position.set(5, 3, 5); // 调整相机初始位置
-      camera.lookAt(0, 0, 0); // 让相机看向原点
+      camera.position.set(5, 3, 5);
+      camera.lookAt(0, 0, 0);
       
       // 创建渲染器
-      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer = new THREE.WebGLRenderer({ 
+        antialias: document.getElementById('antiAlias').checked 
+      });
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setPixelRatio(window.devicePixelRatio);
       
-      // 清空容器并添加渲染器DOM
+      // 添加渲染器DOM
       while (container.firstChild) {
-        container.removeChild(container.firstChild);
+        if (container.firstChild.id !== 'loadingIndicator') {
+          container.removeChild(container.firstChild);
+        } else {
+          break;
+        }
       }
       container.appendChild(renderer.domElement);
-      container.appendChild(loadingIndicator);
       
       // 添加环境光
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+      ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
       scene.add(ambientLight);
       
       // 添加方向光
-      const directionalLight = new THREE.DirectionalLight(0xffffff, lightIntensity);
+      directionalLight = new THREE.DirectionalLight(0xffffff, lightIntensity);
       directionalLight.position.set(5, 5, 5);
       scene.add(directionalLight);
       
-      // 添加网格助手 - 调整网格大小和位置
+      // 添加辅助光源
+      const helperLight = new THREE.DirectionalLightHelper(directionalLight, 1);
+      scene.add(helperLight);
+      
+      // 添加网格助手
       gridHelper = new THREE.GridHelper(30, 30, 0xc9cdd4, 0xe5e6eb);
       gridHelper.position.y = -1;
       scene.add(gridHelper);
       
       // 添加三维坐标系
-      axesHelper = new THREE.AxesHelper(5); // 参数5表示坐标系的长度
+      axesHelper = new THREE.AxesHelper(5);
       scene.add(axesHelper);
       
-      // 创建一个立方体
+      // 创建彩色立方体
       const geometry = new THREE.BoxGeometry(2, 2, 2);
-      
-      // 创建一个材质数组，每个面使用不同的颜色
       const materials = [
-        new THREE.MeshStandardMaterial({ color: 0xff5252 }), // 前
-        new THREE.MeshStandardMaterial({ color: 0x52c41a }), // 后
-        new THREE.MeshStandardMaterial({ color: 0x165dff }), // 上
-        new THREE.MeshStandardMaterial({ color: 0xfaad14 }), // 下
-        new THREE.MeshStandardMaterial({ color: 0x722ed1 }), // 右
-        new THREE.MeshStandardMaterial({ color: 0xeb4d90 })  // 左
+        new THREE.MeshStandardMaterial({ color: 0xff5252 }),
+        new THREE.MeshStandardMaterial({ color: 0x52c41a }),
+        new THREE.MeshStandardMaterial({ color: 0x165dff }),
+        new THREE.MeshStandardMaterial({ color: 0xfaad14 }),
+        new THREE.MeshStandardMaterial({ color: 0x722ed1 }),
+        new THREE.MeshStandardMaterial({ color: 0xeb4d90 })
       ];
       
-      // 创建多材质的立方体
       cube = new THREE.Mesh(geometry, materials);
       scene.add(cube);
       
@@ -709,9 +722,17 @@
         directionalLight.intensity = lightIntensity;
       });
       
+      document.getElementById('ambientLight').addEventListener('input', (e) => {
+        ambientLight.intensity = parseFloat(e.target.value);
+      });
+      
       document.getElementById('showGrid').addEventListener('change', (e) => {
         gridHelper.visible = e.target.checked;
-        axesHelper.visible = e.target.checked; // 同时控制坐标系显示
+        axesHelper.visible = e.target.checked;
+      });
+      
+      document.getElementById('antiAlias').addEventListener('change', (e) => {
+        addLog('info', `抗锯齿已${e.target.checked ? '启用' : '禁用'}，需刷新页面生效`);
       });
       
       // 开始动画循环
@@ -748,13 +769,13 @@
     // 等待DOM加载完成后初始化Three.js
     document.addEventListener('DOMContentLoaded', initThreeJS);
     
-    // 模拟日志添加
+    // 日志添加功能
     function addLog(type, message) {
       const logsContainer = document.getElementById('logsContainer');
       const logEntry = document.createElement('div');
       logEntry.className = 'flex items-start';
       
-      let iconClass, bgClass, textClass, icon;
+      let icon, bgClass, textClass;
       
       switch(type) {
         case 'success':
@@ -792,7 +813,7 @@
       logsContainer.insertBefore(logEntry, logsContainer.firstChild);
       
       // 限制日志数量
-      if (logsContainer.children.length > 10) {
+      if (logsContainer.children.length > 5) {
         logsContainer.removeChild(logsContainer.lastChild);
       }
     }
@@ -808,8 +829,7 @@
       ];
       
       const randomMessage = messages[Math.floor(Math.random() * messages.length)];
-
-            addLog(randomMessage.type, randomMessage.message);
+      addLog(randomMessage.type, randomMessage.message);
     }, 5000);
   </script>
 </body>
