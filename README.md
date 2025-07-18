@@ -26,7 +26,7 @@
 - [4. 使用说明](#4-使用说明)
   - [4.1 编译构建](#41-编译构建)
     - [4.1.1 cjpm编译运行](#411-cjpm编译运行)
-    - [4.1.2 使用脚本和cjpm 编译](#412-使用脚本和cjpm-编译)
+    - [4.1.2 使用脚本编译打包运行](#412-使用脚本编译打包运行)
     - [4.1.3 libcef.dll下载](#413-libcefdll下载)
   - [4.2 测试示例](#42-测试示例)
   - [4.3 进程间通信说明](#43-进程间通信说明)
@@ -41,6 +41,7 @@
 
 
 
+
 ## 1. 更新
 - 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
 - 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
@@ -48,6 +49,7 @@
 - 2025/7/14 添加无边框窗口和自定义标题栏支持
 - 2025/7/16 添加ipc数据流传输，修改ipc接口参数默认值， 回调接口数据Option包装（参考：test/src/main.js）
 - 2025/7/17 添加gpu支持，新增启动脚本
+- 2025/7/18 优化执行脚本，一键编译打包执行
 
 
 
@@ -136,18 +138,18 @@
     - 先执行cjpm build, 要是编译没有报错，将所需的资源文件（img, css, js, html等）， 默认放在resources目录下，按对应路径（js, html，css中引入的相对路径）拷贝到可执行程序所在目录（通常是 target\release\bin) 下
     - 然后执行cjpm run 运行即可
 
-#### 4.1.2 使用脚本和cjpm 编译
-- <span style="color: red; font-weight: bold;">说明： 此方式依赖于windows 的 mt.exe 工具， 如果安装了Visual Studio 的话会安装有此工具，在vs安装路径下找到mt.exe路径，修改配置文件即可， 若没有安装vs，请百度自行安装mt.exe工具</span>
+#### 4.1.2 使用脚本编译打包运行
+- <span style="color: red; font-weight: bold;">说明： 此方式依赖于windows 的 mt.exe 工具，项目中目前只提供了window11平台的，如果是windows其他版本， 如果出现错误的话可能需要安装对应版本的mt工具。 如果安装了Visual Studio 的话会默认安装有此工具，在vs安装路径下找到mt.exe路径，修改配置文件即可， 若没有安装vs，请自行百度安装mt.exe工具</span>
 ```shell
-    cd test
-    cjpm build
     pack_run.bat
 ```
 - 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
 - 修改pack_run.bat脚本
-    - ![运行界面](./doc/img/config.png) 
-- 执行cjpm build, 要是编译没有报错，将所需的资源文件（img, css, js, html等）， 默认放在resources目录下，按对应路径（js, html，css中引入的相对路径）拷贝到可执行程序所在目录（通常是 target\release\bin) 下
-- windows 资源管理器中打开pack_run.bat 所在目录，双击运行
+    - ![运行界面](./doc/img/build.png) 
+- 在vscode 终端直接执行pack_run.bat 或者 windows 资源管理器中打开pack_run.bat 所在目录，双击运行
+    ```
+    .\pack_run.bat
+    ```
     - ![运行界面](./doc/img/run.png) 
 
 #### 4.1.3 libcef.dll下载

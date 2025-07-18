@@ -1,20 +1,37 @@
 @echo off
 setlocal enabledelayedexpansion
 
+set "ROOT_DIR=%~dp0"            :: 脚本所在路径， 项目根路径
+echo 项目路径: %ROOT_DIR%
+set "TEST=%ROOT_DIR%test\"      :: 测试模块路径     
+echo 测试模块路径: %TEST%
+
 :: ==============================================
 :: 配置区域：确保sourceCount与实际定义的源路径数量一致
 :: ==============================================
 :: 源路径数组（支持绝对/相对路径，避免空路径）
-set "sources[0]=./lib/cef"  :: cef 依赖资源路径
+set "sources[0]=%ROOT_DIR%lib\cef"                                                                      :: cef 依赖资源路径
 set "sources[1]=C:\software\Cangjie\cangjie-stdx-windows-x64-1.0.0.1\windows_x86_64_llvm\dynamic\stdx"  :: cangjie stdx 动态库路径
-set "sources[2]=./resources"  :: 应用资源路径(js, css, html,图片等)所在路径
+set "sources[2]=%ROOT_DIR%resources"                                                                    :: 应用资源路径(js, css, html,图片等)所在路径
 :: 数组长度（必须与上面的元素数量完全一致，此处为3个元素）
 set "sourceCount=3"
 
 :: 目标目录（支持绝对/相对路径）
-set "destDir=./test/target/release/bin"      :: 可执行程序所在目录       
-:: ==============================================
+set "destDir=%TEST%target\release\bin"                                                                  :: 可执行程序所在目录       
+echo 目标路径： %destDir%
 
+
+:: 配置参数
+set "MT_EXE=%ROOT_DIR%lib\win\mt.exe"
+set "MANIFEST_FILE=app.manifest"
+set "EXE_FILE=main.exe"                                                                                 :: 可执行程序目录
+
+:: 项目编译 =============================================================
+cd %TEST%
+cjpm build
+cd %ROOT_DIR%
+
+:: 项目打包配置===========================================================
 :: 创建目标目录（支持绝对/相对路径）
 if not exist "%destDir%" (
     echo 目标目录不存在，正在创建：%destDir%
@@ -84,10 +101,10 @@ echo 目标目录（完整路径）：!fullDest!
 :: 处理清单文件================================================================================================
 cd %destDir%
 
-:: 配置参数
-set MT_EXE="C:\software\VisualStudio2022\Shared\NuGetPackages\microsoft.windows.sdk.buildtools\10.0.22621.3233\bin\10.0.22621.0\x64\mt.exe"
-set MANIFEST_FILE="app.manifest"
-set EXE_FILE="main.exe"
+@REM :: 配置参数
+@REM set MT_EXE="C:\software\VisualStudio2022\Shared\NuGetPackages\microsoft.windows.sdk.buildtools\10.0.22621.3233\bin\10.0.22621.0\x64\mt.exe"
+@REM set MANIFEST_FILE="app.manifest"
+@REM set EXE_FILE="main.exe"
 
 :: 检查参数覆盖
 if not "%~1"=="" set MT_EXE="%~1"

@@ -15,13 +15,8 @@ void CEF_CALLBACK on_window_created(struct _cef_window_delegate_t *self, struct 
     // 设置图标
     // 设置标题
     if (delegate->is_devtools) {
-#ifdef _MSC_VER // Microsoft Visual C++
         // 使用宽字符版本
-        set_title(window, L"Cangjie CEF \u5f00\u53d1\u5de5\u5177");
-#else // GCC/MinGW
-      // 使用普通字符串版本
-        set_title(window, "Cangjie CEF 开发工具");
-#endif
+        set_title(window, "Cangjie CEF DevTools");
     } else {
         set_title(window, delegate->title);
     }
