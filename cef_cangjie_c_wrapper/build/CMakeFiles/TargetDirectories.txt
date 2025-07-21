@@ -1,4 +1,4 @@
 C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build/CMakeFiles/cef_c_cangjie_base_capi.dir
-C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build/CMakeFiles/cef_c_wrapper.dir
+C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build/CMakeFiles/libcef_c_wrapper.dir
 C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build/CMakeFiles/edit_cache.dir
 C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/build/CMakeFiles/rebuild_cache.dir

@@ -204,6 +204,82 @@
   "binDeps": {
     "cef_test": {
       "package-requires": {
+        "stdx.crypto": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto"
+        },
+        "stdx.crypto.digest": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.crypto.digest"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto.digest"
+        },
+        "stdx.compress.zlib": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection",
+            "std.io"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.compress.zlib"
+        },
+        "stdx.crypto.keys": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest",
+            "stdx.crypto.x509"
+          ],
+          "std-requires": [
+            "std.crypto.digest",
+            "std.io",
+            "std.math.numeric",
+            "std.sync"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto.keys"
+        },
+        "stdx.compress": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.compress"
+        },
+        "stdx": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx"
+        },
+        "stdx.crypto.crypto": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest"
+          ],
+          "std-requires": [
+            "std.crypto.cipher",
+            "std.io",
+            "std.math",
+            "std.sync"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto.crypto"
+        },
         "stdx.crypto.x509": {
           "isMacroPackage": false,
           "requires": [
@@ -231,22 +307,6 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding.base64"
         },
-        "stdx.encoding": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.encoding"
-        },
-        "stdx.encoding.hex": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.encoding.hex"
-        },
         "stdx.encoding.json": {
           "isMacroPackage": false,
           "requires": [
@@ -259,89 +319,6 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding.json"
-        },
-        "stdx": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx"
-        },
-        "stdx.encoding.json.stream": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.collection",
-            "std.convert",
-            "std.io",
-            "std.math.numeric",
-            "std.time"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.encoding.json.stream"
-        },
-        "stdx.crypto.crypto": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest"
-          ],
-          "std-requires": [
-            "std.crypto.cipher",
-            "std.io",
-            "std.math",
-            "std.sync"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.crypto"
-        },
-        "stdx.log": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.collection",
-            "std.sync",
-            "std.time"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.log"
-        },
-        "stdx.crypto.keys": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest",
-            "stdx.crypto.x509"
-          ],
-          "std-requires": [
-            "std.crypto.digest",
-            "std.io",
-            "std.math.numeric",
-            "std.sync"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.keys"
-        },
-        "stdx.encoding.url": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.collection"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.encoding.url"
-        },
-        "stdx.net": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.net"
         },
         "stdx.logger": {
           "isMacroPackage": false,
@@ -360,13 +337,57 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.logger"
         },
-        "stdx.compress": {
+        "stdx.encoding": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [],
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.compress"
+          "libName": "stdx.encoding"
+        },
+        "stdx.encoding.url": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.encoding.url"
+        },
+        "stdx.log": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection",
+            "std.sync",
+            "std.time"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.log"
+        },
+        "stdx.encoding.json.stream": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection",
+            "std.convert",
+            "std.io",
+            "std.math.numeric",
+            "std.time"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.encoding.json.stream"
+        },
+        "stdx.encoding.hex": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.encoding.hex"
         },
         "stdx.serialization": {
           "isMacroPackage": false,
@@ -375,24 +396,6 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.serialization"
-        },
-        "stdx.net.tls": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest",
-            "stdx.crypto.x509",
-            "stdx.encoding.hex"
-          ],
-          "std-requires": [
-            "std.collection.concurrent",
-            "std.io",
-            "std.net",
-            "std.sync",
-            "std.time"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.net.tls"
         },
         "stdx.unittest.data": {
           "isMacroPackage": false,
@@ -412,6 +415,22 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.unittest.data"
         },
+        "stdx.unittest": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.unittest"
+        },
+        "stdx.net": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.net"
+        },
         "stdx.serialization.serialization": {
           "isMacroPackage": false,
           "requires": [],
@@ -421,43 +440,6 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.serialization.serialization"
-        },
-        "stdx.crypto.digest": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.crypto.digest"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.digest"
-        },
-        "stdx.compress.zlib": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.collection",
-            "std.io"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.compress.zlib"
-        },
-        "stdx.unittest": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.unittest"
-        },
-        "stdx.crypto": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto"
         },
         "stdx.net.http": {
           "isMacroPackage": false,
@@ -487,6 +469,24 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.net.http"
+        },
+        "stdx.net.tls": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest",
+            "stdx.crypto.x509",
+            "stdx.encoding.hex"
+          ],
+          "std-requires": [
+            "std.collection.concurrent",
+            "std.io",
+            "std.net",
+            "std.sync",
+            "std.time"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.net.tls"
         }
       },
       "packageRequiresSort": [
@@ -544,29 +544,6 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding.base64"
         },
-        "stdx": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx"
-        },
-        "stdx.crypto.crypto": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest"
-          ],
-          "std-requires": [
-            "std.crypto.cipher",
-            "std.io",
-            "std.math",
-            "std.sync"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.crypto"
-        },
         "stdx.encoding": {
           "isMacroPackage": false,
           "requires": [],
@@ -574,22 +551,6 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding"
-        },
-        "stdx.crypto.keys": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest",
-            "stdx.crypto.x509"
-          ],
-          "std-requires": [
-            "std.crypto.digest",
-            "std.io",
-            "std.math.numeric",
-            "std.sync"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.keys"
         },
         "stdx.encoding.hex": {
           "isMacroPackage": false,
@@ -612,6 +573,14 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding.json"
         },
+        "stdx": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx"
+        },
         "stdx.encoding.json.stream": {
           "isMacroPackage": false,
           "requires": [],
@@ -626,23 +595,17 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.encoding.json.stream"
         },
-        "stdx.encoding.url": {
+        "stdx.log": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [
-            "std.collection"
+            "std.collection",
+            "std.sync",
+            "std.time"
           ],
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.encoding.url"
-        },
-        "stdx.crypto": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto"
+          "libName": "stdx.log"
         },
         "stdx.logger": {
           "isMacroPackage": false,
@@ -661,6 +624,16 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.logger"
         },
+        "stdx.encoding.url": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.collection"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.encoding.url"
+        },
         "stdx.net": {
           "isMacroPackage": false,
           "requires": [],
@@ -668,6 +641,81 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.net"
+        },
+        "stdx.net.tls": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest",
+            "stdx.crypto.x509",
+            "stdx.encoding.hex"
+          ],
+          "std-requires": [
+            "std.collection.concurrent",
+            "std.io",
+            "std.net",
+            "std.sync",
+            "std.time"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.net.tls"
+        },
+        "stdx.compress": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.compress"
+        },
+        "stdx.crypto.crypto": {
+          "isMacroPackage": false,
+          "requires": [
+            "stdx.crypto.digest"
+          ],
+          "std-requires": [
+            "std.crypto.cipher",
+            "std.io",
+            "std.math",
+            "std.sync"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto.crypto"
+        },
+        "stdx.crypto": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto"
+        },
+        "stdx.crypto.digest": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [
+            "std.crypto.digest"
+          ],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.crypto.digest"
+        },
+        "stdx.serialization": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.serialization"
+        },
+        "stdx.unittest": {
+          "isMacroPackage": false,
+          "requires": [],
+          "std-requires": [],
+          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
+          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
+          "libName": "stdx.unittest"
         },
         "stdx.net.http": {
           "isMacroPackage": false,
@@ -698,25 +746,15 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.net.http"
         },
-        "stdx.compress": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.compress"
-        },
-        "stdx.log": {
+        "stdx.serialization.serialization": {
           "isMacroPackage": false,
           "requires": [],
           "std-requires": [
-            "std.collection",
-            "std.sync",
-            "std.time"
+            "std.collection"
           ],
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.log"
+          "libName": "stdx.serialization.serialization"
         },
         "stdx.compress.zlib": {
           "isMacroPackage": false,
@@ -729,31 +767,21 @@
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.compress.zlib"
         },
-        "stdx.serialization": {
+        "stdx.crypto.keys": {
           "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.serialization"
-        },
-        "stdx.serialization.serialization": {
-          "isMacroPackage": false,
-          "requires": [],
+          "requires": [
+            "stdx.crypto.digest",
+            "stdx.crypto.x509"
+          ],
           "std-requires": [
-            "std.collection"
+            "std.crypto.digest",
+            "std.io",
+            "std.math.numeric",
+            "std.sync"
           ],
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.serialization.serialization"
-        },
-        "stdx.unittest": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.unittest"
+          "libName": "stdx.crypto.keys"
         },
         "stdx.unittest.data": {
           "isMacroPackage": false,
@@ -772,34 +800,6 @@
           "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
           "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
           "libName": "stdx.unittest.data"
-        },
-        "stdx.net.tls": {
-          "isMacroPackage": false,
-          "requires": [
-            "stdx.crypto.digest",
-            "stdx.crypto.x509",
-            "stdx.encoding.hex"
-          ],
-          "std-requires": [
-            "std.collection.concurrent",
-            "std.io",
-            "std.net",
-            "std.sync",
-            "std.time"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.net.tls"
-        },
-        "stdx.crypto.digest": {
-          "isMacroPackage": false,
-          "requires": [],
-          "std-requires": [
-            "std.crypto.digest"
-          ],
-          "cjPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic",
-          "libPath": "C:\\software\\Cangjie\\cangjie-stdx-windows-x64-1.0.0.1\\windows_x86_64_llvm\\dynamic\\stdx",
-          "libName": "stdx.crypto.digest"
         }
       },
       "packageRequiresSort": [

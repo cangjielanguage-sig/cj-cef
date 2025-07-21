@@ -50,6 +50,7 @@
 - 2025/7/16 添加ipc数据流传输，修改ipc接口参数默认值， 回调接口数据Option包装（参考：test/src/main.js）
 - 2025/7/17 添加gpu支持，新增启动脚本
 - 2025/7/18 优化执行脚本，一键编译打包执行
+- 2025/7/19 优化项目配置，自定义实现mt.exe
 
 
 
@@ -139,13 +140,12 @@
     - 然后执行cjpm run 运行即可
 
 #### 4.1.2 使用脚本编译打包运行
-- <span style="color: red; font-weight: bold;">说明： 此方式依赖于windows 的 mt.exe 工具，项目中目前只提供了window11平台的，如果是windows其他版本， 如果出现错误的话可能需要安装对应版本的mt工具。 如果安装了Visual Studio 的话会默认安装有此工具，在vs安装路径下找到mt.exe路径，修改配置文件即可， 若没有安装vs，请自行百度安装mt.exe工具</span>
 ```shell
     pack_run.bat
 ```
 - 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
 - 修改pack_run.bat脚本
-    - ![运行界面](./doc/img/build.png) 
+    - ![运行界面](./doc/img/build1.png) 
 - 在vscode 终端直接执行pack_run.bat 或者 windows 资源管理器中打开pack_run.bat 所在目录，双击运行
     ```
     .\pack_run.bat

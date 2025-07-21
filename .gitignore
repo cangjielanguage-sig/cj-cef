@@ -1,6 +1,9 @@
 .cache
 .vscode
+.vs
+.git
 build
+out
 
 
 libcef.dll

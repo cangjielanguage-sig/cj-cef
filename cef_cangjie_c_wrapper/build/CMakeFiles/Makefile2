@@ -63,12 +63,12 @@ CMAKE_BINARY_DIR = C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wr
 
 # The main recursive "all" target.
 all: CMakeFiles/cef_c_cangjie_base_capi.dir/all
-all: CMakeFiles/cef_c_wrapper.dir/all
+all: CMakeFiles/libcef_c_wrapper.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/cef_c_cangjie_base_capi.dir/codegen
-codegen: CMakeFiles/cef_c_wrapper.dir/codegen
+codegen: CMakeFiles/libcef_c_wrapper.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -77,7 +77,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/cef_c_cangjie_base_capi.dir/clean
-clean: CMakeFiles/cef_c_wrapper.dir/clean
+clean: CMakeFiles/libcef_c_wrapper.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -112,35 +112,35 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/clean:
 .PHONY : CMakeFiles/cef_c_cangjie_base_capi.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/cef_c_wrapper.dir
+# Target rules for target CMakeFiles/libcef_c_wrapper.dir
 
 # All Build rule for target.
-CMakeFiles/cef_c_wrapper.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles --progress-num=28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 "Built target cef_c_wrapper"
-.PHONY : CMakeFiles/cef_c_wrapper.dir/all
+CMakeFiles/libcef_c_wrapper.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles --progress-num=28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 "Built target libcef_c_wrapper"
+.PHONY : CMakeFiles/libcef_c_wrapper.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/cef_c_wrapper.dir/rule: cmake_check_build_system
+CMakeFiles/libcef_c_wrapper.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles 26
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/cef_c_wrapper.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/libcef_c_wrapper.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles 0
-.PHONY : CMakeFiles/cef_c_wrapper.dir/rule
+.PHONY : CMakeFiles/libcef_c_wrapper.dir/rule
 
 # Convenience name for target.
-cef_c_wrapper: CMakeFiles/cef_c_wrapper.dir/rule
-.PHONY : cef_c_wrapper
+libcef_c_wrapper: CMakeFiles/libcef_c_wrapper.dir/rule
+.PHONY : libcef_c_wrapper
 
 # codegen rule for target.
-CMakeFiles/cef_c_wrapper.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/codegen
-.PHONY : CMakeFiles/cef_c_wrapper.dir/codegen
+CMakeFiles/libcef_c_wrapper.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/codegen
+.PHONY : CMakeFiles/libcef_c_wrapper.dir/codegen
 
 # clean rule for target.
-CMakeFiles/cef_c_wrapper.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_wrapper.dir\build.make CMakeFiles/cef_c_wrapper.dir/clean
-.PHONY : CMakeFiles/cef_c_wrapper.dir/clean
+CMakeFiles/libcef_c_wrapper.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/clean
+.PHONY : CMakeFiles/libcef_c_wrapper.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

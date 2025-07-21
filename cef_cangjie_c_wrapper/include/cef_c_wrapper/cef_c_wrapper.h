@@ -18,6 +18,7 @@
 #include "internal/cef_types_win.h"
 #include "tools/file_utils.h"
 #include "tools/log_util.h"
+#include "tools/embed_manifest.h"
 
 #include "app.h"
 #include "browser_view_delegate.h"
@@ -154,5 +155,19 @@ CEF_C_WRAPPER_EXPORT void set_main_process_message_handeler(on_main_process_mess
 
 // 设置日志级别--------------------------------------------------------------------------------------------------
 CEF_C_WRAPPER_EXPORT void set_log_level(LogLevel level);
+
+
+// ---------------------平台相关-------------------------------------------------------------------------------
+/**
+ * @brief 将清单文件嵌入到可执行文件中
+ * 
+ * @param executablePath 目标可执行文件路径
+ * @param manifestPath   清单文件路径
+ * @param resourceId     资源ID (应用程序通常用1，DLL用2)
+ * @return int           操作结果状态码     返回0表示成功，非0表示失败（返回错误码）。
+ */
+CEF_C_WRAPPER_EXPORT int EmbedManifest(const char* executablePath, 
+                 const char* manifestPath, 
+                 int resourceId);
 
 #endif

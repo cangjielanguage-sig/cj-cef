@@ -1,8 +1,5 @@
 #include "cef_c_wrapper.h"
 
-
-
-
 bool EnableHighDpiSupport() {
     // 尝试Windows 10+ API
     typedef enum {
@@ -10,38 +7,37 @@ bool EnableHighDpiSupport() {
         PROCESS_SYSTEM_DPI_AWARE = 1,
         PROCESS_PER_MONITOR_DPI_AWARE = 2
     } PROCESS_DPI_AWARENESS;
-    
-    typedef HRESULT(WINAPI* SetProcessDpiAwarenessPtr)(PROCESS_DPI_AWARENESS);
-    
+
+    typedef HRESULT(WINAPI * SetProcessDpiAwarenessPtr)(PROCESS_DPI_AWARENESS);
+
     HMODULE hShcore = GetModuleHandleW(L"shcore.dll");
     if (hShcore) {
-        SetProcessDpiAwarenessPtr pSetProcessDpiAwareness = 
+        SetProcessDpiAwarenessPtr pSetProcessDpiAwareness =
             (SetProcessDpiAwarenessPtr)GetProcAddress(hShcore, "SetProcessDpiAwareness");
         if (pSetProcessDpiAwareness) {
             return SUCCEEDED(pSetProcessDpiAwareness((PROCESS_DPI_AWARENESS)2));
         }
     }
-    
+
     // 尝试Windows 8.1 API
-    typedef BOOL(WINAPI* SetProcessDpiAwarenessContextPtr)(DWORD);
+    typedef BOOL(WINAPI * SetProcessDpiAwarenessContextPtr)(DWORD);
     HMODULE hUser32 = GetModuleHandleW(L"user32.dll");
     if (hUser32) {
-        SetProcessDpiAwarenessContextPtr pSetProcessDpiAwarenessContext = 
+        SetProcessDpiAwarenessContextPtr pSetProcessDpiAwarenessContext =
             (SetProcessDpiAwarenessContextPtr)GetProcAddress(hUser32, "SetProcessDpiAwarenessContext");
         if (pSetProcessDpiAwarenessContext) {
             // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = 0x0000000D
             return pSetProcessDpiAwarenessContext(0x0000000D);
         }
     }
-    
+
     // 尝试Windows 8 API
-    typedef BOOL(WINAPI* SetProcessDpiAwarePtr)();
-    SetProcessDpiAwarePtr pSetProcessDpiAware = 
-        (SetProcessDpiAwarePtr)GetProcAddress(hUser32, "SetProcessDpiAware");
+    typedef BOOL(WINAPI * SetProcessDpiAwarePtr)();
+    SetProcessDpiAwarePtr pSetProcessDpiAware = (SetProcessDpiAwarePtr)GetProcAddress(hUser32, "SetProcessDpiAware");
     if (pSetProcessDpiAware) {
         return pSetProcessDpiAware();
     }
-    
+
     return false;
 }
 
@@ -133,8 +129,10 @@ browser_app *browser_app_create() { return browser_app_create_t(); }
 
 cef_app_t *get_browser_app(browser_app *app) { return &app->cef_app; }
 
-browser_view_delegate *create_browser_view_delegate(int popup_width, int popup_height, char *popup_icon_png_path, char *popup_title,int is_popup_frameless) {
-    return create_browser_view_delegate_t(popup_width, popup_height, popup_icon_png_path, popup_title,is_popup_frameless);
+browser_view_delegate *create_browser_view_delegate(int popup_width, int popup_height, char *popup_icon_png_path,
+                                                    char *popup_title, int is_popup_frameless) {
+    return create_browser_view_delegate_t(popup_width, popup_height, popup_icon_png_path, popup_title,
+                                          is_popup_frameless);
 }
 
 // browser_view------------------------------------------------------------
@@ -167,7 +165,9 @@ cef_browser_view_t *browser_view_create(page_handler *page, char *url, const str
 
     cef_browser_view_t *browser_view = cef_browser_view_create(&page->cef_client, &cef_url, settings, extra_info,
                                                                request_context, &delegate->cef_browser_view_delegate);
-    browser_view->base.base.add_ref(&browser_view->base.base); // 防止提前释放， 解决调用浏览器对象时，对象被提前释放问题， 发送renderer消息时，对象被提前释放问题
+    browser_view->base.base.add_ref(
+        &browser_view->base
+             .base); // 防止提前释放， 解决调用浏览器对象时，对象被提前释放问题， 发送renderer消息时，对象被提前释放问题
     cef_string_clear(&cef_url);
     return browser_view;
 }
@@ -205,7 +205,8 @@ void load_file(cef_browser_view_t *browser_view, const char *html) { browser_loa
 page_handler *create_page_handler() { return create_page_handler_t(); }
 
 // window---------------------------------------------------------------
-window_delegate *create_window_delegate(cef_browser_view_t *browser_view, int width, int heigth, char *icon_png_path, char *title, int is_frameless, int is_devtools) {
+window_delegate *create_window_delegate(cef_browser_view_t *browser_view, int width, int heigth, char *icon_png_path,
+                                        char *title, int is_frameless, int is_devtools) {
     return _create_window_delegate(browser_view, width, heigth, icon_png_path, title, is_frameless, is_devtools);
 }
 cef_window_t *window_create_top_level(struct _cef_window_delegate_t *delegate) {
@@ -215,7 +216,6 @@ cef_window_t *window_create_top_level(struct _cef_window_delegate_t *delegate) {
 cef_window_t *create_window(window_delegate *delegate) {
     return cef_window_create_top_level(&(delegate->cef_window_delegate));
 }
-
 
 void set_window_icon_png(cef_window_t *window, const char *file_path) { set_icon_png(window, file_path); }
 void set_window_position(cef_window_t *window, int x, int y) { set_position(window, x, y); }
@@ -247,7 +247,7 @@ void *create_ipc_value_int(int value) { return _create_ipc_value_int(value); }
 void *create_ipc_value_double(double value) { return _create_ipc_value_double(value); }
 void *create_ipc_value_bool(int value) { return _create_ipc_value_bool(value); }
 void *create_ipc_value_string(char *value) { return _create_ipc_value_string(value); }
-void* create_ipc_value_binary(char* data, int size) {return _create_ipc_value_binary(data, size);}
+void *create_ipc_value_binary(char *data, int size) { return _create_ipc_value_binary(data, size); }
 
 int ipc_value_get_int(void *ipc_value) { return _ipc_value_get_int((IPC_Value *)ipc_value); }
 double ipc_value_get_double(void *ipc_value) { return _ipc_value_get_double((IPC_Value *)ipc_value); }
@@ -268,3 +268,8 @@ void set_main_process_message_handeler(on_main_process_message_handler on_handle
 
 // 设置日志级别--------------------------------------------------------------------------------------------------
 void set_log_level(LogLevel level) { _set_log_level(level); }
+
+// ---------------------平台相关-------------------------------------------------------------------------------
+CEF_C_WRAPPER_EXPORT int EmbedManifest(const char *executablePath, const char *manifestPath, int resourceId) {
+    return _EmbedManifest(executablePath, manifestPath, resourceId);
+}

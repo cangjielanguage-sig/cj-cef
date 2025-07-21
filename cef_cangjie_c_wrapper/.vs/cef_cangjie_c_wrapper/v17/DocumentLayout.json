@@ -61,7 +61,8 @@
               "RelativeToolTip": "src\\cef_c_wrapper\\app.c",
               "ViewState": "AgIAADMAAAAAAAAAAAAAAD4AAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-07-17T02:46:17.402Z"
+              "WhenOpened": "2025-07-17T02:46:17.402Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -86,7 +87,8 @@
               "RelativeToolTip": "include\\cef_c_wrapper\\tools\\utils.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-07-17T02:27:22.43Z"
+              "WhenOpened": "2025-07-17T02:27:22.43Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -98,7 +100,8 @@
               "RelativeToolTip": "src\\main.c",
               "ViewState": "AgIAACYAAAAAAAAAAAD4vyYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-07-17T02:26:29.142Z"
+              "WhenOpened": "2025-07-17T02:26:29.142Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -123,7 +126,8 @@
               "RelativeToolTip": "include\\cef_c_wrapper\\cef_c_wrapper.h",
               "ViewState": "AgIAAC0AAAAAAAAAAAAAADoAAABQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-07-12T11:44:48.517Z"
+              "WhenOpened": "2025-07-12T11:44:48.517Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -135,7 +139,8 @@
               "RelativeToolTip": "src\\cef_c_wrapper\\cef_c_wrapper.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-07-12T11:44:41.448Z"
+              "WhenOpened": "2025-07-12T11:44:41.448Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -147,7 +152,8 @@
               "RelativeToolTip": "..\\..\\..\\..\\Program Files (x86)\\Windows Kits\\10\\Source\\10.0.22621.0\\ucrt\\heap\\free_base.cpp",
               "ViewState": "AgIAAFMAAAAAAAAAAAAqwGgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-07-12T11:35:43.318Z"
+              "WhenOpened": "2025-07-12T11:35:43.318Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -157,7 +163,7 @@
               "RelativeDocumentMoniker": "CMakeLists.txt",
               "ToolTip": "C:\\workspace-code\\ws-cangjie-cef\\cangjie_cef\\cef_cangjie_c_wrapper\\CMakeLists.txt",
               "RelativeToolTip": "CMakeLists.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2025-07-12T11:11:29.588Z",
               "EditorCaption": ""

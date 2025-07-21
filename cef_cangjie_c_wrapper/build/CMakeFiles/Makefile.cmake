@@ -59,5 +59,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/cef_c_cangjie_base_capi.dir/DependInfo.cmake"
-  "CMakeFiles/cef_c_wrapper.dir/DependInfo.cmake"
+  "CMakeFiles/libcef_c_wrapper.dir/DependInfo.cmake"
   )
