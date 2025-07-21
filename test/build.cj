@@ -1,11 +1,10 @@
 // build.cj
 
-import std.env.*
+import std.process.*
 import std.fs.*
 
-// import stdx.log.*
 
-// import cef.core.CefPlatform
+import cef.core.CefPlatform
 
 
 let CEF_RESOURCES_LIB_DIR = "../lib/cef"            // cef资源库路径
@@ -13,12 +12,6 @@ let STATRIC_RESOURCES_DIR = "../resources"          // 静态资源路径 (img, 
 let BIN_DIR = "target/release/bin"                  // 编译输出目录 (bin)
 let BIN_NAME = "main.exe"                           // 可执行程序路径  
 
-
-/**
- * 递归拷贝目录结构
- * @param source 源目录路径
- * @param dest 目标目录路径
- */
 
 
 // Case of pre/post codes for 'cjpm build'.
@@ -35,20 +28,20 @@ let BIN_NAME = "main.exe"                           // 可执行程序路径
  * called after `cjpm build`
  */
 func stagePostBuild(): Int64 {
-    print("process after cjpm build")
+    println("process after cjpm build")
     // 复制文件
-    // copy(CEF_RESOURCES_LIB_DIR, BIN_DIR)
-    // log.info("Copy CEF resources to bin directory")
-    // copy(STATRIC_RESOURCES_DIR, BIN_DIR)
-    // log.info("Copy static resources to bin directory")
+    copy(CEF_RESOURCES_LIB_DIR, to: BIN_DIR, overwrite: true)
+    println("Copy CEF resources to bin directory")
+    copy(STATRIC_RESOURCES_DIR, to: BIN_DIR, overwrite: true)
+    println("Copy static resources to bin directory")
 
-    // // 添加清单文件
-    // let embedRes = CefPlatform.embed_manifest(BIN_DIR + "/" + EXE_NAME,  BIN_DIR + "/" + "app.manifest")
-    // if (embedRes != 0) {
-    //     log.error("Embed manifest failed")
-    //     return 1
-    // }
-    // log.info("Embed manifest to exe success")
+    // 添加清单文件
+    let embedRes = CefPlatform.embed_manifest(BIN_DIR + "/" + BIN_NAME,  BIN_DIR + "/" + "app.manifest")
+    if (embedRes != 0) {
+        println("Embed manifest failed, embed exec result: ${embedRes}")
+        return 1
+    }
+    println("Embed manifest to exe success")
     0
 }
 
@@ -79,7 +72,8 @@ func stagePostBuild(): Int64 {
  */
 
 main(): Int64 {
-    match (getCommandLine()[0]) {
+    println("command line arguments: ${Process.current.arguments[0]}")
+    match (Process.current.arguments[0]) {
         // Add operation here with format: "pre-"/"post-" + optionName
         // case "pre-build" => stagePreBuild()
         case "post-build" => stagePostBuild()

@@ -25,7 +25,7 @@ foreign func create_window_delegate(browser_view: CPointer<cef_browser_view_t>, 
     iocn_png_path: CString, title: CString, is_frameless: Int32, is_devtools: Int32): CPointer<window_delegate>
 
 public class WindowDelegate {
-    static let logger = getGlobalLogger(("name", "WindowDelegate"))
+    // static let logger = getGlobalLogger(("name", "WindowDelegate"))
     private var native: CPointer<window_delegate>
     public init(browser_view: BrowserView, width: Int32, height: Int32, iocn_png_path: String, title: String,
         is_frameless: Bool, is_devtools: Bool) {

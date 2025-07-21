@@ -25,9 +25,8 @@
   - [3.2 接口说明](#32-接口说明)
 - [4. 使用说明](#4-使用说明)
   - [4.1 编译构建](#41-编译构建)
-    - [4.1.1 cjpm编译运行](#411-cjpm编译运行)
-    - [4.1.2 使用脚本编译打包运行](#412-使用脚本编译打包运行)
-    - [4.1.3 libcef.dll下载](#413-libcefdll下载)
+    - [4.1.1 编译运行](#411-编译运行)
+    - [4.1.2 libcef.dll下载](#412-libcefdll下载)
   - [4.2 测试示例](#42-测试示例)
   - [4.3 进程间通信说明](#43-进程间通信说明)
     - [4.3.1 js 调用仓颉](#431-js-调用仓颉)
@@ -41,7 +40,6 @@
 
 
 
-
 ## 1. 更新
 - 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
 - 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
@@ -51,6 +49,7 @@
 - 2025/7/17 添加gpu支持，新增启动脚本
 - 2025/7/18 优化执行脚本，一键编译打包执行
 - 2025/7/19 优化项目配置，自定义实现mt.exe
+- 2025/7/21 添加cjpm 构建脚本， 实现cjpm run 一键启动， 优化构建流程
 
 
 
@@ -125,34 +124,23 @@
 
 ## 4. 使用说明
 ### 4.1 编译构建
-- <span style="color: red; font-weight: bold;">注： 项目依赖仓颉 stdx库， 请先安装， 安装参考：[https://gitcode.com/Cangjie/cangjie-stdx](https://gitcode.com/Cangjie/cangjie-stdx)</span>
+- <span style="color: red; font-weight: bold;">注： 项目依赖仓颉 stdx库， 请先安装， 安装参考：[https://gitcode.com/Cangjie/cangjie-stdx](https://gitcode.com/Cangjie/cangjie-stdx)</span>， 安装完成后修改test/cjpm.toml 中stdx 配置路径
+- ![运行界面](./doc/img/stdx.png) 
   
-#### 4.1.1 cjpm编译运行
+#### 4.1.1 编译运行
 ```shell
     cd test
     cjpm run
 ```
-- <span style="color: red; font-weight: bold;">注： 此方式运行时，无法获取GPU支持， 需要禁用GPU，否则渲染会有问题， 推荐使用提供的脚本运行，参考 4.1.2 方式</span>
 
 - 描述具体的编译过程：
-    - 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
-    - 先执行cjpm build, 要是编译没有报错，将所需的资源文件（img, css, js, html等）， 默认放在resources目录下，按对应路径（js, html，css中引入的相对路径）拷贝到可执行程序所在目录（通常是 target\release\bin) 下
+    - 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.2 方式
+    - 将所需的资源文件（img, css, js, html等），放在resources目录下，按对应路径（js, html，css中引入的相对路径）
+    - 修改构建脚本， 以test/build.cj为例， 检查几个所需变量是否符合，要是项目结构没有变化修改就无需改
+       - ![运行界面](./doc/img/build2.png) 
     - 然后执行cjpm run 运行即可
 
-#### 4.1.2 使用脚本编译打包运行
-```shell
-    pack_run.bat
-```
-- 下载libcef.dll, 放入lib/cef目录下， 下载参考 4.1.3 方式
-- 修改pack_run.bat脚本
-    - ![运行界面](./doc/img/build1.png) 
-- 在vscode 终端直接执行pack_run.bat 或者 windows 资源管理器中打开pack_run.bat 所在目录，双击运行
-    ```
-    .\pack_run.bat
-    ```
-    - ![运行界面](./doc/img/run.png) 
-
-#### 4.1.3 libcef.dll下载
+#### 4.1.2 libcef.dll下载
 libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
 链接： 
 [https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1](https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1)

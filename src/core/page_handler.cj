@@ -16,7 +16,7 @@ public struct _page_handler {
 public type page_handler = _page_handler
 
 public class PageHandler {
-    static let logger = getGlobalLogger(("name", "PageHandler"))
+    // static let logger = getGlobalLogger(("name", "PageHandler"))
     private var native: CPointer<page_handler>
 
     public init() {
