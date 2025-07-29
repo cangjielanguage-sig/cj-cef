@@ -1,57 +1,57 @@
 #include "ipc/ipc_common.h"
 
 // 增强版JS执行函数（自动管理上下文）
-cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_list_value_t *args) {
-    cef_v8_value_t *ret_value = NULL;
-    cef_v8_context_t *context = NULL;
+// cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_list_value_t *args) {
+//     cef_v8_value_t *ret_value = NULL;
+//     cef_v8_context_t *context = NULL;
 
-    // 获取当前上下文
-    context = cef_v8_context_get_current_context();
-    if (!context || !context->is_valid(context)) {
-        LOG_ERROR("No valid V8 context available");
-        return NULL;
-    }
+//     // 获取当前上下文
+//     context = cef_v8_context_get_current_context();
+//     if (!context || !context->is_valid(context)) {
+//         LOG_ERROR("No valid V8 context available");
+//         return NULL;
+//     }
 
-    // 进入上下文（必须配对exit）
-    if (!context->enter(context)) {
-        LOG_ERROR("Failed to enter V8 context");
-        return NULL;
-    }
+//     // 进入上下文（必须配对exit）
+//     if (!context->enter(context)) {
+//         LOG_ERROR("Failed to enter V8 context");
+//         return NULL;
+//     }
 
-    // 参数转换和执行
-    const size_t arg_count = args ? args->get_size(args) : 0;
-    cef_v8_value_t **v8_args = NULL;
+//     // 参数转换和执行
+//     const size_t arg_count = args ? args->get_size(args) : 0;
+//     cef_v8_value_t **v8_args = NULL;
 
-    if (arg_count > 0) {
-        v8_args = (cef_v8_value_t **)calloc(arg_count, sizeof(cef_v8_value_t *));
-        for (size_t i = 0; i < arg_count; ++i) {
-            v8_args[i] = convert_cefvalue_to_v8value(args, i);
-            if (!v8_args[i]) {
-                LOG_ERROR("Failed to convert argument %zu", i);
-                v8_args[i] = cef_v8_value_create_null();
-            }
-        }
-    }
+//     if (arg_count > 0) {
+//         v8_args = (cef_v8_value_t **)calloc(arg_count, sizeof(cef_v8_value_t *));
+//         for (size_t i = 0; i < arg_count; ++i) {
+//             v8_args[i] = convert_cefvalue_to_v8value(args, i);
+//             if (!v8_args[i]) {
+//                 LOG_ERROR("Failed to convert argument %zu", i);
+//                 v8_args[i] = cef_v8_value_create_null();
+//             }
+//         }
+//     }
 
-    // 执行函数
-    ret_value = func->execute_function(func, NULL, // receiver
-                                       arg_count, v8_args);
+//     // 执行函数
+//     ret_value = func->execute_function(func, NULL, // receiver
+//                                        arg_count, v8_args);
 
-    // 清理参数
-    if (v8_args) {
-        for (size_t i = 0; i < arg_count; ++i) {
-            if (v8_args[i]) {
-                v8_args[i]->base.release(&v8_args[i]->base);
-            }
-        }
-        free(v8_args);
-    }
+//     // 清理参数
+//     if (v8_args) {
+//         for (size_t i = 0; i < arg_count; ++i) {
+//             if (v8_args[i]) {
+//                 v8_args[i]->base.release(&v8_args[i]->base);
+//             }
+//         }
+//         free(v8_args);
+//     }
 
-    // 退出上下文（必须与enter配对）
-    context->exit(context);
+//     // 退出上下文（必须与enter配对）
+//     context->exit(context);
 
-    return ret_value;
-}
+//     return ret_value;
+// }
 
 cef_v8_value_t *execute_js_function_single_arg(cef_v8_value_t *func, cef_v8_value_t *arg) {
     cef_v8_value_t *ret_value = NULL;
@@ -536,4 +536,304 @@ cef_v8_value_t *ConvertCefValueToV8Value(cef_value_t *cef_val) {
     }
     }
     return v8_value;
+}
+
+// 类型转化，多参数版本--------------------------------------------------------------------------
+// 将 cef_v8_value_t 转换为 cef_list_value_t（仅处理基础类型）
+cef_list_value_t *convert_v8_value_to_cef_list_value(cef_v8_value_t *v8_value) {
+    if (!v8_value)
+        return NULL;
+
+    cef_list_value_t *list = cef_list_value_create();
+
+    // 处理基础类型（bool/int/double/string）
+    if (v8_value->is_bool(v8_value)) {
+        list->set_size(list, 1);
+        list->set_bool(list, 0, v8_value->get_bool_value(v8_value));
+    } else if (v8_value->is_int(v8_value)) {
+        list->set_size(list, 1);
+        list->set_int(list, 0, v8_value->get_int_value(v8_value));
+    } else if (v8_value->is_double(v8_value)) {
+        list->set_size(list, 1);
+        list->set_double(list, 0, v8_value->get_double_value(v8_value));
+    } else if (v8_value->is_string(v8_value)) {
+        list->set_size(list, 1);
+        cef_string_t str = {};
+        cef_string_userfree_t src = v8_value->get_string_value(v8_value);
+        if (src) {
+            cef_string_copy(src->str, src->length, &str);
+            list->set_string(list, 0, &str);
+            cef_string_clear(&str);
+            cef_string_userfree_free(src);
+        } else {
+            // 字符串获取失败时设置为空字符串
+            cef_string_t empty = {};
+            list->set_string(list, 0, &empty);
+        }
+    }
+    // 处理一维数组（不处理嵌套）
+    else if (v8_value->is_array(v8_value)) {
+        int length = v8_value->get_array_length(v8_value);
+        list->set_size(list, length);
+
+        for (int i = 0; i < length; ++i) {
+            cef_v8_value_t *element = v8_value->get_value_byindex(v8_value, i);
+            if (!element) {
+                list->set_null(list, i); // 无效元素设为null
+                continue;
+            }
+
+            // 只处理基础类型，不处理嵌套数组
+            if (element->is_bool(element)) {
+                list->set_bool(list, i, element->get_bool_value(element));
+            } else if (element->is_int(element)) {
+                list->set_int(list, i, element->get_int_value(element));
+            } else if (element->is_double(element)) {
+                list->set_double(list, i, element->get_double_value(element));
+            } else if (element->is_string(element)) {
+                cef_string_t str = {};
+                cef_string_userfree_t src = element->get_string_value(element);
+                if (src) {
+                    cef_string_copy(src->str, src->length, &str);
+                    list->set_string(list, i, &str);
+                    cef_string_clear(&str);
+                    cef_string_userfree_free(src);
+                } else {
+                    // 字符串获取失败设为空字符串
+                    cef_string_t empty = {};
+                    list->set_string(list, i, &empty);
+                }
+            } else {
+                // 非基础类型（包括嵌套数组）设为null
+                list->set_null(list, i);
+                LOG_DEBUG("Array element type not supported at index: %d", i);
+            }
+
+            // 释放元素引用
+            element->base.release(&element->base);
+        }
+    }
+    // 处理未支持的类型
+    else {
+        LOG_INFO("Unsupported cef_v8value type ");
+        list->base.release(&list->base);
+        return NULL;
+    }
+
+    return list;
+}
+
+cef_v8_value_t *convert_cef_list_value_to_v8_value(cef_list_value_t *list_value, cef_frame_t *frame) {
+    if (!list_value)
+        return NULL;
+
+    int size = list_value->get_size(list_value);
+
+    // 处理空列表
+    if (size == 0) {
+        return cef_v8_value_create_array(0);
+    }
+
+    // 处理单元素列表（直接返回基础值）
+    if (size == 1) {
+        cef_value_type_t type = list_value->get_type(list_value, 0);
+        switch (type) {
+        case VTYPE_BOOL:
+            return cef_v8_value_create_bool(list_value->get_bool(list_value, 0));
+        case VTYPE_INT:
+            return cef_v8_value_create_int(list_value->get_int(list_value, 0));
+        case VTYPE_DOUBLE:
+            return cef_v8_value_create_double(list_value->get_double(list_value, 0));
+        case VTYPE_STRING: {
+            cef_string_userfree_t str = list_value->get_string(list_value, 0);
+            cef_v8_value_t *v8_str = cef_v8_value_create_string(str);
+            cef_string_userfree_free(str);
+            return v8_str;
+        }
+        case VTYPE_BINARY: {
+            cef_v8_context_t *context = frame->get_v8_context(frame);
+            if (!context || !context->is_valid(context)) {
+                LOG_ERROR("No valid V8 context available");
+                return 0;
+            }
+            context->enter(context); // 进入V8, 否则 cef_v8_value_create_array_buffer_with_copy 不成功
+            cef_binary_value_t *binary_value = list_value->get_binary(list_value, 0);
+            const size_t size = binary_value->get_size(binary_value);
+            void *temp_data = malloc(size);
+            if (temp_data) {
+                const size_t bytes_read = binary_value->get_data(binary_value, temp_data, size, 0);
+                if (bytes_read == size) {
+                    if (cef_currently_on(TID_RENDERER)) {
+                        // 使用不复制的版本，需要确保 temp_data 在 ArrayBuffer 使用期间不被释放
+                        cef_v8_value_t *v8_value = cef_v8_value_create_array_buffer_with_copy(temp_data, size);
+                        if (v8_value) {
+                            return v8_value;
+                        } else {
+                            LOG_ERROR("Failed to create ArrayBuffer from binary data");
+                            return cef_v8_value_create_undefined();
+                        }
+                    } else {
+                        LOG_ERROR("Cannot create ArrayBuffer on non-renderer thread");
+                    }
+                }
+            }
+            break;
+        }
+        default:
+            return cef_v8_value_create_undefined();
+        }
+    }
+
+    cef_v8_context_t *context = frame->get_v8_context(frame);
+    if (!context || !context->is_valid(context)) {
+        LOG_ERROR("No valid V8 context available");
+        return 0;
+    }
+    context->enter(context); // 进入V8, 否则 cef_v8_value_create_array_buffer_with_copy cef_v8_value_create_array不成功
+
+    // 处理多元素列表（创建数组）
+    cef_v8_value_t *v8_array = cef_v8_value_create_array(size);
+    if (!v8_array)
+        return NULL;
+
+    for (int i = 0; i < size; i++) {
+        cef_value_type_t type = list_value->get_type(list_value, i);
+        cef_v8_value_t *element = NULL;
+
+        LOG_DEBUG("list_value[%d] type: %d", i, type);
+
+        switch (type) {
+        case VTYPE_BOOL:
+            element = cef_v8_value_create_bool(list_value->get_bool(list_value, i));
+            break;
+        case VTYPE_INT:
+            element = cef_v8_value_create_int(list_value->get_int(list_value, i));
+            break;
+        case VTYPE_DOUBLE:
+            element = cef_v8_value_create_double(list_value->get_double(list_value, i));
+            break;
+        case VTYPE_STRING: {
+            cef_string_userfree_t str = list_value->get_string(list_value, i);
+            element = cef_v8_value_create_string(str);
+            cef_string_userfree_free(str);
+            break;
+        }
+        case VTYPE_BINARY: {
+            cef_binary_value_t *binary_value = list_value->get_binary(list_value, i);
+            const size_t size = binary_value->get_size(binary_value);
+            void *temp_data = malloc(size);
+            if (temp_data) {
+                const size_t bytes_read = binary_value->get_data(binary_value, temp_data, size, 0);
+                if (bytes_read == size) {
+                    if (cef_currently_on(TID_RENDERER)) {
+                        // 使用不复制的版本，需要确保 temp_data 在 ArrayBuffer 使用期间不被释放
+                        cef_v8_value_t *v8_value = cef_v8_value_create_array_buffer_with_copy(temp_data, size);
+                        if (v8_value) {
+                            return v8_value;
+                        } else {
+                            LOG_ERROR("Failed to create ArrayBuffer from binary data");
+                            return cef_v8_value_create_undefined();
+                        }
+                    } else {
+                        LOG_ERROR("Cannot create ArrayBuffer on non-renderer thread");
+                    }
+                }
+            }
+            break;
+        }
+        default:
+            element = cef_v8_value_create_undefined();
+            break;
+        }
+
+        if (element) {
+            v8_array->set_value_byindex(v8_array, i, element);
+            // element->base.release(&element->base);
+        }
+    }
+
+    return v8_array;
+}
+
+cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_v8_value_t *arg, cef_frame_t *frame) {
+    cef_v8_value_t *ret_value = NULL;
+    LOG_DEBUG("v8 execute_js_function start");
+
+    if (!cef_currently_on(TID_RENDERER)) {
+        LOG_ERROR("v8 execute_js_function error, no TID_RENDERER");
+    }
+
+    cef_v8_context_t *context = frame->get_v8_context(frame);
+    if (!context || !context->is_valid(context)) {
+        LOG_ERROR("No valid V8 context available");
+        return 0;
+    }
+    context->enter(context);
+
+    size_t arg_count = 0;
+    cef_v8_value_t **v8_args = NULL;
+
+    // 处理数组参数（多参数）
+    if (arg && arg->is_array(arg)) {
+        arg_count = arg->get_array_length(arg);
+        v8_args = (cef_v8_value_t **)calloc(arg_count, sizeof(cef_v8_value_t *));
+
+        for (size_t i = 0; i < arg_count; i++) {
+            cef_v8_value_t *element = arg->get_value_byindex(arg, i);
+            if (element) {
+                // 检查元素类型是否合法
+                if (element->is_bool(element) || element->is_int(element) || element->is_double(element) ||
+                    element->is_string(element) || element->is_array_buffer(element)) {
+
+                    element->base.add_ref(&element->base); // 增加引用计数
+
+                    v8_args[i] = element;
+                } else {
+                    // 非法类型转为 undefined
+                    v8_args[i] = cef_v8_value_create_undefined();
+                    LOG_WARN("Unsupported array element type at index %zu, converted to undefined", i);
+                }
+            } else {
+                v8_args[i] = cef_v8_value_create_undefined();
+            }
+        }
+    }
+    // 处理单参数
+    else {
+        arg_count = 1;
+        v8_args = (cef_v8_value_t **)calloc(1, sizeof(cef_v8_value_t *));
+
+        if (arg) {
+            if (arg->is_bool(arg) || arg->is_int(arg) || arg->is_double(arg) || arg->is_string(arg) ||
+                arg->is_array_buffer(arg)) {
+
+                arg->base.add_ref(&arg->base); // 增加引用计数
+
+                v8_args[0] = arg;
+            } else {
+                v8_args[0] = cef_v8_value_create_undefined();
+                LOG_WARN("Unsupported argument type, converted to undefined");
+            }
+        } else {
+            v8_args[0] = cef_v8_value_create_undefined();
+        }
+    }
+
+    // 执行函数
+    ret_value = func->execute_function(func, NULL, arg_count, v8_args);
+
+    // 释放资源
+    for (size_t i = 0; i < arg_count; i++) {
+        // 只释放我们自己创建的undefined值
+        if (v8_args[i] && v8_args[i]->is_undefined(v8_args[i]) &&
+            v8_args[i] != arg) { // 确保不是原始参数， 原始参数上级函数释放
+            v8_args[i]->base.release(&v8_args[i]->base);
+        }
+    }
+    free(v8_args);
+
+    // 退出上下文
+    context->exit(context);
+    LOG_DEBUG("v8 execute_js_function end");
+    return ret_value;
 }

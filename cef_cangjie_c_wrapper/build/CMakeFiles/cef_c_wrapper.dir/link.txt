@@ -1,3 +1,0 @@
-C:\software\cmake-3.31.2\bin\cmake.exe -E rm -f CMakeFiles\cef_c_wrapper.dir/objects.a
-C:\software\mingw64\bin\ar.exe qc CMakeFiles\cef_c_wrapper.dir/objects.a @CMakeFiles\cef_c_wrapper.dir\objects1.rsp
-C:\software\mingw64\bin\gcc.exe -g -shared -o libcef_c_wrapper.dll -Wl,--out-implib,libcef_c_wrapper.dll.a -Wl,--major-image-version,0,--minor-image-version,0 -Wl,--whole-archive CMakeFiles\cef_c_wrapper.dir/objects.a -Wl,--no-whole-archive @CMakeFiles\cef_c_wrapper.dir\linkLibs.rsp

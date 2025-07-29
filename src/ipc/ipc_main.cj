@@ -29,7 +29,7 @@ func on_main_process_message_handler_impl(event_name: CString, call_type: Int32,
         case _ => CallType.CALLNOBACK    
     }
 
-    let value = if (args.isNotNull()) {Some(IpcValue(args))} else {None<IpcValue>}
+    let value = IpcValue(args)
     let ipc_event = IpcEvent(event_name.toString(), callType, value)
 
     if (call_type == 0) {  // js 调用，无需返回

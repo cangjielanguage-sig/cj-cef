@@ -1,6 +1,6 @@
 CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj: \
- C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\utils.c \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/utils.h \
+ C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\utils.c \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/utils.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt.h \
@@ -27,20 +27,14 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/utils.c.obj: \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/sys/timeb_s.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/_timeval.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/pthread_time.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/unistd.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/io.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/string.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/process.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_startup.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/sys/types.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/getopt.h \
- C:/software/mingw64/x86_64-w64-mingw32/include/pthread_unistd.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stdint.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdint.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stddef.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stddef.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/fcntl.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/io.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/string.h \
+ C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/windows.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sdkddkver.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/excpt.h \

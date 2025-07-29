@@ -1,0 +1,9 @@
+[33mwarning[0m: unused variable:'argsTokens'
+   [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\define\ipc.cj:249:9:
+    [36m| [0m
+[36m249[0m [36m| [0m    let argsTokens = if (args.size <= 1) {[0m
+    [36m| [0m        [33m^^^^^^^^^^ unused variable[0m
+    [36m| [0m
+    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+1 warning generated, 1 warning printed.

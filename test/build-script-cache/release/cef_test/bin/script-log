@@ -1,25 +1,3 @@
-command line arguments: C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\build-script-cache\release\cef_test\bin\build-script.exe
-command line arguments: C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\build-script-cache\release\cef_test\bin\build-script.exe
-command line arguments: pre-build
-command line arguments: post-build
-Post build==========================================
-process after cjpm buildCopy CEF resources to bin directory
-Copy static resources to bin directory
-Embed manifest to exe success
-command line arguments: pre-run
-command line arguments: pre-build
-command line arguments: post-build
-Post build==========================================
-process after cjpm buildCopy CEF resources to bin directory
-Copy static resources to bin directory
-Embed manifest to exe success
-command line arguments: pre-run
-command line arguments: pre-build
-command line arguments: post-build
-process after cjpm build
-Copy CEF resources to bin directory
-Copy static resources to bin directory
-Embed manifest to exe success
 command line arguments: pre-run
 command line arguments: pre-build
 command line arguments: post-build

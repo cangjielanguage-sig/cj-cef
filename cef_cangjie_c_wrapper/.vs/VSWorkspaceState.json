@@ -14,6 +14,6 @@
     "\\src",
     "\\src\\cef_c_wrapper"
   ],
-  "SelectedNode": "\\out",
+  "SelectedNode": "\\src\\cef_c_wrapper\\app.c",
   "PreviewInSolutionExplorer": false
 }

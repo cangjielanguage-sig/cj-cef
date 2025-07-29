@@ -13,19 +13,61 @@ IPC_Value *on_main_process_message_handler_impl(char *event_name, int call_type,
     LOG_INFO("call_type %d", call_type);
     LOG_INFO("args is NULL %d", args == NULL);
 
-    if (strcmp("example_event_int", event_name) == 0) {
-        // 调用js测试
-        IPC_Value *param = (IPC_Value *)malloc(sizeof(IPC_Value));
-        ipc_value_set_string(param, "hello js");
-        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
-        _ipc_main_send(browser, "call_js", param, 0);
-        LOG_INFO("_ipc_main_send %s", ipc_value_get_string(param));
+    if (args) {
+        int count = args->count;
+        for (int i = 0; i < count; i++) {
+            IPC_Value *value = ipc_value_get_element(args, i);
+            LOG_INFO("value type %d", ipc_value_get_type(value));
+            if (ipc_value_get_type(value) == IPC_TYPE_INT) {
+                LOG_INFO("value int %d", ipc_value_get_int(value));
+            } else if (ipc_value_get_type(value) == IPC_TYPE_STRING) {
+                LOG_INFO("value string %s", ipc_value_get_string(value));
+            } else if (ipc_value_get_type(value) == IPC_TYPE_DOUBLE) {
+                LOG_INFO("value double %f", ipc_value_get_double(value));
+            } else if (ipc_value_get_type(value) == IPC_TYPE_BOOL) {
+                LOG_INFO("value bool %d", ipc_value_get_bool(value));
+            }
+        }
     }
 
-    IPC_Value *response = (IPC_Value *)malloc(sizeof(IPC_Value));
-    ipc_value_set_string(response, "hello world");
+    if (strcmp("js_on1", event_name) == 0) {
+        // 调用js测试
+        IPC_Value *param = _create_ipc_value_string("hello js on1");
+        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
+        _ipc_main_send(browser, "call_js1", param, 1);
+    } else if (strcmp("js_on2", event_name) == 0) {
+        IPC_Value *param = _create_ipc_value_list();
+        IPC_Value *param1 = _create_ipc_value_int(100);
+        IPC_Value *param2 = _create_ipc_value_string("hello world");
+        _list_add_element(param, param1);
+        _list_add_element(param, param2);
+        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
+        _ipc_main_send(browser, "call_js2", param, 1);
+    } else if (strcmp("js_on3", event_name) == 0) {
+        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
+        _ipc_main_send(browser, "call_js3", NULL, 1);
+    } else if (strcmp("js_on4", event_name) == 0) {
+        IPC_Value *param = _create_ipc_value_list();
+        IPC_Value *param1 = _create_ipc_value_int(100);
+        IPC_Value *param2 = _create_ipc_value_string("hello world");
+        _list_add_element(param, param1);
+        _list_add_element(param, param2);
+        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
+        _ipc_main_send(browser, "call_js4", param, 1);
+    } else if (strcmp("js_on5", event_name) == 0) {
+        cef_browser_t *browser = g_browseer->get_browser(g_browseer);
+        _ipc_main_send(browser, "call_js5", NULL, 0);
+    }
 
-    LOG_INFO("response %s", ipc_value_get_string(response));
+    // 返回多个参数
+    IPC_Value *response = _create_ipc_value_list();
+
+    IPC_Value *response1 = _create_ipc_value_int(100);
+    IPC_Value *response2 = _create_ipc_value_string("hello world");
+
+    _list_add_element(response, response1);
+    _list_add_element(response, response2);
+
     return response;
     return NULL;
 }
@@ -95,7 +137,7 @@ int main(int argc, char *argv[]) {
     LOG_DEBUG("view_delegate create success-----------------\n");
     page = create_page_handler();
 
-    browser_view = browser_view_create(page, "html/math_life.html", browser_settings, NULL, NULL, view_delegate);
+    browser_view = browser_view_create(page, "html/index.html", browser_settings, NULL, NULL, view_delegate);
     g_browseer = browser_view;
     LOG_DEBUG("browser_view ref count-----------------%d\n",
               browser_view->base.base.has_at_least_one_ref(&browser_view->base.base));
@@ -104,9 +146,10 @@ int main(int argc, char *argv[]) {
     // cef_window_t *window = window_create_top_level(&window_delegate->cef_window_delegate);
     // printf("browser_view create success-----------------\n");
     // window->base.add_child_view(&window->base, &browser_view->base);
-    window_delegate *window_delegate_ptr = create_window_delegate(browser_view, 800, 600, "icon/icon1.png", "cef_c_wrapper", 0, 0);
+    window_delegate *window_delegate_ptr =
+        create_window_delegate(browser_view, 800, 600, "icon/icon1.png", "cef_c_wrapper", 0, 0);
 
-     // 创建窗口
+    // 创建窗口
     cef_window_t *window = create_window(window_delegate_ptr);
 
     // 加载url

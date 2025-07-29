@@ -29,6 +29,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/stream_resource_handler.c.obj.d"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/command_line_utils.c.obj"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/command_line_utils.c.obj.d"
+  "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/embed_manifest.c.obj"
+  "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/embed_manifest.c.obj.d"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/file_utils.c.obj"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/file_utils.c.obj.d"
   "CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/hash_map.c.obj"

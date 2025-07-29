@@ -4,6 +4,7 @@
 .git
 build
 out
+target
 
 
 libcef.dll

@@ -1,6 +1,6 @@
 CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/logger.c.obj: \
- C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\logger.c \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \
+ C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\src\cef_c_wrapper\logger.c \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/logger.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt.h \

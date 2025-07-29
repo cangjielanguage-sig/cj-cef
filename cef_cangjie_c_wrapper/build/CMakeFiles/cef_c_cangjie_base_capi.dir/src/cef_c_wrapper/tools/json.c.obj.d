@@ -1,6 +1,6 @@
 CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/json.c.obj: \
- C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\json.c \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/json.h \
+ C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\json.c \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/json.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt.h \
@@ -26,4 +26,4 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/json.c.obj: \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/ctype.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/math.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/log_util.h
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/log_util.h

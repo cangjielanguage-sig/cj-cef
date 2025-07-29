@@ -1,8 +1,8 @@
 CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c.obj: \
- C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\type_conversion.c \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/type_conversion.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_string.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_string_types.h \
+ C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\type_conversion.c \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/type_conversion.h \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/internal/cef_string.h \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/internal/cef_string_types.h \
  C:/software/mingw64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stddef.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stddef.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/crtdefs.h \
@@ -22,8 +22,8 @@ CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/type_conversion.c
  C:/software/mingw64/x86_64-w64-mingw32/include/_mingw_stat64.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/swprintf.inl \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/internal/cef_export.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/base/cef_build.h \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_config.h \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/internal/cef_export.h \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/base/cef_build.h \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_config.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/string.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h

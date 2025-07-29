@@ -14,10 +14,6 @@ static int ipc_renderer_on_handler(
                                // return_value 是 cef_v8_value_t* 类型
     cef_string_t *exception) { // 输出参数，若执行失败，需设置异常信息字符串。例如，通过 cef_string_set 函数赋值错
     LOG_DEBUG("js on args count %d", argumentsCount);
-    // 初始化哈希表
-    if (!ipcRenderer_handler_map) {
-        ipcRenderer_handler_map = create_hashmap();
-    }
 
     // 参数校验：事件名 + 回调函数
     if (argumentsCount < 2 || !arguments[0]->is_string(arguments[0]) || !arguments[1]->is_function(arguments[1])) {
@@ -35,6 +31,10 @@ static int ipc_renderer_on_handler(
     cef_string_utf8_t event_name_utf8 = {};
     cef_string_utf16_to_utf8(event_name->str, event_name->length, &event_name_utf8);
 
+    // 初始化哈希表
+    if (!ipcRenderer_handler_map) {
+        ipcRenderer_handler_map = create_hashmap();
+    }
     // 存储到哈希表
     hashmap_insert(ipcRenderer_handler_map, event_name_utf8.str, callback);
 
@@ -59,24 +59,22 @@ static int ipc_renderer_send_handler(
     // 参数校验：事件名 + 参数 + 回调
     // 参数校验，无事件名，参数超过三个，参数1 不是字符串，参数3不是函数为不合格参数
     if (argumentsCount < 1) {
-        cef_string_utf8_to_utf16("error: Missing call event name!", strlen("error: Missing call event name!"),
-                                 exception);
+        cef_string_utf8_to_utf16("Missing call event name!", strlen("Missing call event name!"), exception);
         return 1;
     }
     if (argumentsCount >= 1 && !arguments[0]->is_string(arguments[0])) {
-        cef_string_utf8_to_utf16("error: he event name must be a string!",
-                                 strlen("error: he event name must be a string!"), exception);
+        cef_string_utf8_to_utf16("he event name must be a string!", strlen("he event name must be a string!"),
+                                 exception);
         return 1;
     }
     if (argumentsCount > 3) {
-        cef_string_utf8_to_utf16("error: Parameters exceed three!", strlen("error: Parameters exceed three!"),
-                                 exception);
+        cef_string_utf8_to_utf16("Parameters exceed three!", strlen("Parameters exceed three!"), exception);
         return 1;
     }
     if (argumentsCount == 3 && arguments[1]->is_function(arguments[1]) && !arguments[2]->is_function(arguments[2])) {
         cef_string_utf8_to_utf16(
-            "error: The second parameter cannot be a function, and the third parameter must be a function!",
-            strlen("error: The second parameter cannot be a function, and the third parameter must be a function!"),
+            "The second parameter cannot be a function, and the third parameter must be a function!",
+            strlen("The second parameter cannot be a function, and the third parameter must be a function!"),
             exception);
         return 1;
     }
@@ -94,29 +92,37 @@ static int ipc_renderer_send_handler(
 
     msg_args->set_string(msg_args, 0, arguments[0]->get_string_value(arguments[0])); // 事件名
     msg_args->set_int(msg_args, 2, 0); // request_id  是否返回， 0 不返回， 1 返回
-
     // 处理参数（第二个参数)
     if (argumentsCount > 1) {
         if (arguments[1]->is_string(arguments[1]) || arguments[1]->is_int(arguments[1]) ||
-            arguments[1]->is_double(arguments[1]) || arguments[1]->is_bool(arguments[1])) {
-            cef_value_t *params = ConvertV8ValueToCefValue(arguments[1]);
-            msg_args->set_value(msg_args, 1, params); // 参数
-        } else {
-            cef_string_utf8_to_utf16("error: Parameters support int, double, bool, string!",
-                                     strlen("error: Parameters support int, double, bool, string!"), exception);
-            return 1;
-        }
-        if (argumentsCount == 2 && arguments[1]->is_function(arguments[1])) {
-            cef_string_utf8_t event_name_utf8 = {};
-            cef_string_utf16_to_utf8(event_name->str, event_name->length, &event_name_utf8);
-            if (!ipcRenderer_callback_map) {
-                ipcRenderer_callback_map = create_hashmap();
+            arguments[1]->is_double(arguments[1]) || arguments[1]->is_bool(arguments[1]) ||
+            arguments[1]->is_array(arguments[1])) {
+            cef_list_value_t *params = convert_v8_value_to_cef_list_value(arguments[1]);
+            if (params) {
+                // 设置列表并释放原始引用
+                msg_args->set_list(msg_args, 1, params);
+                // params->base.release(&params->base); // 关键释放， set_list
+                // 为引用，不会自动增加引用计数，所以此处不能释放
+            } else {
+                msg_args->set_null(msg_args, 1);
             }
-            cef_v8_value_t *callback = arguments[2];
-            callback->base.add_ref((cef_base_ref_counted_t *)callback); // 保留引用
-            hashmap_insert(ipcRenderer_callback_map, event_name_utf8.str, callback);
-            msg_args->set_int(msg_args, 2, 1);
-            cef_string_utf8_clear(&event_name_utf8);
+        } else {
+            if (argumentsCount == 2 && arguments[1]->is_function(arguments[1])) {
+                cef_string_utf8_t event_name_utf8 = {};
+                cef_string_utf16_to_utf8(event_name->str, event_name->length, &event_name_utf8);
+                if (!ipcRenderer_callback_map) {
+                    ipcRenderer_callback_map = create_hashmap();
+                }
+                cef_v8_value_t *callback = arguments[1];
+                callback->base.add_ref((cef_base_ref_counted_t *)callback); // 保留引用
+                hashmap_insert(ipcRenderer_callback_map, event_name_utf8.str, callback);
+                msg_args->set_int(msg_args, 2, 1);
+                cef_string_utf8_clear(&event_name_utf8);
+            } else {
+                cef_string_utf8_to_utf16("Parameters support int, double, bool, string!",
+                                         strlen("Parameters support int, double, bool, string!"), exception);
+                return 1;
+            }
         }
     }
 
@@ -231,18 +237,12 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
     // c调用, 参数解析
     cef_list_value_t *args = message->get_argument_list(message);
     cef_string_userfree_t event_name = args->get_string(args, 0);
-    cef_value_t *event_data = args->get_value(args, 1);
-    LOG_DEBUG("data type == %d", event_data->get_type(event_data));
-    if (event_data->get_type(event_data) == VTYPE_BINARY) {
-        cef_v8_context_t *context = frame->get_v8_context(frame);
-        if (!context || !context->is_valid(context)) {
-            LOG_ERROR("No valid V8 context available");
-            return 0;
-        }
-        context->enter(context); // 进入V8, 否则 cef_v8_value_create_array_buffer_with_copy 不成功
+    cef_list_value_t *event_data = NULL;
+    cef_v8_value_t *event_data_v8 = NULL;
+    if (args->get_type(args, 1) == VTYPE_LIST) {
+        event_data = args->get_list(args, 1);
+        event_data_v8 = convert_cef_list_value_to_v8_value(event_data, frame);
     }
-
-    cef_v8_value_t *event_data_v8 = ConvertCefValueToV8Value(event_data);
     LOG_DEBUG("event_data_v8 is NULL =%d", event_data_v8 == NULL);
 
     // 查找时转换CEF字符串为C字符串
@@ -261,9 +261,10 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
             cef_v8_context_t *context = frame->get_v8_context(frame);
             context->enter(context);
             if (request_id == 0) {
-                execute_js_function_single_arg(callFunc, event_data_v8);
+                execute_js_function(callFunc, event_data_v8, frame);
             } else if (request_id == 1) {
-                cef_v8_value_t *result = execute_js_function_single_arg(callFunc, event_data_v8);
+
+                cef_v8_value_t *result = execute_js_function(callFunc, event_data_v8, frame);
 
                 cef_string_t renderer_response_str = {};
                 cef_string_utf8_to_utf16("renderer-response", strlen("renderer-response"), &renderer_response_str);
@@ -271,9 +272,15 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
                 cef_process_message_t *response_msg = cef_process_message_create(&renderer_response_str);
                 cef_list_value_t *response_args = response_msg->get_argument_list(response_msg);
                 response_args->set_size(response_args, 2);
-
                 response_args->set_string(response_args, 0, event_name);
-                response_args->set_value(response_args, 1, ConvertV8ValueToCefValue(result));
+                LOG_DEBUG("111111");
+                cef_list_value_t *params = convert_v8_value_to_cef_list_value(result);
+                if (params) {
+                    // 设置列表并释放原始引用
+                    LOG_DEBUG("22222222222");
+                    response_args->set_list(response_args, 1, params);
+                    // params->base.release(&params->base); // 关键释放
+                }
 
                 // 获取当前V8上下文关联的Frame
                 cef_v8_context_t *context = cef_v8_context_get_current_context();
@@ -299,15 +306,15 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
         }
 
         if (callbackFunc && callbackFunc->is_function(callbackFunc)) {
-            cef_v8_context_t *context = frame->get_v8_context(frame);
-            if (!context || !context->is_valid(context)) {
-                LOG_ERROR("No valid V8 context available");
-                return 0;
-            }
-            context->enter(context);
-            execute_js_function_single_arg(callbackFunc, event_data_v8);
-            hashmap_remove(ipcRenderer_callback_map, event_name_utf8.str);
-            context->exit(context);
+            // cef_v8_context_t *context = frame->get_v8_context(frame);
+            // if (!context || !context->is_valid(context)) {
+            //     LOG_ERROR("No valid V8 context available");
+            //     return 0;
+            // }
+            // context->enter(context);
+            execute_js_function(callbackFunc, event_data_v8, frame);
+            // hashmap_remove(ipcRenderer_callback_map, event_name_utf8.str);
+            // context->exit(context);
             LOG_DEBUG("execute_js_function_single_arg end ");
         }
         ret_value = 1;
@@ -318,8 +325,10 @@ int handle_main_to_renderer_msg(cef_browser_t *browser, cef_frame_t *frame, cef_
     cef_string_clear(&callback);
     cef_string_utf8_clear(&event_name_utf8);
     cef_string_userfree_free(event_name);
-    // event_data->base.release(&event_data->base);
-    // event_data_v8->base.release(&event_data_v8->base);
+    if (event_data)
+        event_data->base.release(&event_data->base);
+    if (event_data_v8)
+        event_data_v8->base.release(&event_data_v8->base);
     message->base.release(&message->base);
     LOG_DEBUG("end return %d", ret_value);
     return ret_value;

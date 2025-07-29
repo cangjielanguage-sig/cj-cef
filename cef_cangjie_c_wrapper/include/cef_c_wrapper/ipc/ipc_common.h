@@ -23,7 +23,7 @@ typedef struct {
 } BinaryReleaseContext;
 
 // 增强版JS执行函数（自动管理上下文）
-cef_v8_value_t* execute_js_function(cef_v8_value_t *func, cef_list_value_t *args);
+// cef_v8_value_t* execute_js_function(cef_v8_value_t *func, cef_list_value_t *args);
 
 cef_v8_value_t* execute_js_function_single_arg(cef_v8_value_t* func, cef_v8_value_t* arg);
 
@@ -51,6 +51,12 @@ cef_dictionary_value_t *convert_v8object_to_dict(cef_v8_value_t *obj);
 cef_value_t* ConvertV8ValueToCefValue(cef_v8_value_t* v8_value);
 
 cef_v8_value_t* ConvertCefValueToV8Value(cef_value_t* cef_val);
+
+
+// ------------------------------------多参数支持--------------------------------------------------
+cef_list_value_t *convert_v8_value_to_cef_list_value(cef_v8_value_t *v8_value);
+cef_v8_value_t *convert_cef_list_value_to_v8_value(cef_list_value_t *list_value, cef_frame_t *frame);
+cef_v8_value_t *execute_js_function(cef_v8_value_t *func, cef_v8_value_t *arg, cef_frame_t *frame);
 
 
 

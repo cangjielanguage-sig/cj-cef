@@ -56,10 +56,10 @@ RM = C:\software\cmake-3.31.2\bin\cmake.exe -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper
+CMAKE_SOURCE_DIR = C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build
+CMAKE_BINARY_DIR = C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -86,9 +86,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\\CMakeFiles\progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\build\CMakeFiles C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\build\\CMakeFiles\progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\build\CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\build\CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -546,6 +546,33 @@ src/cef_c_wrapper/tools/command_line_utils.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/src/cef_c_wrapper/tools/command_line_utils.c.s
 .PHONY : src/cef_c_wrapper/tools/command_line_utils.c.s
 
+src/cef_c_wrapper/tools/embed_manifest.obj: src/cef_c_wrapper/tools/embed_manifest.c.obj
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.obj
+
+# target to build an object file
+src/cef_c_wrapper/tools/embed_manifest.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/embed_manifest.c.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/src/cef_c_wrapper/tools/embed_manifest.c.obj
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.c.obj
+
+src/cef_c_wrapper/tools/embed_manifest.i: src/cef_c_wrapper/tools/embed_manifest.c.i
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.i
+
+# target to preprocess a source file
+src/cef_c_wrapper/tools/embed_manifest.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/embed_manifest.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/src/cef_c_wrapper/tools/embed_manifest.c.i
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.c.i
+
+src/cef_c_wrapper/tools/embed_manifest.s: src/cef_c_wrapper/tools/embed_manifest.c.s
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.s
+
+# target to generate assembly for a file
+src/cef_c_wrapper/tools/embed_manifest.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\cef_c_cangjie_base_capi.dir\build.make CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/embed_manifest.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\libcef_c_wrapper.dir\build.make CMakeFiles/libcef_c_wrapper.dir/src/cef_c_wrapper/tools/embed_manifest.c.s
+.PHONY : src/cef_c_wrapper/tools/embed_manifest.c.s
+
 src/cef_c_wrapper/tools/file_utils.obj: src/cef_c_wrapper/tools/file_utils.c.obj
 .PHONY : src/cef_c_wrapper/tools/file_utils.obj
 
@@ -895,6 +922,9 @@ help:
 	@echo ... src/cef_c_wrapper/tools/command_line_utils.obj
 	@echo ... src/cef_c_wrapper/tools/command_line_utils.i
 	@echo ... src/cef_c_wrapper/tools/command_line_utils.s
+	@echo ... src/cef_c_wrapper/tools/embed_manifest.obj
+	@echo ... src/cef_c_wrapper/tools/embed_manifest.i
+	@echo ... src/cef_c_wrapper/tools/embed_manifest.s
 	@echo ... src/cef_c_wrapper/tools/file_utils.obj
 	@echo ... src/cef_c_wrapper/tools/file_utils.i
 	@echo ... src/cef_c_wrapper/tools/file_utils.s

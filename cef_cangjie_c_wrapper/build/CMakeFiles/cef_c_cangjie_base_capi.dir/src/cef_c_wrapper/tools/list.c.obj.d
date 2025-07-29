@@ -1,6 +1,6 @@
 CMakeFiles/cef_c_cangjie_base_capi.dir/src/cef_c_wrapper/tools/list.c.obj: \
- C:\workspace-code\ws-cangjie-cef\cangjie_cef\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\list.c \
- C:/workspace-code/ws-cangjie-cef/cangjie_cef/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/list.h \
+ C:\workspace-code\ws-cangjie-cef\CangjieCEF\cef_cangjie_c_wrapper\src\cef_c_wrapper\tools\list.c \
+ C:/workspace-code/ws-cangjie-cef/CangjieCEF/cef_cangjie_c_wrapper/include/cef_c_wrapper/tools/list.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/stdio.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt_stdio_config.h \
  C:/software/mingw64/x86_64-w64-mingw32/include/corecrt.h \

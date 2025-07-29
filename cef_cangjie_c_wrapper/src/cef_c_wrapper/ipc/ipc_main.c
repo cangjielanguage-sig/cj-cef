@@ -23,8 +23,8 @@ void _ipc_main_send(cef_browser_t *browser, const char *event_name, IPC_Value *v
     msg_args->set_string(msg_args, 0, &event_name_str);
 
     if (value != NULL) {
-        cef_value_t *value_cef = ipc_value_to_cef_value(value);
-        msg_args->set_value(msg_args, 1, value_cef);
+        cef_list_value_t *value_cef = ipc_value_to_cef_list_value(value);
+        msg_args->set_list(msg_args, 1, value_cef);
     }
 
     msg_args->set_int(msg_args, 2, request_id);
@@ -57,9 +57,12 @@ int on_main_process_message_received(cef_browser_t *browser, struct _cef_frame_t
     cef_list_value_t *args = message->get_argument_list(message);
     // 解析事件名、参数、请求ID
     cef_string_userfree_t event_name = args->get_string(args, 0);
-    cef_value_t * request_data_cef = args->get_value(args, 1);
-    IPC_Value *request_data = ipc_value_create_by_cef_value(request_data_cef);
-
+    IPC_Value *request_data = NULL;
+    cef_list_value_t * request_data_cef = NULL;
+    if (args->get_type(args, 1) == VTYPE_LIST) {
+        request_data_cef = args->get_list(args, 1);
+        request_data = ipc_value_create_by_cef_list_value(request_data_cef);
+    }
     // 查找时转换CEF字符串为C字符串
     cef_string_utf8_t event_name_utf8 = {};
     cef_string_utf16_to_utf8(event_name->str, event_name->length, &event_name_utf8);
@@ -91,12 +94,12 @@ int on_main_process_message_received(cef_browser_t *browser, struct _cef_frame_t
 
                 IPC_Value *response_data = ipc_main_handeler_t.handler(event_name_utf8.str, 1, request_data);
                
-                cef_value_t *response_value = ipc_value_to_cef_value(response_data);
+                cef_list_value_t *response_value = ipc_value_to_cef_list_value(response_data);
                 if (!response_value || !response_value->is_valid(response_value)) {
                     LOG_ERROR("Invalid response_data");
                     return 0;
                 }
-                msg_args->set_value(msg_args, 1, response_value);
+                msg_args->set_list(msg_args, 1, response_value);
         
                 if (!cef_currently_on(TID_UI)) {
                     LOG_ERROR("renderer-call handler exec TID_UI");
@@ -128,7 +131,9 @@ int on_main_process_message_received(cef_browser_t *browser, struct _cef_frame_t
     cef_string_utf8_clear(&event_name_utf8);
     cef_string_userfree_free(event_name);
     ipc_value_free(request_data);
-    request_data_cef->base.release((cef_base_ref_counted_t *)request_data_cef);
+    if (request_data_cef) {
+        request_data_cef->base.release((cef_base_ref_counted_t *)request_data_cef);
+    }
     message->base.release((cef_base_ref_counted_t *)message);
     LOG_DEBUG("renderer-main end return value %d", ret_value);
     return ret_value;

@@ -33,7 +33,6 @@
 
 #include "logger.h"
 
-#define _WIN32_WINNT 0x0603  // Windows 8.1
 #include <windows.h>
 
 bool EnableHighDpiSupport();        // 启用高Dpi
@@ -138,6 +137,11 @@ CEF_C_WRAPPER_EXPORT void *create_ipc_value_double(double value);
 CEF_C_WRAPPER_EXPORT void *create_ipc_value_bool(int value);
 CEF_C_WRAPPER_EXPORT void *create_ipc_value_string(char *value);
 CEF_C_WRAPPER_EXPORT void* create_ipc_value_binary(char* data, int size);
+CEF_C_WRAPPER_EXPORT void* create_ipc_value_list();
+CEF_C_WRAPPER_EXPORT void* ipc_value_list_add_element(IPC_Value* list, IPC_Value* element);
+CEF_C_WRAPPER_EXPORT int ipc_value_get_element_count(IPC_Value *value);
+CEF_C_WRAPPER_EXPORT void* ipc_value_get_element(IPC_Value *value, int index);
+
 
 CEF_C_WRAPPER_EXPORT int ipc_value_get_int(void *ipc_value);
 CEF_C_WRAPPER_EXPORT double ipc_value_get_double(void *ipc_value);

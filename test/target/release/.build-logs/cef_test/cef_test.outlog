@@ -1,0 +1,27 @@
+
+let call_js4 = {
+    parm1: Bool, parm2: Int32, parm3: String =>
+    println("call_js4 param1: ${parm1}")
+    println("call_js4 param2: ${parm2}")
+    println("call_js4 param3: ${parm3}")
+}
+
+var ipcValueList = IpcValue.createList()
+
+ipcValueList.listAddElement(IpcValue.createInt(100))
+ipcValueList.listAddElement(IpcValue.createString("test12345"))
+ipcValueList.listAddElement(IpcValue.createBool(false))
+
+browser_view.ipcMainSend(
+"call_js4",
+data: ipcValueList,
+callback: {
+    ipc_event =>
+    
+    let value = ipc_event.data
+    
+    call_js4(value.getElement(0).getBool(), value.getElement(1).getInt(), value.getElement(2).getString())
+}
+)
+
+

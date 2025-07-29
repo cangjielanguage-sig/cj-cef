@@ -6,6 +6,7 @@ public const IPC_Value_Type_BOOL: IPC_Value_Type = 0
 public const IPC_Value_Type_INT: IPC_Value_Type = 1
 public const IPC_Value_Type_DOUBLE: IPC_Value_Type = 2
 public const IPC_Value_Type_STRING: IPC_Value_Type = 3
+public const IPC_Value_Type_LIST: IPC_Value_Type = 4
 
 public type IPC_Value_Type = UInt32
 
@@ -41,8 +42,23 @@ foreign func create_ipc_value_string(value: CString): CPointer<Unit>
 
 foreign func create_ipc_value_binary(data: CPointer<UInt8>, size: Int32): CPointer<Unit>
 
+// void* create_ipc_value_list();
+// void* ipc_value_list_add_element(IPC_Value* list, IPC_Value* element);
+// int ipc_value_get_element_count(IPC_Value *value);
+// void* ipc_value_get_element(IPC_Value *value, int index);
+foreign func create_ipc_value_list(): CPointer<Unit>
+foreign func ipc_value_list_add_element(list: CPointer<Unit>, element: CPointer<Unit>): CPointer<Unit>
+foreign func ipc_value_get_element_count(value: CPointer<Unit>): Int32
+foreign func ipc_value_get_element(value: CPointer<Unit>, index: Int32): CPointer<Unit>
+
 public class IpcValue {
     private var native: CPointer<Unit>
+
+    public init() {
+        unsafe {
+            native = CPointer<Unit>()
+        }
+    }
 
     public init(value: CPointer<Unit>) {
         unsafe {
@@ -57,6 +73,12 @@ public class IpcValue {
     public func getType(): IPC_Value_Type {
         unsafe {
             return ipc_value_get_type(native)
+        }
+    }
+
+    public func isNotNull(): Bool {
+        unsafe {
+            return native.isNotNull()
         }
     }
 
@@ -129,6 +151,47 @@ public class IpcValue {
             return IpcValue(ptr)
         }
     }
+
+    public static func createList(): IpcValue {
+        unsafe {
+            return IpcValue(create_ipc_value_list())
+        }
+    }
+
+    public func listAddElement(value: IpcValue): IpcValue {
+        unsafe {
+            return IpcValue(ipc_value_list_add_element(native, value.getNativePtr()))
+        }
+    }
+
+    public func getElementCount(): Int32 {
+        unsafe {
+            return ipc_value_get_element_count(native)
+        }
+    }
+
+    public func getElement(index: Int32): IpcValue {
+        unsafe {
+            return IpcValue(ipc_value_get_element(native, index))
+        }
+    }
+
+    public func listAddInt(value: Int32) {
+        listAddElement(createInt(value))
+    }
+
+    public func listAddFloat(value: Float64) {
+        listAddElement(createDouble(value))
+    }
+
+    public func listAddString(value: String) {
+        listAddElement(createString(value))
+    }
+
+    public func listAddBool(value: Bool) {
+        listAddElement(createBool(value))
+    }
+   
 }
 
 
@@ -140,9 +203,9 @@ public enum CallType {
 public class IpcEvent {
     public var eventName: String
     public var callType:  CallType
-    public var data: Option<IpcValue>
+    public var data: IpcValue
 
-    public init(eventName: String, callType: CallType, data: Option<IpcValue>) {
+    public init(eventName: String, callType: CallType, data: IpcValue) {
         this.eventName = eventName
         this.callType = callType
         this.data = data

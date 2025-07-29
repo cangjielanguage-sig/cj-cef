@@ -1,25 +1,169 @@
-[33mwarning[0m: class 'Console' is deprecated. Use related global functions in the std.env instead.
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:16:23:
+[33mwarning[0m: unreachable pattern
+    [36m| [0m
+    [36m| [0m    /* 53.52 */            case i: Int64 => Some(IpcValue.createInt(Int32(i)))[0m
+    [36m| [0m                                [33m^^^^^^^^ [0m
+    [36m| [0m
+    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+[34mnote[0m: the code after the macro is expanded as follows
+    [36m| [0m
+    [36m| [0m      /* 53.1 */let example_event = {[0m
+    [36m| [0m [34m_[0m[34m____^[0m
+    [36m| [0m[34m|[0m     /* 53.2 */    param: String =>[0m
+    [36m| [0m[34m|[0m     /* 53.3 */    println("example_event: ${param}")[0m
+    [36m| [0m[34m|[0m     /* 53.4 */    [0m
+    [36m| [0m[34m|[0m     /* 53.5 */    [0m
+    [36m| [0m[34m|[0m     /* 53.6 */    [0m
+    [36m| [0m[34m|[0m     /* 53.7 */    let call_js4 = {[0m
+    [36m| [0m[34m|[0m     /* 53.8 */        parm1: Bool, parm2: Int32, parm3: String =>[0m
+    [36m| [0m[34m|[0m     /* 53.9 */        println("call_js4 param1: ${parm1}")[0m
+    [36m| [0m[34m|[0m     /* 53.10 */        println("call_js4 param2: ${parm2}")[0m
+    [36m| [0m[34m|[0m     /* 53.11 */        println("call_js4 param3: ${parm3}")[0m
+    [36m| [0m[34m|[0m     /* 53.12 */    }[0m
+    [36m| [0m[34m|[0m     /* 53.13 */    [0m
+    [36m| [0m[34m|[0m     /* 53.14 */    var ipcValueList = IpcValue.createList()[0m
+    [36m| [0m[34m|[0m     /* 53.15 */    [0m
+    [36m| [0m[34m|[0m     /* 53.16 */    ipcValueList.listAddElement(IpcValue.createInt(100))[0m
+    [36m| [0m[34m|[0m     /* 53.17 */    ipcValueList.listAddElement(IpcValue.createString("test12345"))[0m
+    [36m| [0m[34m|[0m     /* 53.18 */    ipcValueList.listAddElement(IpcValue.createBool(false))[0m
+    [36m| [0m[34m|[0m     /* 53.19 */    [0m
+    [36m| [0m[34m|[0m     /* 53.20 */    browser_view.ipcMainSend([0m
+    [36m| [0m[34m|[0m     /* 53.21 */    "call_js4",[0m
+    [36m| [0m[34m|[0m     /* 53.22 */    data: ipcValueList,[0m
+    [36m| [0m[34m|[0m     /* 53.23 */    callback: {[0m
+    [36m| [0m[34m|[0m     /* 53.24 */        ipc_event =>[0m
+    [36m| [0m[34m|[0m     /* 53.25 */        [0m
+    [36m| [0m[34m|[0m     /* 53.26 */        let value = ipc_event.data[0m
+    [36m| [0m[34m|[0m     /* 53.27 */        [0m
+    [36m| [0m[34m|[0m     /* 53.28 */        call_js4(value.getElement(0).getBool(), value.getElement(1).getInt(), value.getElement(2).getString())[0m
+    [36m| [0m[34m|[0m     /* 53.29 */    }[0m
+    [36m| [0m[34m|[0m     /* 53.30 */    )[0m
+    [36m| [0m[34m|[0m     /* 53.31 */    [0m
+    [36m| [0m[34m|[0m     /* 53.32 */    [0m
+    [36m| [0m[34m|[0m     /* 53.33 */    [0m
+    [36m| [0m[34m|[0m     /* 53.34 */    [0m
+    [36m| [0m[34m|[0m     /* 53.35 */    [0m
+    [36m| [0m[34m|[0m     /* 53.36 */    [0m
+    [36m| [0m[34m|[0m     /* 53.37 */    [0m
+    [36m| [0m[34m|[0m     /* 53.38 */    [0m
+    [36m| [0m[34m|[0m     /* 53.39 */    return "hello world cangjie"[0m
+    [36m| [0m[34m|[0m     /* 53.40 */}[0m
+    [36m| [0m[34m|[0m     /* 53.41 */let example_event_exec = { =>[0m
+    [36m| [0m[34m|[0m     /* 53.42 */    [0m
+    [36m| [0m[34m|[0m     /* 53.43 */    IpcMain.on([0m
+    [36m| [0m[34m|[0m     /* 53.44 */    "example_event",[0m
+    [36m| [0m[34m|[0m     /* 53.45 */    {[0m
+    [36m| [0m[34m|[0m     /* 53.46 */        ipc_event =>[0m
+    [36m| [0m[34m|[0m     /* 53.47 */        [0m
+    [36m| [0m[34m|[0m     /* 53.48 */        let value = ipc_event.data[0m
+    [36m| [0m[34m|[0m     /* 53.49 */        [0m
+    [36m| [0m[34m|[0m     /* 53.50 */        let result = example_event(value.getString())[0m
+    [36m| [0m[34m|[0m     /* 53.51 */        match(result) {[0m
+    [36m| [0m[34m|[0m     /* 53.52 */            case i: Int64 => Some(IpcValue.createInt(Int32(i)))[0m
+    [36m| [0m[34m|[0m     /* 53.53 */            case b: Bool => Some(IpcValue.createBool(b))[0m
+    [36m| [0m[34m|[0m     /* 53.54 */            case f: Float64 => Some(IpcValue.createDouble(f))[0m
+    [36m| [0m[34m|[0m     /* 53.55 */            case s: String => Some(IpcValue.createString(s))[0m
+    [36m| [0m[34m|[0m     /* 53.56 */            case _ => None < IpcValue >[0m
+    [36m| [0m[34m|[0m     /* 53.57 */        }[0m
+    [36m| [0m[34m|[0m     /* 53.58 */    }[0m
+    [36m| [0m[34m|[0m     /* 53.59 */    )[0m
+    [36m| [0m[34m|[0m     /* 53.60 */    [0m
+    [36m| [0m[34m|[0m     /* 53.61 */}()[0m
+    [36m| [0m[34m|[0m /* 53.62 */[0m
+    [36m| [0m[34m|[0m[34m_[0m[34m__________^[0m
+    [36m| [0m
+[34mnote[0m: the warning occurs after the macro is expanded
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:53:5:
    [36m| [0m
-[36m16[0m [36m| [0mlet tl = SimpleLogger(Console.stdOut)[0m
+[36m53[0m [36m| [0m      @IpcMainOn[0m
+   [36m| [0m [34m_[0m[34m____^[0m
+[36m54[0m [36m| [0m[34m|[0m     let example_event = {[0m
+   [36m| [0m[34m|[0m ...[0m
+[36m73[0m [36m| [0m[34m|[0m     }[0m
+   [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
+   [36m| [0m
+
+[33mwarning[0m: unreachable pattern
+    [36m| [0m
+    [36m| [0m    /* 53.53 */            case b: Bool => Some(IpcValue.createBool(b))[0m
+    [36m| [0m                                [33m^^^^^^^ [0m
+    [36m| [0m
+    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+[34mnote[0m: the warning occurs after the macro is expanded
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:53:5:
+   [36m| [0m
+[36m53[0m [36m| [0m      @IpcMainOn[0m
+   [36m| [0m [34m_[0m[34m____^[0m
+[36m54[0m [36m| [0m[34m|[0m     let example_event = {[0m
+   [36m| [0m[34m|[0m ...[0m
+[36m73[0m [36m| [0m[34m|[0m     }[0m
+   [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
+   [36m| [0m
+
+[33mwarning[0m: unreachable pattern
+    [36m| [0m
+    [36m| [0m    /* 53.54 */            case f: Float64 => Some(IpcValue.createDouble(f))[0m
+    [36m| [0m                                [33m^^^^^^^^^^ [0m
+    [36m| [0m
+    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+[34mnote[0m: the warning occurs after the macro is expanded
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:53:5:
+   [36m| [0m
+[36m53[0m [36m| [0m      @IpcMainOn[0m
+   [36m| [0m [34m_[0m[34m____^[0m
+[36m54[0m [36m| [0m[34m|[0m     let example_event = {[0m
+   [36m| [0m[34m|[0m ...[0m
+[36m73[0m [36m| [0m[34m|[0m     }[0m
+   [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
+   [36m| [0m
+
+[33mwarning[0m: unreachable pattern
+    [36m| [0m
+    [36m| [0m    /* 53.56 */            case _ => None < IpcValue >[0m
+    [36m| [0m                                [33m^ [0m
+    [36m| [0m
+    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+[34mnote[0m: the warning occurs after the macro is expanded
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:53:5:
+   [36m| [0m
+[36m53[0m [36m| [0m      @IpcMainOn[0m
+   [36m| [0m [34m_[0m[34m____^[0m
+[36m54[0m [36m| [0m[34m|[0m     let example_event = {[0m
+   [36m| [0m[34m|[0m ...[0m
+[36m73[0m [36m| [0m[34m|[0m     }[0m
+   [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
+   [36m| [0m
+
+[33mwarning[0m: class 'Console' is deprecated. Use related global functions in the std.env instead.
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:17:23:
+   [36m| [0m
+[36m17[0m [36m| [0mlet tl = SimpleLogger(Console.stdOut)[0m
    [36m| [0m                      [33m^^^^^^^ deprecated[0m
    [36m| [0m
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff deprecated`
 
 [33mwarning[0m: unused variable:'args'
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:18:6:
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:19:6:
    [36m| [0m
-[36m18[0m [36m| [0mmain(args: Array<String>): Int32 {[0m
+[36m19[0m [36m| [0mmain(args: Array<String>): Int32 {[0m
    [36m| [0m     [33m^^^^ unused variable[0m
    [36m| [0m
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
 
-[33mwarning[0m: unused variable:'a'
-  [36m==>[0m C:\workspace-code\ws-cangjie-cef\cangjie_cef\test\src\main_math_life.cj:85:25:
+[33mwarning[0m: unused variable:'example_event_exec'
    [36m| [0m
-[36m85[0m [36m| [0m                    let a = match (ipc_event.data) {[0m
-   [36m| [0m                        [33m^ unused variable[0m
+   [36m| [0m    /* 53.41 */let example_event_exec = { =>[0m
+   [36m| [0m                   [33m^^^^^^^^^^^^^^^^^^ unused variable[0m
    [36m| [0m
    [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+[34mnote[0m: the warning occurs after the macro is expanded
+  [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:53:5:
+   [36m| [0m
+[36m53[0m [36m| [0m      @IpcMainOn[0m
+   [36m| [0m [34m_[0m[34m____^[0m
+[36m54[0m [36m| [0m[34m|[0m     let example_event = {[0m
+   [36m| [0m[34m|[0m ...[0m
+[36m73[0m [36m| [0m[34m|[0m     }[0m
+   [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
+   [36m| [0m
 
-3 warnings generated, 3 warnings printed.
+7 warnings generated, 7 warnings printed.

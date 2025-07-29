@@ -1,5 +1,5 @@
 <div align="center">
-<h1>cangjie_cef</h1>
+<h1>Cangjie CEF</h1>
 </div>
 
 <p align="center">
@@ -15,7 +15,7 @@
 ![运行界面](./doc/img/math_life.gif)    
     
 
-- [1. 更新](#1-更新)
+- [1. 项目历程](#1-项目历程)
 - [2. 介绍](#2-介绍)
   - [2.1 项目特性](#21-项目特性)
   - [2.2 项目扩展说明](#22-项目扩展说明)
@@ -27,7 +27,7 @@
   - [4.1 编译构建](#41-编译构建)
     - [4.1.1 编译运行](#411-编译运行)
     - [4.1.2 libcef.dll下载](#412-libcefdll下载)
-  - [4.2 测试示例](#42-测试示例)
+  - [4.2 示例代码](#42-示例代码)
   - [4.3 进程间通信说明](#43-进程间通信说明)
     - [4.3.1 js 调用仓颉](#431-js-调用仓颉)
     - [4.3.1 仓颉调用js](#431-仓颉调用js)
@@ -40,7 +40,8 @@
 
 
 
-## 1. 更新
+
+## 1. 项目历程
 - 2025/7/5  切换仓颉版本为1.0.0， 更新进程间通信功能
 - 2025/7/10 补充窗口管理函数， 修复gpu报错堆异常应用闪退问题
 - 2025/7/13 切换cef版本为 cef_binary_138.0.21+g54811fe+chromium-138.0.7204.101_windows64， 补充完善部分窗口及浏览器视图管理功能
@@ -50,12 +51,13 @@
 - 2025/7/18 优化执行脚本，一键编译打包执行
 - 2025/7/19 优化项目配置，自定义实现mt.exe
 - 2025/7/21 添加cjpm 构建脚本， 实现cjpm run 一键启动， 优化构建流程
+- 2025/7/29 优化进程间通信，支持多参数传递，支持宏简化操作
 
 
 
 ## 2. 介绍
 
-封装并实现CEF(Chromium Embedded Framework) 在仓颉端的封装和拓展，最终实现类似electron的桌面混合开发框架
+Cangjie CEF 是 CEF(Chromium Embedded Framework) C API 在仓颉端的封装和拓展，可作为仓颉跨平台桌面端开发框架
 
 ### 2.1 项目特性
 
@@ -64,11 +66,12 @@
 - CEF端使用原生C API 实现，可和仓颉直接对接调用，性能更高效
 - 基于web和仓颉的桌面混合开发框架
 - 仓颉跨平台桌面开发框架
+- 基于仓颉Lambda 和 宏等特性，开发更简单
 
 
 ### 2.2 项目扩展说明
-- 在c端封装部分功能做默认配置，减少仓颉端封装的复杂度，提高执行效率，是在cefcapi的基础上进行的c接口封装，见libcef_c_wrapper.dll 
-- 保留cefcapi和仓颉的映射接口， 相关接口映射基本已经封装完全，详见src/ffi 目录下, 保留CEF大部分原有接口和结构的相关映射，可直接在仓颉端扩展和实现CEF相关功能
+- 在c端封装部分功能做默认配置，减少仓颉端封装的复杂度，提高执行效率。此接口是在CEF C API的基础上进行的c接口封装，见libcef_c_wrapper.dll 
+- 保留CEF C API和仓颉的映射接口， 相关接口映射基本已经封装完全，详见src/ffi 目录下, 实现CEF大部分原有接口和结构，可直接在仓颉端扩展和实现CEF相关功能
 
 ### 2.3 项目计划
 - 阶段一：基础框架封装实现（完善补充中）
@@ -108,6 +111,7 @@
 |   ├── ffi               #cjc和cef的映射接口
 |   ├── config            #相关配置
 |   ├── ipc               #进程间通信相关
+|   ├── define            # 宏定义
 │   └── cef.cj            #包说明
 ├── resources             #测试资源文件目录，包括图标、图片、静态文件等等， 测试时可将其下的 html和icon复制到编译后可执行程序同级目录，测试html加载和icon设置
 |—— pack_run.bar          # 打包执行脚本文件
@@ -141,12 +145,13 @@
     - 然后执行cjpm run 运行即可
 
 #### 4.1.2 libcef.dll下载
-libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
-链接： 
+- libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
+- 注意： 仓库最新代码基于cef138， 请下载138版本
+- 链接： 
 [https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1](https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1)
-![](./doc/img/libcef.png)
+![](./doc/img/libcef1.png)
 
-### 4.2 测试示例
+### 4.2 示例代码
 
 ```cangjie
 package cef_test
@@ -157,6 +162,7 @@ import std.env.*
 import std.console.Console
 import std.sync.*
 import std.collection.*
+import std.time.MonoTime
 import cef.core.*
 import cef.core.App
 import cef.config.*
@@ -200,48 +206,33 @@ main(args: Array<String>): Int32 {
     let window = Window(config, browser_view)
 
     // 注册js调用函数
-    IpcMain.on(
-        "example_event",
-        {
-            ipc_event =>
-            logger.info("string event received")
-            match (ipc_event.data) {
-                case Some(ipcValue) => logger.info("string event data: ${ipcValue.getString()}")
-                case None => logger.info("string event data: None")
-            }
-            return Some(IpcValue.createString("hello js string"))
-            // return None 
+    @IpcMainOn
+    let example_event = {
+        param: String =>
+        println("example_event: ${param}")
+
+        // 调用js
+        @IpcMainSend[browser_view, 100: Int32, "test12345": String, false: Bool]
+        let call_js4 = {
+            parm1: Bool, parm2: Int32, parm3: String =>
+            println("call_js4 param1: ${parm1}")
+            println("call_js4 param2: ${parm2}")
+            println("call_js4 param3: ${parm3}")
         }
-    )
+
+        return "hello world cangjie"
+    }
 
     // 注册js调用函数
-    IpcMain.on(
-        "example_event_int",
-        {
-            ipc_event =>
-            logger.info("int event received")
-            match (ipc_event.data) {
-                case Some(ipcValue) => logger.info("IpcValue int : ${ipcValue.getInt()}")
-                case None => logger.info("int event data: None")
-            }
-            // 调用js
-            var param: IpcValue = IpcValue.createString("hello js")
-            browser_view.ipcMainSend(
-                "call_js",
-                data: param,
-                callback: {
-                    ipc_event =>
-                    logger.info("call_js return")
-                    let a = match (ipc_event.data) {
-                        case Some(ipcValue) => logger.info(" call_js Value: ${ipcValue.getInt()}")
-                        case None => logger.info(" call_js Value: None")
-                    }
-                    window.maximize()
-                }
-            )
-            return Some(IpcValue.createInt(8989899))
-        }
-    )
+    @IpcMainOn
+    let send_test_list = {
+        param1: Bool, param2: Int32, param3: Float64, param4: String =>
+        println("send_test_list param1: ${param1}")
+        println("send_test_list param2: ${param2}")
+        println("send_test_list param3: ${param3}")
+        println("send_test_list param4: ${param4}")
+        return "hello world cangjie"
+    }
 
     App.launch()
 
@@ -262,56 +253,50 @@ main(args: Array<String>): Int32 {
   #### 4.3.1 js 调用仓颉
     js 通过封装的v8 全局函数来调用仓颉端注册的函数，调用和注册的函数名称一致
     ```javascript
-        <button onclick="ipc_send()">IPC string 测试</button>
-
-         function ipc_send() {
-            ipcRenderer.send('example_event', "test", (response) => {
-                console.log("rsponse string: ")
-                console.log(response);
-            });
-        }
+        ipcRenderer.send('send_test_list', [true, 100, 99.99, 'tests'], (response) => {
+            console.log("rsponse: ")
+            console.log(response)
+        })
     ```
     仓颉端需要注册调用函数
     ```Cangjie
-        // 注册js调用函数
-        IpcMain.on("example_event", {ipc_value => 
-            logger.info("string event received")
-            logger.info("IpcValue: ${ipc_value.getString()}")
-
-            return Some(IpcValue.createString("hello js string"))
-            // return None 
-        })
+    // 注册js调用函数
+    @IpcMainOn
+    let send_test_list = {
+        param1: Bool, param2: Int32, param3: Float64, param4: String =>
+        println("send_test_list param1: ${param1}")
+        println("send_test_list param2: ${param2}")
+        println("send_test_list param3: ${param3}")
+        println("send_test_list param4: ${param4}")
+        return "hello world cangjie"
+    }
     ```
 
 #### 4.3.1 仓颉调用js
     - js 注册函数
     ```js
-        function ipc_call_js() {
-            ipcRenderer.on('call_js', (arg) => {
-                console.log(arg);
-                console.log("cangjie call ......")
-                document.getElementById("test").innerHTML = "<p>仓颉调用js</p>"
-                return 78889
-            });
-        }
-        ipc_call_js()
-
+        ipcRenderer.on('call_js4', (arg1, arg2, arg3) => {
+            console.log("cangjie call ......param:")
+            console.log("arg1:", arg1)
+            console.log("arg2:", arg2)
+            console.log("arg2:", arg3)
+            return [true, 100, 'test_list']
+        })
     ```
 
     - 仓颉调用函数
     ```Cangjie
         // 调用js
-        var param: IpcValue = IpcValue.createString("hello js")
-        let brow = browser_view
-        browser_view.ipcMainSend("call_js", param, {ipcValue =>
-            logger.info("call_js return")
-            logger.info(" call_js Value: ${ipcValue.getInt()}")
-        })
+        @IpcMainSend[browser_view, 100: Int32, "test12345": String, false: Bool]
+        let call_js4 = {
+            parm1: Bool, parm2: Int32, parm3: String =>
+            println("call_js4 param1: ${parm1}")
+            println("call_js4 param2: ${parm2}")
+            println("call_js4 param3: ${parm3}")
+        }
     ```
 
- 测试示例：
-    ![运行界面](./doc/img/ipc.png)
-
+更多进程间通信示例请参考： [进程间通信](./doc/进程间通信.md)
 
 ### 4.4 无边框支持
 

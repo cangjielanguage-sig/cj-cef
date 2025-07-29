@@ -19,10 +19,10 @@ let BIN_NAME = "main.exe"                           // 可执行程序路径
  * Success: return 0
  * Error: return any number except 0
  */
-// func stagePreBuild(): Int64 {
-//     // process before "cjpm build"
-//     0
-// }
+func stagePreBuild(): Int64 {
+    // process before "cjpm build"
+    0
+}
 
 /*
  * called after `cjpm build`
@@ -75,7 +75,7 @@ main(): Int64 {
     println("command line arguments: ${Process.current.arguments[0]}")
     match (Process.current.arguments[0]) {
         // Add operation here with format: "pre-"/"post-" + optionName
-        // case "pre-build" => stagePreBuild()
+        case "pre-build" => stagePreBuild()
         case "post-build" => stagePostBuild()
         // case "pre-clean" => stagePreClean()
         // case "post-clean" => stagePostClean()

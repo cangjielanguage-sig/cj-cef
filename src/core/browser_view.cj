@@ -45,7 +45,6 @@ public class BrowserView {
     //             CPointer<cef_dictionary_value_t>(), CPointer<cef_request_context_t>(), view_delegate.getNativePtr())
     //     }
     // }
-
      public init(config: AppConfig) {
         this.config = config
         unsafe {

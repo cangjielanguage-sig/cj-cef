@@ -248,6 +248,19 @@ void *create_ipc_value_double(double value) { return _create_ipc_value_double(va
 void *create_ipc_value_bool(int value) { return _create_ipc_value_bool(value); }
 void *create_ipc_value_string(char *value) { return _create_ipc_value_string(value); }
 void *create_ipc_value_binary(char *data, int size) { return _create_ipc_value_binary(data, size); }
+void* create_ipc_value_list() {
+    return _create_ipc_value_list();
+}
+void* ipc_value_list_add_element(IPC_Value* list, IPC_Value* element) {
+    return _list_add_element(list, element);
+}
+int ipc_value_get_element_count(IPC_Value *value) {
+    return ipc_value_get_count(value);
+}
+void* ipc_value_get_element(IPC_Value *value, int index) {
+    return _ipc_value_get_element(value, index);
+}
+
 
 int ipc_value_get_int(void *ipc_value) { return _ipc_value_get_int((IPC_Value *)ipc_value); }
 double ipc_value_get_double(void *ipc_value) { return _ipc_value_get_double((IPC_Value *)ipc_value); }
