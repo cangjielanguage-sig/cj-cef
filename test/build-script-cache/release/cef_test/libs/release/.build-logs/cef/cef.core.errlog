@@ -1,0 +1,105 @@
+[33mwarning[0m: unused import 'std.env.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\browser_view.cj:4:1:
+  [36m| [0m
+[36m4[0m [36m| [0mimport std.env.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'std.env.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\browser_view_delegate.cj:4:1:
+  [36m| [0m
+[36m4[0m [36m| [0mimport std.env.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_string_utf16_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\cef_size.cj:3:17:
+  [36m| [0m
+[36m3[0m [36m| [0mimport cef.ffi.{cef_string_utf16_t, cef_string_utf8_t, cef_string_userfree_t, cef_size_t}[0m
+  [36m| [0m                [33m^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_string_utf8_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\cef_size.cj:3:37:
+  [36m| [0m
+[36m3[0m [36m| [0mimport cef.ffi.{cef_string_utf16_t, cef_string_utf8_t, cef_string_userfree_t, cef_size_t}[0m
+  [36m| [0m                                    [33m^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_string_userfree_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\cef_size.cj:3:56:
+  [36m| [0m
+[36m3[0m [36m| [0mimport cef.ffi.{cef_string_utf16_t, cef_string_utf8_t, cef_string_userfree_t, cef_size_t}[0m
+  [36m| [0m                                                       [33m^^^^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_string_userfree_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\cef_string.cj:3:56:
+  [36m| [0m
+[36m3[0m [36m| [0mimport cef.ffi.{cef_string_utf16_t, cef_string_utf8_t, cef_string_userfree_t}[0m
+  [36m| [0m                                                       [33m^^^^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'stdx.log.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\page_handler.cj:3:1:
+  [36m| [0m
+[36m3[0m [36m| [0mimport stdx.log.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_browser_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\page_handler.cj:4:56:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ffi.{cef_client_t, cef_life_span_handler_t, cef_browser_t, cef_base_ref_counted_t}[0m
+  [36m| [0m                                                       [33m^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_base_ref_counted_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\page_handler.cj:4:71:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ffi.{cef_client_t, cef_life_span_handler_t, cef_browser_t, cef_base_ref_counted_t}[0m
+  [36m| [0m                                                                      [33m^^^^^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_panel_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\window.cj:4:74:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ffi.{cef_window_t, cef_window_delegate_t, cef_browser_view_t, cef_panel_t, cef_view_t, cef_string_t}[0m
+  [36m| [0m                                                                         [33m^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_view_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\window.cj:4:87:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ffi.{cef_window_t, cef_window_delegate_t, cef_browser_view_t, cef_panel_t, cef_view_t, cef_string_t}[0m
+  [36m| [0m                                                                                      [33m^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'cef.ffi.cef_string_t'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\window.cj:4:99:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ffi.{cef_window_t, cef_window_delegate_t, cef_browser_view_t, cef_panel_t, cef_view_t, cef_string_t}[0m
+  [36m| [0m                                                                                                  [33m^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'stdx.log.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\core\window_delegate.cj:3:1:
+  [36m| [0m
+[36m3[0m [36m| [0mimport stdx.log.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+13 warnings generated, 13 warnings printed.

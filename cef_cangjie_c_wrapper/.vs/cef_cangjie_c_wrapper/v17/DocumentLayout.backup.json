@@ -7,20 +7,20 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CMakeLists.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\include\\cef_c_wrapper\\cef_c_wrapper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\cef_c_wrapper\\cef_c_wrapper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\cef_c_wrapper\\app.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\.vs\\launch.vs.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.vs\\launch.vs.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window_delegate.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\cef_c_wrapper\\window_delegate.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\include\\cef_c_wrapper\\cef_c_wrapper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:include\\cef_c_wrapper\\cef_c_wrapper.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\cef_c_wrapper\\app.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -53,7 +53,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "app.c",
               "DocumentMoniker": "C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\app.c",
               "RelativeDocumentMoniker": "src\\cef_c_wrapper\\app.c",
@@ -61,20 +61,20 @@
               "RelativeToolTip": "src\\cef_c_wrapper\\app.c",
               "ViewState": "AgIAADwAAAAAAAAAAAAAADcAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-07-17T02:46:17.402Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-17T02:46:17.402Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "window_delegate.c",
               "DocumentMoniker": "C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window_delegate.c",
               "RelativeDocumentMoniker": "src\\cef_c_wrapper\\window_delegate.c",
               "ToolTip": "C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\src\\cef_c_wrapper\\window_delegate.c",
               "RelativeToolTip": "src\\cef_c_wrapper\\window_delegate.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAkwCIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2025-07-17T02:27:37.138Z"
+              "WhenOpened": "2025-07-17T02:27:37.138Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -102,7 +102,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "launch.vs.json",
               "DocumentMoniker": "C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\.vs\\launch.vs.json",
               "RelativeDocumentMoniker": ".vs\\launch.vs.json",
@@ -115,7 +115,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "cef_c_wrapper.h",
               "DocumentMoniker": "C:\\workspace-code\\ws-cangjie-cef\\CangjieCEF\\cef_cangjie_c_wrapper\\include\\cef_c_wrapper\\cef_c_wrapper.h",
               "RelativeDocumentMoniker": "include\\cef_c_wrapper\\cef_c_wrapper.h",
@@ -123,8 +123,7 @@
               "RelativeToolTip": "include\\cef_c_wrapper\\cef_c_wrapper.h",
               "ViewState": "AgIAAJwAAAAAAAAAAAAAAK8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-07-12T11:44:48.517Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-12T11:44:48.517Z"
             },
             {
               "$type": "Document",

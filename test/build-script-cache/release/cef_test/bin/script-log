@@ -1,5 +1,70 @@
 command line arguments: pre-run
 command line arguments: pre-build
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest failed, embed exec result: -1
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest failed, embed exec result: -1
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest failed, embed exec result: -1
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest failed, embed exec result: -1
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest failed, embed exec result: -1
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest to exe success
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest to exe success
+command line arguments: post-run
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest to exe success
+command line arguments: pre-run
+command line arguments: pre-build
+command line arguments: post-build
+process after cjpm build
+Copy CEF resources to bin directory
+Copy static resources to bin directory
+Embed manifest to exe success
+command line arguments: pre-run
+command line arguments: pre-build
 command line arguments: post-build
 process after cjpm build
 Copy CEF resources to bin directory

@@ -131,7 +131,7 @@ macro(ADD_WINDOWS_MANIFEST manifest_dir target extension)
 endmacro()
 
 
-#  ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${CEF_TARGET}" "exe")
+  ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${CEF_TARGET}" "exe")
 # ADD_WINDOWS_MANIFEST("${CMAKE_CURRENT_SOURCE_DIR}/win" "${LIB_TARGET}" "dll")
 
 # 拷贝resoureces 文件

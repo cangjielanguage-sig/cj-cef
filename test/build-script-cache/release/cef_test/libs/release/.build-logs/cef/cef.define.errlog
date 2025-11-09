@@ -1,3 +1,11 @@
+[33mwarning[0m: unused import 'cef.ipc.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\define\ipc.cj:4:1:
+  [36m| [0m
+[36m4[0m [36m| [0mimport cef.ipc.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
 [33mwarning[0m: unused variable:'argsTokens'
    [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\src\define\ipc.cj:169:9:
     [36m| [0m
@@ -6,4 +14,4 @@
     [36m| [0m
     [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
 
-1 warning generated, 1 warning printed.
+2 warnings generated, 2 warnings printed.

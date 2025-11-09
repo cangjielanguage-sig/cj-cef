@@ -163,16 +163,16 @@ int main(int argc, char *argv[]) {
     LOG_DEBUG("log: shutdown_cef11...................\n");
 
     // 清理资源
-    free(args);
-    free(settings);
-    free(browser);
-    free(renderer);
-    free(other);
-    window->base.base.base.release(&window->base.base.base);
-    browser_view->base.base.release(&browser_view->base.base);
-    free(view_delegate);
-    free(page);
-    free(command_line);
+    // free(args);
+    // free(settings);
+    // free(browser);
+    // free(renderer);
+    // free(other);
+    // window->base.base.base.release(&window->base.base.base);
+    // browser_view->base.base.release(&browser_view->base.base);
+    // free(view_delegate);
+    // free(page);
+    // free(command_line);
 
     shutdown_cef();
     return 0;

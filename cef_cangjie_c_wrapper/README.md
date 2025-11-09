@@ -10,9 +10,9 @@
 
 ## 约束与限制
 - 开发环境：windows11
-- CEF版本：cef_binary_132.3.2+g4997b2f+chromium-132.0.6834.161_windows64
-- 仓颉版本：widows版，1.0.0
-<!-- - 此项目使用mingw版本： x86_64-14.2.0-release-posix-seh-ucrt-rt_v12-rev0 -->
-- 此项目使用mingw版本： Visual Studio 2022 编译
+- CEF版本：cef_binary_141.0.11+g7e73ac4+chromium-141.0.7390.123_windows64
+- 项目管理： cmake
+- 项目编译： windows 使用 Visual Studio 2022  MSVC 19.41.34123.0 编译
 ## 内容
-- cefcapi 的使用示例，窗口管理等内容， 封装参考cef_c_wapper目录
+- cefcapi 的使用示例，窗口管理等内容， 封装参考src/cef_c_wapper目录
+- 测试函数请参考src/main_*.c

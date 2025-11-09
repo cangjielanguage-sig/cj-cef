@@ -28,7 +28,10 @@ void CEF_CALLBACK on_before_close(struct _cef_life_span_handler_t *self, struct 
     if (page->browser_size > 0) {
         page->browser_size--;
     }
+    // LOG_DEBUG("browser base ref has_at_least_one_ref size:%d", browser->base.has_at_least_one_ref(&browser->base));
+    // LOG_DEBUG("browser base ref size:%d", browser->base.has_one_ref(&browser->base));
     browser->base.release(&browser->base);
+    
     int size = page->browser_size;
     LOG_DEBUG("page->browser_size = %d", size);
     if (size == 0) {

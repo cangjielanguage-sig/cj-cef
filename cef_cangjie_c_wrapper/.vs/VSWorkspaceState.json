@@ -9,11 +9,9 @@
   },
   "ExpandedNodes": [
     "",
-    "\\out",
-    "\\out\\build",
-    "\\src",
+    "\\include",
     "\\src\\cef_c_wrapper"
   ],
-  "SelectedNode": "\\src\\cef_c_wrapper\\app.c",
+  "SelectedNode": "\\CMakeLists.txt",
   "PreviewInSolutionExplorer": false
 }

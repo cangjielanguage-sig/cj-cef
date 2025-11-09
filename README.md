@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化/毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -27,6 +27,7 @@
   - [4.1 编译构建](#41-编译构建)
     - [4.1.1 编译运行](#411-编译运行)
     - [4.1.2 libcef.dll下载](#412-libcefdll下载)
+    - [4.1.3 编译运行说明](#413-编译运行说明)
   - [4.2 示例代码](#42-示例代码)
   - [4.3 进程间通信说明](#43-进程间通信说明)
     - [4.3.1 js 调用仓颉](#431-js-调用仓颉)
@@ -36,8 +37,6 @@
 - [约束与限制](#约束与限制)
 - [开源协议](#开源协议)
 - [参与贡献](#参与贡献)
-
-
 
 
 
@@ -52,6 +51,7 @@
 - 2025/7/19 优化项目配置，自定义实现mt.exe
 - 2025/7/21 添加cjpm 构建脚本， 实现cjpm run 一键启动， 优化构建流程
 - 2025/7/29 优化进程间通信，支持多参数传递，支持宏简化操作
+- 2025/11/9 仓颉切换1.0.3， cef切换到141，解决闪退问题
 
 
 
@@ -99,7 +99,7 @@ Cangjie CEF 是 CEF(Chromium Embedded Framework) C API 在仓颉端的封装和�
 ```shell
 .
 ├── README.md             #整体介绍
-├── cef_cangjie_c_wrapper #cef capi的封装源码，用于仓颉调用   
+├── cef_cangjie_c_wrapper #cef capi的封装源码，用于仓颉调用, 使用时可删除   
 ├── cjbind_tmp            #c结构翻译工具，来自cjbind 库  
 ├── doc                   #文档目录，包括设计文档，API接口文档等
 │   ├── design.md         #设计文档
@@ -128,7 +128,12 @@ Cangjie CEF 是 CEF(Chromium Embedded Framework) C API 在仓颉端的封装和�
 
 ## 4. 使用说明
 ### 4.1 编译构建
-- <span style="color: red; font-weight: bold;">注： 项目依赖仓颉 stdx库， 请先安装， 安装参考：[https://gitcode.com/Cangjie/cangjie-stdx](https://gitcode.com/Cangjie/cangjie-stdx)</span>， 安装完成后修改test/cjpm.toml 中stdx 配置路径
+- <span style="color: red; font-weight: bold;">注： 项目依赖仓颉 stdx库， 请先安装。
+    - 安装参考：[https://gitcode.com/Cangjie/cangjie_stdx](https://gitcode.com/Cangjie/cangjie_stdx) 
+    - 下载地址：[https://gitcode.com/Cangjie/cangjie_stdx/releases/v1.0.3.1](https://gitcode.com/Cangjie/cangjie_stdx/releases/v1.0.3.1)
+    </span>
+
+安装完成后修改test/cjpm.toml 中stdx 配置路径
 - ![运行界面](./doc/img/stdx.png) 
   
 #### 4.1.1 编译运行
@@ -146,10 +151,13 @@ Cangjie CEF 是 CEF(Chromium Embedded Framework) C API 在仓颉端的封装和�
 
 #### 4.1.2 libcef.dll下载
 - libcef.dll 存放到新建的发行版目录下，此版本为方便于libcef.dll 下载， 代码非最新。
-- 注意： 仓库最新代码基于cef138， 请下载138版本
+- 注意： 仓库最新代码基于cef141， 请下载141版本
 - 链接： 
 [https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1](https://gitcode.com/Cangjie-SIG/cj-cef/releases/0.1)
-![](./doc/img/libcef1.png)
+![](./doc/img/libcefdll.png)
+
+#### 4.1.3 编译运行说明
+    在test中使用了cjpm build构建脚本，见test/build.cj, 会自动拷贝lib/cef和resources下的内容到编译后可执行程序目录。并且会为可执行程序注册windows清单文件，保证gpu调用的正确性。
 
 ### 4.2 示例代码
 
@@ -315,8 +323,8 @@ main(args: Array<String>): Int32 {
 
 ## 约束与限制
 - 开发环境：windows11
-- CEF版本： cef_binary_138.0.21+g54811fe+chromium-138.0.7204.101_windows64
-- 仓颉版本：widows native版，1.0.0
+- CEF版本： cef_binary_141.0.11+g7e73ac4+chromium-141.0.7390.123_windows64
+- 仓颉版本：widows native版，1.0.3
 
 ## 开源协议
 License

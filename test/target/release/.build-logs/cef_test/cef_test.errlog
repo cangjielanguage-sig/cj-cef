@@ -133,6 +133,38 @@
    [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
    [36m| [0m
 
+[33mwarning[0m: unused import 'std.env.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:5:1:
+  [36m| [0m
+[36m5[0m [36m| [0mimport std.env.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'std.sync.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:7:1:
+  [36m| [0m
+[36m7[0m [36m| [0mimport std.sync.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'std.collection.*'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:8:1:
+  [36m| [0m
+[36m8[0m [36m| [0mimport std.collection.*[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
+[33mwarning[0m: unused import 'std.time.MonoTime'
+ [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:9:1:
+  [36m| [0m
+[36m9[0m [36m| [0mimport std.time.MonoTime[0m
+  [36m| [0m[33m^^^^^^^^^^^^^^^^^^^^^^^^ unused import[0m
+  [36m| [0m
+  [36m#[0m [0mnote[0m: this warning can be suppressed by setting the compiler option `-Woff unused`
+
 [33mwarning[0m: class 'Console' is deprecated. Use related global functions in the std.env instead.
   [36m==>[0m C:\workspace-code\ws-cangjie-cef\CangjieCEF\test\src\main.cj:17:23:
    [36m| [0m
@@ -166,4 +198,4 @@
    [36m| [0m[34m|[0m[34m_[0m[34m____^[0m
    [36m| [0m
 
-7 warnings generated, 7 warnings printed.
+11 warnings generated, 11 warnings printed.

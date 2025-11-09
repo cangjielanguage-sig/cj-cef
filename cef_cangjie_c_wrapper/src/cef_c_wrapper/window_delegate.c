@@ -26,7 +26,7 @@ void CEF_CALLBACK on_window_created(struct _cef_window_delegate_t *self, struct 
 }
 
 void CEF_CALLBACK on_window_closing(struct _cef_window_delegate_t *self, struct _cef_window_t *window) {
-    window_delegate *delegate = (window_delegate *)self;
+    // window_delegate *delegate = (window_delegate *)self;
     // free(delegate);
     LOG_DEBUG("on_window_closing slef free");
 }
